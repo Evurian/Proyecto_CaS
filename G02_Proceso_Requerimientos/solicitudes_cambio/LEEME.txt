@@ -1,0 +1,1 @@
+Carpeta solicitudes_cambio: se llenará en etapas posteriores.

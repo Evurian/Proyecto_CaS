@@ -1,0 +1,1 @@
+Carpeta uml_exportados: se llenará en etapas posteriores.

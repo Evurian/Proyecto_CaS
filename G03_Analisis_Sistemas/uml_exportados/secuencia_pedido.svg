@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" width="920" height="620" style="background-color:#ffffff;font-family:Arial,sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F3864" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <text x="460" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3864">Diagrama de Secuencia: Confirmación de Pedido y Descuento Atómico</text>
+  <text x="460" y="48" text-anchor="middle" font-size="11" fill="#555555">Proceso P2 (RF-07) con regla de stock vendible (RF-06 v1.1 - CC-01) y concurrencia RNF-08</text>
+
+  <!-- Lifelines Headers -->
+  <g transform="translate(30, 70)">
+    <rect x="0" y="0" width="100" height="35" rx="4" fill="#FFF2CC" stroke="#B45F06" stroke-width="1.5"/>
+    <text x="50" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#B45F06">Administrador</text>
+  </g>
+
+  <g transform="translate(170, 70)">
+    <rect x="0" y="0" width="110" height="35" rx="4" fill="#E8EEF5" stroke="#1F3864" stroke-width="1.5"/>
+    <text x="55" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#1F3864">UI: BandejaPedidos</text>
+  </g>
+
+  <g transform="translate(320, 70)">
+    <rect x="0" y="0" width="110" height="35" rx="4" fill="#E8EEF5" stroke="#1F3864" stroke-width="1.5"/>
+    <text x="55" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#1F3864">PedidoController</text>
+  </g>
+
+  <g transform="translate(470, 70)">
+    <rect x="0" y="0" width="110" height="35" rx="4" fill="#CFE2F3" stroke="#0B5394" stroke-width="1.5"/>
+    <text x="55" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#0B5394">PedidoService</text>
+  </g>
+
+  <g transform="translate(620, 70)">
+    <rect x="0" y="0" width="120" height="35" rx="4" fill="#D9EAD3" stroke="#274E13" stroke-width="1.5"/>
+    <text x="60" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#274E13">InventarioService</text>
+  </g>
+
+  <g transform="translate(780, 70)">
+    <rect x="0" y="0" width="110" height="35" rx="4" fill="#EFEFEF" stroke="#434343" stroke-width="1.5"/>
+    <text x="55" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#434343">DB / Repository</text>
+  </g>
+
+  <!-- Lifeline Dashes -->
+  <line x1="80" y1="105" x2="80" y2="590" stroke="#CCCCCC" stroke-dasharray="4"/>
+  <line x1="225" y1="105" x2="225" y2="590" stroke="#CCCCCC" stroke-dasharray="4"/>
+  <line x1="375" y1="105" x2="375" y2="590" stroke="#CCCCCC" stroke-dasharray="4"/>
+  <line x1="525" y1="105" x2="525" y2="590" stroke="#CCCCCC" stroke-dasharray="4"/>
+  <line x1="680" y1="105" x2="680" y2="590" stroke="#CCCCCC" stroke-dasharray="4"/>
+  <line x1="835" y1="105" x2="835" y2="590" stroke="#CCCCCC" stroke-dasharray="4"/>
+
+  <!-- Step 1: Admin clicks confirm -->
+  <line x1="80" y1="135" x2="225" y2="135" stroke="#1F3864" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="145" y="128" text-anchor="middle" font-size="10.5" fill="#1F3864">1: Clic "Confirmar" (Pedido #105)</text>
+
+  <!-- Step 2: UI calls Controller -->
+  <line x1="225" y1="160" x2="375" y2="160" stroke="#1F3864" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="300" y="153" text-anchor="middle" font-size="10.5" fill="#1F3864">2: POST /api/pedidos/105/confirmar</text>
+
+  <!-- Step 3: Controller delegates to Service -->
+  <line x1="375" y1="190" x2="525" y2="190" stroke="#1F3864" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="450" y="183" text-anchor="middle" font-size="10.5" fill="#1F3864">3: confirmarPedido(105, admin)</text>
+
+  <!-- Step 4: Lock Pedido -->
+  <line x1="525" y1="215" x2="835" y2="215" stroke="#1F3864" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="680" y="208" text-anchor="middle" font-size="10" fill="#333333">4: findByIdForUpdate(105) [SELECT FOR UPDATE]</text>
+
+  <line x1="835" y1="235" x2="525" y2="235" stroke="#1F3864" stroke-width="1.2" stroke-dasharray="3" marker-end="url(#arrow)"/>
+  <text x="680" y="230" text-anchor="middle" font-size="9.5" fill="#666666">retorna pedido (REGISTRADO, 2 ítems)</text>
+
+  <!-- Loop Box -->
+  <rect x="440" y="255" width="460" height="190" rx="6" fill="#F8FBF8" stroke="#274E13" stroke-width="1.5" stroke-dasharray="4"/>
+  <text x="455" y="272" font-size="10" font-weight="bold" fill="#274E13">loop [por cada producto en pedido]</text>
+
+  <!-- Step 5: Check stock atomically -->
+  <line x1="525" y1="295" x2="680" y2="295" stroke="#274E13" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="600" y="288" text-anchor="middle" font-size="10" font-weight="bold" fill="#274E13">5: validarYDescontarStockAtómico(prodId, 4)</text>
+
+  <!-- Lock Product in DB -->
+  <line x1="680" y1="320" x2="835" y2="320" stroke="#274E13" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="760" y="313" text-anchor="middle" font-size="9.5" fill="#274E13">6: findByIdWithLock(prodId)</text>
+
+  <!-- Note explaining CC-01 & RNF-08 -->
+  <rect x="560" y="340" width="240" height="50" rx="4" fill="#FFF2CC" stroke="#B45F06" stroke-width="1"/>
+  <text x="570" y="356" font-size="9.5" font-weight="bold" fill="#B45F06">Regla RF-06 v1.1 (CC-01):</text>
+  <text x="570" y="370" font-size="9" fill="#333333">StockVendible = StockFísico(12) - Mínimo(3) = 9</text>
+  <text x="570" y="382" font-size="9" fill="#274E13">¿Cant(4) &lt;= 9? -&gt; OK. Débito atómico (RNF-08)</text>
+
+  <line x1="680" y1="410" x2="835" y2="410" stroke="#274E13" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="760" y="403" text-anchor="middle" font-size="9.5" fill="#274E13">7: save(prod) [StockFísico pasa a 8]</text>
+
+  <line x1="680" y1="430" x2="525" y2="430" stroke="#274E13" stroke-width="1.5" stroke-dasharray="3" marker-end="url(#arrow)"/>
+  <text x="600" y="425" text-anchor="middle" font-size="9.5" fill="#274E13">stock descontado exitosamente</text>
+
+  <!-- Step 8: Update Pedido -->
+  <line x1="525" y1="470" x2="835" y2="470" stroke="#0B5394" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="680" y="463" text-anchor="middle" font-size="10" fill="#0B5394">8: save(pedido [estado: CONFIRMADO, admin_id])</text>
+
+  <line x1="525" y1="500" x2="375" y2="500" stroke="#0B5394" stroke-width="1.5" stroke-dasharray="3" marker-end="url(#arrow)"/>
+  <text x="450" y="493" text-anchor="middle" font-size="10" fill="#0B5394">retorna PedidoDTO confirmado</text>
+
+  <!-- Step 9: HTTP 200 -->
+  <line x1="375" y1="530" x2="225" y2="530" stroke="#1F3864" stroke-width="1.5" stroke-dasharray="3" marker-end="url(#arrow)"/>
+  <text x="300" y="523" text-anchor="middle" font-size="10" fill="#1F3864">HTTP 200 OK (Confirmado)</text>
+
+  <!-- Step 10: Feedback to Admin -->
+  <line x1="225" y1="560" x2="80" y2="560" stroke="#1F3864" stroke-width="1.5" stroke-dasharray="3" marker-end="url(#arrow)"/>
+  <text x="150" y="553" text-anchor="middle" font-size="10" fill="#1F3864">Muestra badge "CONFIRMADO"</text>
+</svg>

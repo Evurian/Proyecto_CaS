@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" style="background-color:#ffffff;font-family:Consolas,Arial,sans-serif;">
+  <defs>
+    <marker id="diamond" viewBox="0 0 16 10" refX="16" refY="5" markerWidth="12" markerHeight="8" orient="auto-start-reverse">
+      <polygon points="0 5, 8 0, 16 5, 8 10" fill="#1F3864" stroke="#1F3864"/>
+    </marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F3864" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <text x="500" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F3864">Diagrama de Clases del Dominio y Servicios — Arquitectura por Capas</text>
+  <text x="500" y="52" text-anchor="middle" font-size="12" fill="#555555">Entidades del modelo de negocio y desacoplamiento en capa de servicio (com.libreria.service)</text>
+
+  <!-- Package Model Box -->
+  <rect x="20" y="70" width="960" height="380" rx="10" fill="#F8FAFC" stroke="#1F3864" stroke-width="1.5" stroke-dasharray="6" filter="url(#shadow)"/>
+  <text x="40" y="92" font-size="13" font-weight="bold" fill="#1F3864">paquete: com.libreria.model (Entidades de Dominio)</text>
+
+  <!-- Class Usuario -->
+  <g transform="translate(40, 110)">
+    <rect x="0" y="0" width="220" height="150" rx="6" fill="#FFFFFF" stroke="#1F3864" stroke-width="2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="220" height="28" rx="6" fill="#E8EEF5"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F3864">Usuario</text>
+    <line x1="0" y1="28" x2="220" y2="28" stroke="#1F3864" stroke-width="1.5"/>
+    <text x="10" y="45" font-size="11" fill="#333333">- id : Long</text>
+    <text x="10" y="62" font-size="11" fill="#333333">- username : String</text>
+    <text x="10" y="79" font-size="11" fill="#333333">- passwordHash : String</text>
+    <text x="10" y="96" font-size="11" fill="#333333">- rol : Rol {VENDEDOR, ADMIN}</text>
+    <text x="10" y="113" font-size="11" fill="#333333">- activo : Boolean</text>
+    <line x1="0" y1="122" x2="220" y2="122" stroke="#CCCCCC" stroke-width="1"/>
+    <text x="10" y="140" font-size="11" fill="#0B5394">+ tienePermiso(fnc) : Boolean</text>
+  </g>
+
+  <!-- Class Pedido -->
+  <g transform="translate(360, 110)">
+    <rect x="0" y="0" width="280" height="180" rx="6" fill="#FFFFFF" stroke="#1F3864" stroke-width="2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="280" height="28" rx="6" fill="#CFE2F3"/>
+    <text x="140" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0B5394">Pedido</text>
+    <line x1="0" y1="28" x2="280" y2="28" stroke="#1F3864" stroke-width="1.5"/>
+    <text x="10" y="45" font-size="11" fill="#333333">- id : Long</text>
+    <text x="10" y="62" font-size="11" fill="#333333">- fechaRegistro : LocalDateTime</text>
+    <text x="10" y="79" font-size="11" fill="#333333">- estado : EstadoPedido</text>
+    <text x="10" y="96" font-size="11" fill="#333333">- total : BigDecimal</text>
+    <text x="10" y="113" font-size="11" fill="#333333">- motivoRechazo : String</text>
+    <line x1="0" y1="122" x2="280" y2="122" stroke="#CCCCCC" stroke-width="1"/>
+    <text x="10" y="138" font-size="11" fill="#0B5394">+ calcularTotal() : void</text>
+    <text x="10" y="154" font-size="11" fill="#0B5394">+ confirmar(admin: Usuario) : void</text>
+    <text x="10" y="170" font-size="11" fill="#0B5394">+ anular() : void</text>
+  </g>
+
+  <!-- Class DetallePedido -->
+  <g transform="translate(730, 110)">
+    <rect x="0" y="0" width="220" height="150" rx="6" fill="#FFFFFF" stroke="#1F3864" stroke-width="2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="220" height="28" rx="6" fill="#E8EEF5"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F3864">DetallePedido</text>
+    <line x1="0" y1="28" x2="220" y2="28" stroke="#1F3864" stroke-width="1.5"/>
+    <text x="10" y="45" font-size="11" fill="#333333">- id : Long</text>
+    <text x="10" y="62" font-size="11" fill="#333333">- cantidad : Integer</text>
+    <text x="10" y="79" font-size="11" fill="#333333">- precioUnitario : BigDecimal</text>
+    <text x="10" y="96" font-size="11" fill="#333333">- subtotal : BigDecimal</text>
+    <line x1="0" y1="108" x2="220" y2="108" stroke="#CCCCCC" stroke-width="1"/>
+    <text x="10" y="126" font-size="11" fill="#0B5394">+ calcularSubtotal() : void</text>
+  </g>
+
+  <!-- Class Producto -->
+  <g transform="translate(710, 310)">
+    <rect x="0" y="0" width="250" height="130" rx="6" fill="#FFFFFF" stroke="#274E13" stroke-width="2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="250" height="26" rx="6" fill="#D9EAD3"/>
+    <text x="125" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#274E13">Producto</text>
+    <line x1="0" y1="26" x2="250" y2="26" stroke="#274E13" stroke-width="1.5"/>
+    <text x="8" y="40" font-size="10.5" fill="#333333">- id : Long, isbn : String</text>
+    <text x="8" y="53" font-size="10.5" fill="#333333">- titulo : String, precio : BigDecimal</text>
+    <text x="8" y="66" font-size="10.5" fill="#333333">- stockFisico : int, stockMinimo : int</text>
+    <text x="8" y="79" font-size="10.5" fill="#333333">- activo : Boolean</text>
+    <line x1="0" y1="86" x2="250" y2="86" stroke="#CCCCCC" stroke-width="1"/>
+    <text x="8" y="101" font-size="10" font-weight="bold" fill="#274E13">+ getStockVendible() : int [CC-01]</text>
+    <text x="8" y="116" font-size="10" fill="#274E13">+ descontarStock(n: int) : void</text>
+  </g>
+
+  <!-- Class IngresoMercaderia -->
+  <g transform="translate(40, 310)">
+    <rect x="0" y="0" width="240" height="130" rx="6" fill="#FFFFFF" stroke="#B45F06" stroke-width="2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="240" height="26" rx="6" fill="#FFF2CC"/>
+    <text x="120" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#B45F06">IngresoMercaderia</text>
+    <line x1="0" y1="26" x2="240" y2="26" stroke="#B45F06" stroke-width="1.5"/>
+    <text x="8" y="40" font-size="10.5" fill="#333333">- id : Long, cantidad : int</text>
+    <text x="8" y="53" font-size="10.5" fill="#333333">- fecha : LocalDateTime</text>
+    <text x="8" y="66" font-size="10.5" fill="#333333">- proveedor : String</text>
+    <text x="8" y="79" font-size="10.5" fill="#333333">- costoUnitario, costoTotal : BigDecimal</text>
+    <line x1="0" y1="86" x2="240" y2="86" stroke="#CCCCCC" stroke-width="1"/>
+    <text x="8" y="103" font-size="10.5" fill="#B45F06">+ registrarIngreso() : void</text>
+  </g>
+
+  <!-- Composition & Associations -->
+  <line x1="640" y1="180" x2="730" y2="180" stroke="#1F3864" stroke-width="2" marker-start="url(#diamond)"/>
+  <text x="655" y="172" font-size="11" fill="#1F3864">1</text>
+  <text x="715" y="172" font-size="11" fill="#1F3864">1..*</text>
+
+  <line x1="830" y1="260" x2="830" y2="310" stroke="#1F3864" stroke-width="1.8"/>
+  <text x="835" y="275" font-size="11" fill="#1F3864">*</text>
+  <text x="835" y="300" font-size="11" fill="#1F3864">1</text>
+
+  <line x1="260" y1="170" x2="360" y2="170" stroke="#1F3864" stroke-width="1.8"/>
+  <text x="270" y="162" font-size="11" fill="#1F3864">1 (vendedor)</text>
+  <text x="335" y="162" font-size="11" fill="#1F3864">*</text>
+
+  <line x1="150" y1="260" x2="150" y2="310" stroke="#1F3864" stroke-width="1.8"/>
+  <text x="155" y="280" font-size="11" fill="#1F3864">1</text>
+  <text x="155" y="300" font-size="11" fill="#1F3864">*</text>
+
+  <line x1="280" y1="375" x2="710" y2="375" stroke="#1F3864" stroke-width="1.8"/>
+  <text x="295" y="368" font-size="11" fill="#1F3864">*</text>
+  <text x="695" y="368" font-size="11" fill="#1F3864">1</text>
+
+  <!-- Package Service Box -->
+  <rect x="20" y="480" width="960" height="200" rx="10" fill="#F4F8FA" stroke="#0B5394" stroke-width="1.5" stroke-dasharray="6" filter="url(#shadow)"/>
+  <text x="40" y="502" font-size="13" font-weight="bold" fill="#0B5394">paquete: com.libreria.service (Lógica de Negocio — Paquete Aislado para Cobertura JaCoCo &gt;= 80%)</text>
+
+  <!-- Interface PedidoService -->
+  <g transform="translate(40, 520)">
+    <rect x="0" y="0" width="310" height="145" rx="6" fill="#FFFFFF" stroke="#0B5394" stroke-width="1.8" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="310" height="25" rx="6" fill="#CFE2F3"/>
+    <text x="155" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#0B5394">&lt;&lt;interface&gt;&gt; PedidoService</text>
+    <line x1="0" y1="25" x2="310" y2="25" stroke="#0B5394" stroke-width="1.2"/>
+    <text x="8" y="42" font-size="10.5" fill="#333333">+ registrarPedido(req, user) : Pedido</text>
+    <text x="8" y="60" font-size="10.5" font-weight="bold" fill="#0B5394">+ confirmarPedido(id, admin) : Pedido [RF-07]</text>
+    <text x="8" y="78" font-size="10.5" fill="#333333">+ rechazarPedido(id, motivo, admin) : Pedido</text>
+    <text x="8" y="96" font-size="10.5" fill="#333333">+ registrarEntrega(id, admin) : Pedido</text>
+    <text x="8" y="114" font-size="10.5" fill="#333333">+ anularPedido(id, admin) : Pedido [RF-08]</text>
+    <text x="8" y="132" font-size="10.5" fill="#333333">+ listarPorEstado(estado) : List&lt;Pedido&gt;</text>
+  </g>
+
+  <!-- Interface InventarioService -->
+  <g transform="translate(380, 520)">
+    <rect x="0" y="0" width="320" height="145" rx="6" fill="#FFFFFF" stroke="#274E13" stroke-width="1.8" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="320" height="25" rx="6" fill="#D9EAD3"/>
+    <text x="160" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#274E13">&lt;&lt;interface&gt;&gt; InventarioService</text>
+    <line x1="0" y1="25" x2="320" y2="25" stroke="#274E13" stroke-width="1.2"/>
+    <text x="8" y="42" font-size="10.5" font-weight="bold" fill="#274E13">+ validarDisponibilidad(id, cant) : Boolean [CC-01]</text>
+    <text x="8" y="60" font-size="10.5" font-weight="bold" fill="#274E13">+ descontarStockAtómico(id, cant) : void [RNF-08]</text>
+    <text x="8" y="78" font-size="10.5" fill="#333333">+ restituirStockPorAnulacion(pedidoId) : void</text>
+    <text x="8" y="96" font-size="10.5" fill="#333333">+ registrarIngreso(req, admin) : Ingreso</text>
+    <text x="8" y="114" font-size="10.5" fill="#333333">+ obtenerProductosBajoStockMinimo() : List</text>
+  </g>
+
+  <!-- Interface ProductoService -->
+  <g transform="translate(730, 520)">
+    <rect x="0" y="0" width="230" height="145" rx="6" fill="#FFFFFF" stroke="#1F3864" stroke-width="1.8" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="230" height="25" rx="6" fill="#E8EEF5"/>
+    <text x="115" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F3864">&lt;&lt;interface&gt;&gt; ProductoService</text>
+    <line x1="0" y1="25" x2="230" y2="25" stroke="#1F3864" stroke-width="1.2"/>
+    <text x="8" y="45" font-size="9.5" fill="#333333">+ crearProducto(dto) : Producto</text>
+    <text x="8" y="65" font-size="9.5" fill="#333333">+ modificarProducto(id, dto) : Producto</text>
+    <text x="8" y="85" font-size="9.5" fill="#333333">+ darDeBaja(id) : void [RF-03]</text>
+    <text x="8" y="105" font-size="9.5" fill="#333333">+ buscarCatalogo(filtro) : List [RF-04]</text>
+  </g>
+
+</svg>

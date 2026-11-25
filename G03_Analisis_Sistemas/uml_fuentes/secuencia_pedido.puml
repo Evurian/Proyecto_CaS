@@ -1,0 +1,59 @@
+@startuml secuencia_pedido
+title Diagrama de Secuencia: Confirmación Transaccional de Pedido y Descuento Atómico (RNF-08 / RF-07)
+
+autonumber
+actor "Administrador" as Admin
+boundary "UI: BandejaPedidos" as UI
+control "PedidoController" as Controller
+participant "PedidoService" as PedService
+participant "InventarioService" as InvService
+database "ProductoRepository" as ProdRepo
+database "PedidoRepository" as PedRepo
+
+Admin -> UI : Hace clic en "Confirmar" (Pedido #105)
+UI -> Controller : POST /api/pedidos/105/confirmar
+activate Controller
+
+Controller -> PedService : confirmarPedido(105, "admin_user")
+activate PedService
+
+PedService -> PedRepo : findByIdForUpdate(105)
+activate PedRepo
+PedRepo --> PedService : pedido (Estado: REGISTRADO)
+deactivate PedRepo
+
+loop por cada DetallePedido en pedido.getDetalles()
+    PedService -> InvService : validarYDescontarStockAtómico(productoId, cantidad)
+    activate InvService
+    
+    InvService -> ProdRepo : findByIdWithLock(productoId) [PESSIMISTIC_WRITE]
+    activate ProdRepo
+    ProdRepo --> InvService : producto (Stock Físico: 12, Stock Mín: 3)
+    deactivate ProdRepo
+    
+    note over InvService
+      Regla RF-06 (v1.1 con CC-01):
+      Stock Vendible = Stock Físico (12) - Stock Mínimo (3) = 9
+      ¿Cantidad solicitada (4) <= Stock Vendible (9)? -> SÍ
+    end note
+    
+    InvService -> InvService : producto.descontarStock(4)
+    note right: Stock Físico pasa a 8 (>= Stock Mín 3, stock >= 0)
+    
+    InvService -> ProdRepo : save(producto)
+    InvService --> PedService : confirmación de stock exitosa
+    deactivate InvService
+end
+
+PedService -> PedService : pedido.setEstado(CONFIRMADO)
+PedService -> PedService : pedido.setAdministrador(admin)
+PedService -> PedRepo : save(pedido)
+
+PedService --> Controller : pedidoConfirmadoDTO
+deactivate PedService
+
+Controller --> UI : HTTP 200 OK (Pedido confirmado, stock descontado)
+deactivate Controller
+
+UI --> Admin : Muestra badge "Confirmado" y stock actualizado en pantalla
+@enduml

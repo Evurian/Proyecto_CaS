@@ -1,0 +1,121 @@
+@startuml clases
+title Diagrama de Clases del Dominio y Servicios — Arquitectura por Capas
+
+package "com.libreria.model (Entidades de Dominio)" {
+  enum Rol {
+    VENDEDOR
+    ADMINISTRADOR
+  }
+
+  enum EstadoPedido {
+    REGISTRADO
+    CONFIRMADO
+    ENTREGADO
+    RECHAZADO
+    ANULADO
+  }
+
+  class Usuario {
+    - Long id
+    - String username
+    - String passwordHash
+    - String nombreCompleto
+    - Rol rol
+    - Boolean activo
+    + Boolean tienePermiso(String funcion)
+  }
+
+  class Producto {
+    - Long id
+    - String isbn
+    - String titulo
+    - String autor
+    - String categoria
+    - BigDecimal precio
+    - Integer stockFisico
+    - Integer stockMinimo
+    - Boolean activo
+    + Integer getStockVendible()
+    + Boolean hayDisponibilidad(int cantidad)
+    + void descontarStock(int cantidad)
+    + void restituirStock(int cantidad)
+    + void incrementarStock(int cantidad)
+  }
+
+  class Pedido {
+    - Long id
+    - LocalDateTime fechaRegistro
+    - EstadoPedido estado
+    - String motivoRechazo
+    - BigDecimal total
+    - Usuario vendedor
+    - Usuario administradorConfirmador
+    - List<DetallePedido> detalles
+    + void calcularTotal()
+    + void confirmar(Usuario admin)
+    + void rechazar(Usuario admin, String motivo)
+    + void registrarEntrega()
+    + void anular()
+  }
+
+  class DetallePedido {
+    - Long id
+    - Integer cantidad
+    - BigDecimal precioUnitario
+    - BigDecimal subtotal
+    - Producto producto
+    + void calcularSubtotal()
+  }
+
+  class IngresoMercaderia {
+    - Long id
+    - LocalDateTime fechaIngreso
+    - String proveedor
+    - Integer cantidad
+    - BigDecimal costoUnitario
+    - BigDecimal costoTotal
+    - Producto producto
+    - Usuario administrador
+  }
+}
+
+package "com.libreria.service (Lógica de Negocio - Cobertura >= 80%)" {
+  interface PedidoService {
+    + Pedido registrarPedido(PedidoRequest request, String usernameVendedor)
+    + Pedido confirmarPedido(Long pedidoId, String usernameAdmin)
+    + Pedido rechazarPedido(Long pedidoId, String motivo, String usernameAdmin)
+    + Pedido registrarEntrega(Long pedidoId, String usernameAdmin)
+    + Pedido anularPedido(Long pedidoId, String usernameAdmin)
+    + List<Pedido> listarPedidosPorEstado(EstadoPedido estado)
+  }
+
+  interface InventarioService {
+    + Boolean validarDisponibilidad(Long productoId, int cantidad)
+    + void actualizarStockPorConfirmacion(Long pedidoId)
+    + void restituirStockPorAnulacion(Long pedidoId)
+    + IngresoMercaderia registrarIngreso(IngresoRequest request, String usernameAdmin)
+    + List<Producto> obtenerProductosBajoStockMinimo()
+  }
+
+  interface ProductoService {
+    + Producto crearProducto(ProductoDTO dto)
+    + Producto modificarProducto(Long id, ProductoDTO dto)
+    + void darDeBaja(Long id)
+    + List<Producto> buscarCatalogo(String criterio)
+  }
+}
+
+Usuario "1" -- "0..*" Pedido : registra como vendedor >
+Usuario "1" -- "0..*" Pedido : confirma como admin >
+Pedido "1" *-- "1..*" DetallePedido : contiene >
+Producto "1" -- "0..*" DetallePedido : asociado a <
+Producto "1" -- "0..*" IngresoMercaderia : recibe reposición <
+Usuario "1" -- "0..*" IngresoMercaderia : procesa ingreso >
+
+PedidoService ..> Pedido
+PedidoService ..> InventarioService : coordina stock atómico
+InventarioService ..> Producto
+InventarioService ..> IngresoMercaderia
+ProductoService ..> Producto
+
+@enduml

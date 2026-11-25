@@ -1,0 +1,13 @@
+@startuml flujo_estados
+title Flujo de estados de un requisito (v0.1)
+[*] --> Registrado
+Registrado --> Analizado : análisis
+Analizado --> Aprobado : se acepta
+Analizado --> Rechazado : se descarta (con motivo)
+Aprobado --> Implementado : se construye
+Implementado --> Verificado : prueba superada
+Implementado --> Aprobado : prueba fallida
+Verificado --> Cerrado : cierre
+Rechazado --> Cerrado : cierre
+Cerrado --> [*]
+@enduml

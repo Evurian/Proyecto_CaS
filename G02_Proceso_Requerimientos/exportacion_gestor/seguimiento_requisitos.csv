@@ -1,0 +1,19 @@
+ID_Requisito,Tipo,Nombre_Corto,Estado_Actual,Fecha_Registro,Fecha_Analisis,Fecha_Aprobacion,Responsable_Aprobacion,Version_ERS,Solicitud_Cambio_Asociada
+RF-01,RF,Autenticacion de usuarios,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Huaman Rodrigo Ferdinand,v1.0,Ninguna
+RF-02,RF,Control de acceso por roles,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Huaman Rodrigo Ferdinand,v1.0,Ninguna
+RF-03,RF,Gestion de catalogo y productos,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Marca Edysson Darwin,v1.0,Ninguna
+RF-04,RF,Consulta y busqueda de catalogo,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Marca Edysson Darwin,v1.0,Ninguna
+RF-05,RF,Registro y calculo de pedidos,Aprobado,2026-11-10,2026-11-15,2026-11-24,Salas Aguilar Juan Victor,v1.0,Ninguna
+RF-06,RF,Validacion de disponibilidad y stock de seguridad,Aprobado,2026-11-10,2026-11-15,2026-11-24,Salas Aguilar Juan Victor,v1.1,CC-01 (Aprobada)
+RF-07,RF,Confirmacion/rechazo y descuento stock,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Huaman Rodrigo Ferdinand,v1.0,Ninguna
+RF-08,RF,Entrega fisica y restitucion de stock,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Marca Edysson Darwin,v1.0,Ninguna
+RF-09,RF,Ingreso de mercaderia y reposicion,Aprobado,2026-11-10,2026-11-15,2026-11-24,Salas Aguilar Juan Victor,v1.0,Ninguna
+RF-10,RF,Reporte consolidado y stock minimo,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Marca Edysson Darwin,v1.0,Ninguna
+RNF-01,RNF,Rendimiento p95 <= 2s con 10 usuarios,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Huaman Rodrigo Ferdinand,v1.0,Ninguna
+RNF-02,RNF,Tasa de error <= 1% en prueba estres,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Huaman Rodrigo Ferdinand,v1.0,Ninguna
+RNF-03,RNF,Seguridad contrasenas hash y 403,Aprobado,2026-11-10,2026-11-15,2026-11-24,Salas Aguilar Juan Victor,v1.0,Ninguna
+RNF-04,RNF,Usabilidad <= 3 min y <= 6 pasos,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Marca Edysson Darwin,v1.0,Ninguna
+RNF-05,RNF,Persistencia 100% de registros,Aprobado,2026-11-10,2026-11-15,2026-11-24,Salas Aguilar Juan Victor,v1.0,Ninguna
+RNF-06,RNF,Cobertura lineas negocio >= 80%,Aprobado,2026-11-10,2026-11-15,2026-11-24,Salas Aguilar Juan Victor,v1.0,Ninguna
+RNF-07,RNF,Portabilidad en Chrome 120+,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Marca Edysson Darwin,v1.0,Ninguna
+RNF-08,RNF,Integridad de stock no negativo concurrente,Aprobado,2026-11-10,2026-11-15,2026-11-24,Quispe Huaman Rodrigo Ferdinand,v1.1,CC-01 (Aprobada)

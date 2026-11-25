@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="900" height="650" style="background-color:#ffffff;font-family:Arial,sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F3864" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F3864">Diagrama de Casos de Uso — Sistema de Pedidos e Inventario</text>
+  <text x="450" y="52" text-anchor="middle" font-size="12" fill="#555555">Mapeo de actores y casos de uso hacia los 10 Requisitos Funcionales (RF-01 a RF-10)</text>
+
+  <!-- Boundary Rectangle -->
+  <rect x="220" y="70" width="650" height="560" rx="12" fill="#F8FAFC" stroke="#1F3864" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="220" y="70" width="650" height="35" rx="12" fill="#1F3864"/>
+  <text x="545" y="93" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFFFFF">Límite del Sistema (Aplicación Web Librería)</text>
+
+  <!-- Actor Vendedor -->
+  <g transform="translate(40, 160)">
+    <circle cx="40" cy="30" r="16" fill="#E8EEF5" stroke="#1F3864" stroke-width="2"/>
+    <line x1="40" y1="46" x2="40" y2="85" stroke="#1F3864" stroke-width="2"/>
+    <line x1="15" y1="60" x2="65" y2="60" stroke="#1F3864" stroke-width="2"/>
+    <line x1="40" y1="85" x2="20" y2="120" stroke="#1F3864" stroke-width="2"/>
+    <line x1="40" y1="85" x2="60" y2="120" stroke="#1F3864" stroke-width="2"/>
+    <text x="40" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F3864">Vendedor</text>
+    <text x="40" y="160" text-anchor="middle" font-size="11" fill="#666666">(Rol Mostrador)</text>
+  </g>
+
+  <!-- Actor Administrador -->
+  <g transform="translate(40, 400)">
+    <circle cx="40" cy="30" r="16" fill="#FFF2CC" stroke="#B45F06" stroke-width="2"/>
+    <line x1="40" y1="46" x2="40" y2="85" stroke="#B45F06" stroke-width="2"/>
+    <line x1="15" y1="60" x2="65" y2="60" stroke="#B45F06" stroke-width="2"/>
+    <line x1="40" y1="85" x2="20" y2="120" stroke="#B45F06" stroke-width="2"/>
+    <line x1="40" y1="85" x2="60" y2="120" stroke="#B45F06" stroke-width="2"/>
+    <text x="40" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="#B45F06">Administrador</text>
+    <text x="40" y="160" text-anchor="middle" font-size="11" fill="#666666">(Rol Almacén / Jefe)</text>
+  </g>
+
+  <!-- Use cases elements -->
+  <!-- CU-00 Iniciar Sesion -->
+  <ellipse cx="360" cy="135" rx="110" ry="24" fill="#E8EEF5" stroke="#1F3864" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="360" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F3864">CU-00: Iniciar Sesión (RF-01, RF-02)</text>
+
+  <!-- CU-04 Consultar Catalogo -->
+  <ellipse cx="360" cy="205" rx="115" ry="24" fill="#E8EEF5" stroke="#1F3864" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="360" y="209" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F3864">CU-04: Consultar Catálogo (RF-04)</text>
+
+  <!-- CU-01 Registrar Pedido -->
+  <ellipse cx="360" cy="285" rx="115" ry="26" fill="#D9EAD3" stroke="#274E13" stroke-width="2" filter="url(#shadow)"/>
+  <text x="360" y="284" text-anchor="middle" font-size="12" font-weight="bold" fill="#274E13">CU-01: Registrar Pedido (RF-05)</text>
+  <text x="360" y="298" text-anchor="middle" font-size="10" fill="#274E13">(Proceso P1)</text>
+
+  <!-- CU-06 Validar Stock -->
+  <ellipse cx="690" cy="245" rx="135" ry="25" fill="#D9EAD3" stroke="#274E13" stroke-width="1.5" stroke-dasharray="4" filter="url(#shadow)"/>
+  <text x="690" y="244" text-anchor="middle" font-size="11" font-weight="bold" fill="#274E13">CU-06: Validar Stock y Seguridad</text>
+  <text x="690" y="258" text-anchor="middle" font-size="10" fill="#274E13">(RF-06 v1.1 - CC-01)</text>
+
+  <!-- CU-02 Confirmar / Rechazar -->
+  <ellipse cx="370" cy="375" rx="125" ry="26" fill="#CFE2F3" stroke="#0B5394" stroke-width="2" filter="url(#shadow)"/>
+  <text x="370" y="374" text-anchor="middle" font-size="12" font-weight="bold" fill="#0B5394">CU-02: Confirmar/Rechazar Pedido</text>
+  <text x="370" y="388" text-anchor="middle" font-size="10" fill="#0B5394">(RF-07 - Proceso P2)</text>
+
+  <!-- CU-07 Registrar Entrega / Anular -->
+  <ellipse cx="370" cy="450" rx="120" ry="25" fill="#CFE2F3" stroke="#0B5394" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="370" y="454" text-anchor="middle" font-size="12" font-weight="bold" fill="#0B5394">CU-07: Entrega / Anular (RF-08)</text>
+
+  <!-- CU-03 Reponer Inventario -->
+  <ellipse cx="370" cy="525" rx="120" ry="25" fill="#FFF2CC" stroke="#B45F06" stroke-width="2" filter="url(#shadow)"/>
+  <text x="370" y="524" text-anchor="middle" font-size="12" font-weight="bold" fill="#B45F06">CU-03: Reponer Inventario (RF-09)</text>
+  <text x="370" y="538" text-anchor="middle" font-size="10" fill="#B45F06">(Proceso P3)</text>
+
+  <!-- CU-05 Administrar Productos -->
+  <ellipse cx="690" cy="470" rx="130" ry="24" fill="#FFF2CC" stroke="#B45F06" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="690" y="474" text-anchor="middle" font-size="12" font-weight="bold" fill="#B45F06">CU-05: Administrar Productos (RF-03)</text>
+
+  <!-- CU-08 Consultar Reporte -->
+  <ellipse cx="690" cy="550" rx="130" ry="25" fill="#FFF2CC" stroke="#B45F06" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="690" y="554" text-anchor="middle" font-size="12" font-weight="bold" fill="#B45F06">CU-08: Reporte Consolidado (RF-10)</text>
+
+  <!-- Connections Vendedor -->
+  <line x1="110" y1="180" x2="250" y2="140" stroke="#1F3864" stroke-width="1.5"/>
+  <line x1="110" y1="200" x2="245" y2="205" stroke="#1F3864" stroke-width="1.5"/>
+  <line x1="110" y1="220" x2="245" y2="280" stroke="#1F3864" stroke-width="1.8"/>
+
+  <!-- Connections Administrador -->
+  <line x1="110" y1="420" x2="260" y2="210" stroke="#B45F06" stroke-width="1.2"/>
+  <line x1="110" y1="440" x2="245" y2="375" stroke="#B45F06" stroke-width="1.8"/>
+  <line x1="110" y1="460" x2="250" y2="450" stroke="#B45F06" stroke-width="1.8"/>
+  <line x1="110" y1="480" x2="250" y2="525" stroke="#B45F06" stroke-width="1.8"/>
+  <path d="M 110 500 L 210 580 L 560 580 L 600 555" fill="none" stroke="#B45F06" stroke-width="1.5"/>
+  <path d="M 110 490 L 200 480 L 560 480" fill="none" stroke="#B45F06" stroke-width="1.5"/>
+
+  <!-- Includes relations -->
+  <!-- CU-01 includes CU-06 -->
+  <path d="M 475 285 L 580 260" fill="none" stroke="#274E13" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrow)"/>
+  <text x="525" y="265" text-anchor="middle" font-size="10" font-style="italic" fill="#274E13">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- CU-02 includes CU-06 -->
+  <path d="M 490 365 L 610 270" fill="none" stroke="#0B5394" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrow)"/>
+  <text x="560" y="325" text-anchor="middle" font-size="10" font-style="italic" fill="#0B5394">&lt;&lt;include&gt;&gt;</text>
+
+</svg>

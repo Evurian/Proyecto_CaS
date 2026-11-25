@@ -1,0 +1,49 @@
+@startuml casos_uso
+title Diagrama de Casos de Uso — Sistema de Pedidos e Inventario
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Vendedor" as V
+actor "Administrador" as A
+
+rectangle "Sistema de Pedidos e Inventario para Librería" {
+  ' Casos transversales
+  usecase "CU-00: Iniciar Sesión" as CU00 #E8EEF5
+  usecase "CU-04: Consultar Catálogo y Stock" as CU04 #E8EEF5
+  
+  ' Casos Vendedor (Proceso P1)
+  usecase "CU-01: Registrar Pedido" as CU01 #D9EAD3
+  usecase "CU-06: Validar Stock y Regla de Seguridad" as CU06 #D9EAD3
+  
+  ' Casos Administrador (Proceso P2)
+  usecase "CU-02: Gestionar Pedidos (Confirmar/Rechazar)" as CU02 #CFE2F3
+  usecase "CU-07: Registrar Entrega / Anulación" as CU07 #CFE2F3
+  
+  ' Casos Administrador (Proceso P3 y Soporte)
+  usecase "CU-03: Reponer Inventario (Ingreso)" as CU03 #FFF2CC
+  usecase "CU-05: Administrar Productos (CRUD)" as CU05 #FFF2CC
+  usecase "CU-08: Consultar Reporte Consolidado" as CU08 #FFF2CC
+}
+
+' Asociaciones Vendedor
+V --> CU00 : <<ejecuta>> (RF-01)
+V --> CU04 : <<ejecuta>> (RF-04)
+V --> CU01 : <<ejecuta>> (RF-05)
+
+' Relaciones de inclusión
+CU01 ..> CU04 : <<include>>
+CU01 ..> CU06 : <<include>> (RF-06)
+
+' Asociaciones Administrador (hereda o ejecuta)
+A --> CU00 : <<ejecuta>> (RF-01)
+A --> CU04 : <<ejecuta>> (RF-04)
+A --> CU02 : <<ejecuta>> (RF-07)
+A --> CU07 : <<ejecuta>> (RF-08)
+A --> CU03 : <<ejecuta>> (RF-09)
+A --> CU05 : <<ejecuta>> (RF-03)
+A --> CU08 : <<ejecuta>> (RF-10)
+
+CU02 ..> CU06 : <<include>> (Revalida stock al confirmar)
+
+@enduml

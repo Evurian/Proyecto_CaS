@@ -1,0 +1,68 @@
+@startuml entidad_relacion
+title Modelo Entidad-Relación Relacional (Base de Datos)
+
+entity "usuario" as user {
+  * id : BIGINT <<PK, auto>>
+  --
+  * username : VARCHAR(50) <<UK>>
+  * password_hash : VARCHAR(255)
+  * nombre_completo : VARCHAR(100)
+  * rol : VARCHAR(20) [VENDEDOR, ADMINISTRADOR]
+  * activo : BOOLEAN
+  * fecha_creacion : TIMESTAMP
+}
+
+entity "producto" as prod {
+  * id : BIGINT <<PK, auto>>
+  --
+  * isbn : VARCHAR(20) <<UK>>
+  * titulo : VARCHAR(150)
+  * autor : VARCHAR(100)
+  * categoria : VARCHAR(50)
+  * precio : DECIMAL(10,2)
+  * stock_fisico : INT <<CHECK stock_fisico >= 0>>
+  * stock_minimo : INT <<CHECK stock_minimo >= 0>>
+  * activo : BOOLEAN
+}
+
+entity "pedido" as ped {
+  * id : BIGINT <<PK, auto>>
+  --
+  * fecha_registro : TIMESTAMP
+  * estado : VARCHAR(20) [REGISTRADO, CONFIRMADO, ENTREGADO, RECHAZADO, ANULADO]
+  * total : DECIMAL(10,2)
+  motivo_rechazo : VARCHAR(255)
+  * vendedor_id : BIGINT <<FK>>
+  admin_id : BIGINT <<FK>>
+}
+
+entity "detalle_pedido" as det {
+  * id : BIGINT <<PK, auto>>
+  --
+  * pedido_id : BIGINT <<FK>>
+  * producto_id : BIGINT <<FK>>
+  * cantidad : INT <<CHECK cantidad > 0>>
+  * precio_unitario : DECIMAL(10,2)
+  * subtotal : DECIMAL(10,2)
+}
+
+entity "ingreso_mercaderia" as ing {
+  * id : BIGINT <<PK, auto>>
+  --
+  * fecha_ingreso : TIMESTAMP
+  * proveedor : VARCHAR(100)
+  * producto_id : BIGINT <<FK>>
+  * cantidad : INT <<CHECK cantidad > 0>>
+  * costo_unitario : DECIMAL(10,2)
+  * costo_total : DECIMAL(10,2)
+  * admin_id : BIGINT <<FK>>
+}
+
+user ||--o{ ped : "registra (vendedor)"
+user ||--o{ ped : "confirma (admin)"
+user ||--o{ ing : "registra reposicion"
+ped ||--|{ det : "se compone de"
+prod ||--o{ det : "aparece en"
+prod ||--o{ ing : "recibe ingreso"
+
+@enduml

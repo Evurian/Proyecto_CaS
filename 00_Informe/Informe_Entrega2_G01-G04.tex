@@ -1,0 +1,616 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{array,longtable,booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftsecnumwidth}{2em}
+\setlength{\cftsubsecnumwidth}{2.6em}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+
+\definecolor{azul}{HTML}{1F3864}
+\definecolor{gris}{HTML}{F2F4F8}
+\definecolor{verde}{HTML}{274E13}
+\definecolor{rojo}{HTML}{990000}
+
+\titleformat{\section}{\Large\bfseries\color{azul}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{azul}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{azul}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{0.9ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus .3ex minus .2ex}{0.6ex}
+\titlespacing*{\subsubsection}{0pt}{1.0ex plus .2ex minus .1ex}{0.4ex}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\graphicspath{{figuras/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5ex plus 0.2ex}
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}
+\setlength{\LTcapwidth}{\linewidth}
+\widowpenalty=10000 \clubpenalty=10000
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{azul} Sistema de pedidos e inventario}
+\fancyhead[R]{\small\color{azul} Informe Técnico -- Segundo entregable (G01--G04)}
+\fancyfoot[C]{\small Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{
+  pdftitle={Sistema de pedidos e inventario para una librería -- Informe Técnico Segundo Entregable (G01-G04)},
+  pdfsubject={Calidad de Software -- Trabajo Final Integrador -- Segundo entregable},
+  pdfauthor={Quispe Huaman Rodrigo Ferdinand, Quispe Marca Edysson Darwin, Salas Aguilar Juan Victor},
+  pdflang={es}
+}
+
+\begin{document}
+\pagenumbering{Alph}
+
+\begin{titlepage}
+\centering
+\vspace*{1.0cm}
+{\large\bfseries\color{azul} UNIVERSIDAD NACIONAL DE SAN AGUSTÍN DE AREQUIPA\par}
+\vspace{0.4em}
+{\small Facultad de Ingeniería de Producción y Servicios\par
+Escuela Profesional de Ingeniería de Sistemas\par}
+
+\vspace{2.2cm}
+{\color{azul}\rule{\linewidth}{1.2pt}}\par
+\vspace{1.4em}
+{\LARGE\bfseries Trabajo Final Integrador -- Segundo entregable\par}
+\vspace{0.7em}
+{\Large\itshape Sistema de pedidos e inventario para una librería\par}
+\vspace{0.4em}
+{\large\color{azul} Informe de Requisitos, Proceso, Diseño y Estimación (G01 a G04) -- v1.0\par}
+\vspace{1.2em}
+{\color{azul}\rule{\linewidth}{1.2pt}}\par
+
+\vspace{1.6cm}
+{\large Asignatura: Calidad de Software (Semestre 2026-B)\par
+Segundo entregable: análisis, diseño arquitectónico y dimensionamiento\par}
+
+\vspace{1.4cm}
+{\bfseries Integrantes del equipo:\par}
+\vspace{0.5em}
+\begin{tabular}{@{}l@{\hspace{1.6em}}l@{}}
+Quispe Huaman Rodrigo Ferdinand & \texttt{roquispehu@unsa.edu.pe} \\[2pt]
+Quispe Marca Edysson Darwin & \texttt{equispemar@unsa.edu.pe} \\[2pt]
+Salas Aguilar Juan Victor & \texttt{jsalasag@unsa.edu.pe} \\[2pt]
+\end{tabular}
+
+\vspace{1.2cm}
+{\bfseries Docente tutor:\par}
+Ing. Jose Rafael Delgado Bastidas\par
+
+\vfill
+{\large Arequipa, 25 de noviembre de 2026\par}
+\end{titlepage}
+
+\pagenumbering{arabic}
+{\small\tableofcontents}\thispagestyle{fancy}
+\newpage
+
+\subsection*{Propósito del documento y alcance del entregable}
+El presente informe documenta de manera consolidada y formal el trabajo técnico desarrollado para el \textbf{Segundo entregable} de la asignatura Calidad de Software. En cumplimiento del plan de entrega adoptado por el equipo, el alcance de este hito abarca exhaustivamente las cuatro primeras guías del proyecto:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Guía G01 (Requerimientos de Software):} Congelamiento de la línea base v1.0, formalización de la técnica de Usuario Representado (H-01 a H-05), especificación formal de 10 RF y 8 RNF bajo IEEE Std 830, roles, cronograma y resolución de 4 conflictos.
+  \item \textbf{Guía G02 (Proceso de Requerimientos):} Modelado del ciclo de vida de estados en PlantUML/SVG, gestor de seguimiento estructurado (CSV), historial de 5 requisitos, aprobación formal del cambio CC-01 (stock de seguridad) dando origen a la ERS v1.1, y rechazo fundamentado del cambio CC-02.
+  \item \textbf{Guía G03 (Análisis de Sistemas):} Documento de Diseño de Software (SDD) bajo directrices IEEE Std 1016, arquitectura por capas con aislamiento del paquete de servicio para JaCoCo ($\geq 80$\%), 4 diagramas UML vectoriales, 3 casos de uso detallados, modelo relacional en 3FN y mockups de interfaz de usuario.
+  \item \textbf{Guía G04 (Dimensionamiento y Estimación):} Conteo funcional detallado NESMA (69 UFP), medición de movimientos de datos COSMIC (40 CFP), estimación paramétrica COCOMO 81 Orgánico (9.34 PM, 5.86 meses), modelado de escenarios de 1 y 3 personas con sobrecosto de coordinación (+15\%), análisis de sensibilidad ($\pm 20$\%) y confrontación con las 72.0 horas reales registradas.
+\end{enumerate}
+
+\textbf{Declaración de limitación metodológica:} Esta entrega es \textbf{estrictamente documental y de análisis arquitectónico}. No se incluye código ejecutable del producto en esta etapa, garantizando la aprobación del diseño antes de su construcción. Las guías G05 a G09 (SVN, riesgos en PILAR, JUnit, JMeter y Selenium), así como la codificación del cambio CC-01 y la confrontación final contra las horas totales de desarrollo, quedan \textbf{declaradas formalmente como pendientes} para la entrega final del 02 de diciembre de 2026.
+
+\vspace{0.8em}
+\textbf{Versión del documento:} v1.0 \quad \textbf{Estado:} aprobado por el equipo \quad \textbf{Fecha:} 2026-11-25
+\newpage
+
+% ==============================================================================
+% SECCIÓN 1: G01 REQUERIMIENTOS DE SOFTWARE
+% ==============================================================================
+\Needspace*{14\baselineskip}\section{Guía G01: Requerimientos de Software}
+
+\Needspace*{8\baselineskip}\subsection{Problema actual y contexto del negocio}
+En una librería y papelería minorista de un solo local comercial, la toma de pedidos en mostrador y el control de inventario se gestionan tradicionalmente mediante cuadernos, hojas sueltas o canales no transaccionales (WhatsApp). Este esquema operativo genera deficiencias críticas:
+\begin{itemize}
+  \item Ventas de títulos y útiles agotados al no verificarse el stock físico en tiempo real.
+  \item Desabastecimiento abrupto de artículos de alta demanda al no existir control de stock mínimo ni stock de seguridad.
+  \item Errores aritméticos en el cálculo manual de importes y subtotales en mostrador.
+  \item Falta de trazabilidad en el ciclo de pedidos y descontrol en la recepción de lotes de reposición de distribuidores.
+\end{itemize}
+
+\Needspace*{8\baselineskip}\subsection{Dentro y fuera de alcance del producto}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.45\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.55\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Dentro del alcance del sistema} & \textbf{\color{white}Fuera del alcance (Exclusiones formales)} \\
+\endfirsthead
+\multicolumn{2}{@{}l}{\footnotesize\itshape (continuación)}\\
+\rowcolor{azul}\textbf{\color{white}Dentro del alcance del sistema} & \textbf{\color{white}Fuera del alcance (Exclusiones formales)} \\
+\endhead
+\bottomrule
+\endlastfoot
+Catálogo de libros y papelería con stock disponible y stock mínimo. & Pagos electrónicos en línea (pasarelas de pago, tarjetas de crédito). \\
+Registro de pedidos en mostrador por el Vendedor con cálculo automático de totales. & Facturación electrónica oficial con validación tributaria directa (SUNAT). \\
+Validación de stock vendible con reserva de seguridad (RF-06 / CC-01). & Integración telemática automática con sistemas de distribuidoras o editoriales. \\
+Bandeja de pedidos para confirmación, rechazo con motivo, entrega y anulación por Administrador. & Gestión de delivery, despacho a domicilio y ruteo logístico. \\
+Registro de lotes de ingreso por reposición de mercadería (proveedor, cantidad y costo). & Soporte para múltiples sucursales o almacenes geográficamente distribuidos. \\
+Reporte consolidado de ventas por rango de fechas y alerta de stock mínimo. & Aplicación móvil nativa (Android / iOS). \\
+Autenticación de usuarios y restricción estricta de funciones por rol. & Pedidos por encargo sin stock disponible en tienda (Solicitud CC-02 rechazada). \\*
+\end{longtable}
+}
+
+\Needspace*{8\baselineskip}\subsection{Elicitación y declaración de Usuario Representado}
+En estricto cumplimiento de la Regla 1 del proyecto (\textit{no inventar evidencia ni falsificar respuestas de campo}), se formalizó la declaración de \textbf{Usuario Representado} (\texttt{05\_declaracion\_usuario.md}). Debido al plazo acotado de las entregas académicas, el equipo modeló dos perfiles operacionales representativos basados en las prácticas comunes del rubro librero:
+\begin{itemize}
+  \item \textbf{Administrador representado:} Responsable de la gestión de compras, alta de catálogo, fijación de precios, recepción de mercadería y control transaccional de pedidos.
+  \item \textbf{Vendedor representado:} Operador de mostrador que requiere atención rápida al cliente, búsqueda ágil en catálogo y prevención de errores de cálculo.
+\end{itemize}
+A partir de la aplicación del guion de entrevista estructurada y cuestionario operacional, se consolidaron los cinco hallazgos clave (\texttt{H-01} a \texttt{H-05}) detallados en \texttt{04\_resultados.md}, dando origen a la formulación de los requisitos funcionales.
+
+\Needspace*{8\baselineskip}\subsection{Roles y matriz de permisos rol \texorpdfstring{$\times$}{x} función}
+El sistema distingue dos roles mutuamente excluyentes con separación rigurosa de privilegios:
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.55\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.23\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Función del sistema} & \textbf{\color{white}Rol Vendedor} & \textbf{\color{white}Rol Administrador} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}Función del sistema} & \textbf{\color{white}Rol Vendedor} & \textbf{\color{white}Rol Administrador} \\
+\endhead
+\bottomrule
+\endlastfoot
+Autenticación segura en el sistema (RF-01) & Permitido & Permitido \\
+\rowcolor{gris}Consultar catálogo y stock vendible (RF-04) & Permitido & Permitido \\
+Registrar pedido en mostrador (RF-05, RF-06) & Permitido & Permitido \\
+\rowcolor{gris}Alta, modificación y baja de productos (RF-03) & Denegado (403) & Permitido \\
+Confirmar o rechazar pedidos con motivo (RF-07) & Denegado (403) & Permitido \\
+\rowcolor{gris}Registrar entrega y anulación de pedidos (RF-08) & Denegado (403) & Permitido \\
+Registrar ingreso de reposición de mercadería (RF-09) & Denegado (403) & Permitido \\
+\rowcolor{gris}Emitir reporte consolidado de ventas y stock mínimo (RF-10) & Denegado (403) & Permitido \\*
+\end{longtable}
+}
+
+\Needspace*{14\baselineskip}\subsection{Requisitos Funcionales (Línea Base v1.1)}
+Los 10 Requisitos Funcionales poseen identificación unívoca, prioridad, proceso asociado y criterio de aceptación observable y verificable:
+{\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.31\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.40\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Descripción funcional} & \textbf{\color{white}Proceso} & \textbf{\color{white}Prior.} & \textbf{\color{white}Criterio de aceptación observable} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Descripción funcional} & \textbf{\color{white}Proceso} & \textbf{\color{white}Prior.} & \textbf{\color{white}Criterio de aceptación observable} \\
+\endhead
+\bottomrule
+\endlastfoot
+RF-01 & Autenticar usuarios mediante usuario y contraseña encriptada. & Transversal & Alta & Credenciales válidas redirigen a vista según rol; credenciales inválidas muestran mensaje de error y no crean sesión. \\
+\rowcolor{gris}RF-02 & Restringir funciones y vistas según rol (Vendedor / Administrador). & Transversal & Alta & Menús no autorizados ocultos para Vendedor; acceso por URL directa a rutas admin devuelve HTTP 403 y se audita. \\
+RF-03 & Alta, modificación y baja lógica de productos (título, autor, ISBN, categoría, precio, stock, stock mínimo). & Soporte & Alta & Producto creado aparece de inmediato en catálogo; cambios persisten; un ítem dado de baja no se puede vender pero se conserva en históricos. \\
+\rowcolor{gris}RF-04 & Consultar catálogo con stock en tiempo real y filtros por título, autor, ISBN o categoría. & P1 & Alta & Filtrar devuelve coincidencias parciales con stock vendible actual; si no hay coincidencias muestra mensaje «Sin resultados». \\
+RF-05 & Registrar pedido agregando ítems y cantidades, calculando el total automáticamente. & P1 & Alta & Pantalla calcula subtotales y total sin desfase aritmético; al guardar, genera ID único en estado \texttt{REGISTRADO}. \\
+\rowcolor{gris}RF-06\newline\textbf{(v1.1)} & \textbf{Impedir registrar o confirmar pedidos que excedan el stock vendible, reservando el stock de seguridad (CC-01).} & \textbf{P1 / P2} & \textbf{Alta} & \textbf{Con stock 10 y mínimo 3, stock vendible es 7. Pedir 8 es bloqueado con alerta; pedir 7 es aceptado. Al confirmar se revalida la reserva de seguridad.} \\
+RF-07 & Confirmar o rechazar pedidos, exigiendo motivo al rechazar y descontando stock al confirmar. & P2 & Alta & Confirmar pasa el pedido a \texttt{CONFIRMADO} y descuenta stock físico; rechazar exige texto de motivo y deja pedido en \texttt{RECHAZADO} sin alterar stock. \\
+\rowcolor{gris}RF-08 & Registrar entrega física de pedidos confirmados y anulación con restitución de inventario. & P2 & Media & Pedido \texttt{CONFIRMADO} pasa a \texttt{ENTREGADO} al marcar entrega; anular un pedido confirmado repone el stock debitado; un pedido entregado no admite anulación. \\
+RF-09 & Registrar ingreso de mercadería por reposición (proveedor, producto, cantidad, costo unitario). & P3 & Alta & Ingresar $N$ unidades ($N > 0$) sobre stock $S$ actualiza inmediatamente a $S + N$ y guarda el comprobante del lote recibido. \\
+\rowcolor{gris}RF-10 & Emitir reporte consolidado de ventas por rango de fechas Desde/Hasta y alerta de ítems bajo stock mínimo. & Reporte & Media & Filtrar por fechas totaliza ventas cuadrando al 100\% con pedidos confirmados/entregados; lista ítems con $stock \leq stock\_m\text{í}nimo$. \\*
+\end{longtable}
+}
+
+\Needspace*{14\baselineskip}\subsection{Requisitos No Funcionales cuantitativos y verificables}
+Los 8 RNF constituyen exigencias de calidad propuestas por el equipo para orientar las futuras pruebas de laboratorio:
+{\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.09\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.38\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Atributo} & \textbf{\color{white}Requisito medible y umbral objetivo} & \textbf{\color{white}Prior.} & \textbf{\color{white}Método de verificación previsto} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Atributo} & \textbf{\color{white}Requisito medible y umbral objetivo} & \textbf{\color{white}Prior.} & \textbf{\color{white}Método de verificación previsto} \\
+\endhead
+\bottomrule
+\endlastfoot
+RNF-01 & Rendimiento & Con 10 usuarios concurrentes, tiempo $p_{95}$ de consultar catálogo y registrar pedido $\leq 2,0$ s. & Alta & Prueba de carga en Apache JMeter (G08), percentil 95 sobre 100 transacciones. \\
+\rowcolor{gris}RNF-02 & Fiabilidad & Tasa de error transaccional $\leq 1,0$\% bajo estrés de 10 minutos con 10 hilos concurrentes. & Alta & Monitor de transacciones y reporte agregado en Apache JMeter (G08). \\
+RNF-03 & Seguridad & Contraseñas almacenadas con dispersión hash (BCrypt); 100\% de accesos no autorizados denegados. & Alta & Inspección de base de datos y tests automáticos de denegación en JUnit/Selenium (G07, G09). \\
+\rowcolor{gris}RNF-04 & Usabilidad & Vendedor nuevo registra pedido de 3 ítems en $\leq 3$ min y $\leq 6$ pasos operacionales sin asistencia. & Media & Ensayo cronometrado con usuario y automatización de flujo en Selenium WebDriver (G09). \\
+RNF-05 & Persistencia & El 100\% de los registros se conservan intactos tras reiniciar la aplicación y el motor de datos. & Alta & Test automatizado: inserción de datos, reinicio de servicios y comparación de paridad en BD. \\
+\rowcolor{gris}RNF-06 & Mantenibilidad & Cobertura de líneas $\geq 80,0$\% en paquete de lógica de negocio (\texttt{com.libreria.service}). & Media & Generación y auditoría de reporte JaCoCo mediante \texttt{mvn verify} en pipeline (G07). \\
+RNF-07 & Portabilidad & Visualización y funcionamiento correcto en Google Chrome (v120 o superior) en escritorio. & Media & Ejecución de suite Selenium WebDriver configurada sobre ChromeDriver v120+ (G09). \\
+\rowcolor{gris}RNF-08 & Integridad concurrente & Cero (0) casos de stock negativo bajo peticiones de confirmación concurrentes sobre el mismo ítem. & Alta & Pruebas unitarias multi-hilo en JUnit 5 con \texttt{ExecutorService} y prueba de concurrencia en JMeter. \\*
+\end{longtable}
+}
+
+\Needspace*{14\baselineskip}\subsection{Reglas de negocio y resolución de conflictos}
+\textbf{Reglas de Negocio Centrales:}
+\begin{enumerate}
+  \item \textbf{RN-01:} Ningún pedido puede registrarse ni confirmarse si la cantidad demandada supera el stock vendible ($StockVendible = StockF\text{í}sico - StockM\text{í}nimo$).
+  \item \textbf{RN-02:} Solo el usuario con rol Administrador tiene privilegios para confirmar, rechazar, anular pedidos, registrar reposición y administrar productos.
+  \item \textbf{RN-03:} El stock físico de cualquier producto es estrictamente mayor o igual a cero ($stock \geq 0$) bajo cualquier condición de carga concurrente.
+  \item \textbf{RN-04:} El total del pedido es la sumatoria de subtotales: $\text{Total} = \sum (\text{precio\_unitario} \times \text{cantidad})$.
+  \item \textbf{RN-05:} Ciclo de vida del pedido: \texttt{registrado} $\rightarrow$ \texttt{confirmado} $\rightarrow$ \texttt{entregado}, con ramas \texttt{rechazado} y \texttt{anulado}.
+  \item \textbf{RN-06:} Confirmar un pedido descuenta el stock; anular un pedido confirmado restituye inmediatamente las unidades debitadas.
+\end{enumerate}
+
+\textbf{Conflictos resueltos (\texttt{conflictos\_requisitos.md}):}
+\begin{itemize}
+  \item \textbf{C-01 (Seguridad vs. Usabilidad):} La sesión permanece activa durante la jornada laboral en mostrador; el login no cuenta en los 6 pasos del pedido, preservando el 100\% de denegaciones de rol sin penalizar rapidez.
+  \item \textbf{C-02 (Rechazo estricto sin stock vs. Pedidos por encargo):} Los encargos quedan fuera del alcance; la regla de stock se aplica de forma estricta para evitar sobrecostos inasumibles (+22 h).
+  \item \textbf{C-03 (Rapidez al registrar vs. Validación exhaustiva):} Validación asíncrona reactiva al agregar cada ítem; el recálculo pesado y bloqueo se ejecuta únicamente durante la confirmación administrativa.
+  \item \textbf{C-04 (Integridad atómica vs. Latencia de servicio):} Bloqueo pesimista localizado exclusivamente a nivel de fila del producto afectado (\texttt{PESSIMISTIC\_WRITE}); la integridad prevalece sobre la latencia.
+\end{itemize}
+\newpage
+
+% ==============================================================================
+% SECCIÓN 2: G02 PROCESO DE REQUERIMIENTOS
+% ==============================================================================
+\Needspace*{14\baselineskip}\section{Guía G02: Proceso de Requerimientos}
+
+\Needspace*{8\baselineskip}\subsection{Flujo de estados de un requisito}
+El ciclo de vida de un requisito sigue un flujo riguroso para asegurar que ningún ítem se construya sin antes haber sido analizado y validado en la línea base:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{flujo_estados.png}
+\caption{Diagrama de estados del ciclo de vida de un requisito (fuente: \texttt{flujo\_estados.puml}, exportado a \texttt{flujo\_estados.svg}).}
+\label{fig:estados}
+\end{figure}
+\begin{center}
+\par\vspace{0.4em}
+{\footnotesize \textbf{Estado actual en Entrega 2:} Todos los 18 requisitos se encuentran formalmente en estado \textbf{Aprobado} (Línea Base congelada v1.0 / v1.1). Las transiciones a Implementado y Verificado se declaran pendientes para el Hito 3.}
+\end{center}
+
+\Needspace*{8\baselineskip}\subsection{Gestor de seguimiento y trayectoria de 5 requisitos}
+En sustitución técnica de herramientas obsoletas (REM/OSMRT), el equipo implementó la hoja estructurada \texttt{seguimiento\_requisitos.csv}. Se documentó la trayectoria real de 5 requisitos representativos:
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.22\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Requisito} & \textbf{\color{white}Transición} & \textbf{\color{white}Fecha} & \textbf{\color{white}Responsable} & \textbf{\color{white}Evidencia / Justificación} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}Requisito} & \textbf{\color{white}Transición} & \textbf{\color{white}Fecha} & \textbf{\color{white}Responsable} & \textbf{\color{white}Evidencia / Justificación} \\
+\endhead
+\bottomrule
+\endlastfoot
+RF-05 (Pedidos) & Registrado $\rightarrow$ Analizado & 2026-11-15 & E. Quispe & Análisis de pasos y cálculo en ERS v0.1. \\
+RF-05 & Analizado $\rightarrow$ Aprobado & 2026-11-24 & R. Quispe & Congelado en Línea Base v1.0. \\
+\rowcolor{gris}RF-06 (Stock) & Registrado $\rightarrow$ Analizado & 2026-11-15 & R. Quispe & Análisis del conflicto C-02 en ERS v0.1. \\
+\rowcolor{gris}RF-06 & Analizado $\rightarrow$ Aprobado & 2026-11-24 & J. Salas & Aprobado en v1.0 y refinado a v1.1 por CC-01. \\
+RF-07 (Confirmar) & Registrado $\rightarrow$ Analizado & 2026-11-15 & E. Quispe & Especificación de motivo obligatorio en ERS. \\
+RF-07 & Analizado $\rightarrow$ Aprobado & 2026-11-24 & R. Quispe & Aprobado en Línea Base v1.0. \\
+\rowcolor{gris}RF-09 (Reposición) & Registrado $\rightarrow$ Analizado & 2026-11-15 & J. Salas & Definición de campos de reposición. \\
+\rowcolor{gris}RF-09 & Analizado $\rightarrow$ Aprobado & 2026-11-24 & E. Quispe & Aprobado en Línea Base v1.0. \\
+RNF-08 (Integridad) & Registrado $\rightarrow$ Analizado & 2026-11-15 & J. Salas & Resolución de C-04 con bloqueo atómico. \\
+RNF-08 & Analizado $\rightarrow$ Aprobado & 2026-11-24 & R. Quispe & Aprobado en v1.0 y v1.1 por CC-01. \\*
+\end{longtable}
+}
+
+\Needspace*{8\baselineskip}\subsection{Solicitudes de cambio controladas (CC-01 y CC-02)}
+\begin{itemize}
+  \item \textbf{CC-01 (Stock de seguridad no vendible): APROBADA.}
+    \begin{itemize}
+      \item \textbf{Motivo:} Proteger a la librería frente al quiebre de stock de mostrador antes de recibir el lote de reposición ($StockVendible = StockF\text{í}sico - StockM\text{í}nimo$).
+      \item \textbf{Impacto evaluado:} Diseño (+0.5 h), Codificación (+2.0 h), Pruebas (+2.0 h). Esfuerzo total: 4.5 h-persona. Plazo: +0 días (absorbible).
+      \item \textbf{Acción en Entrega 2:} Actualización formal de la ERS a \textbf{v1.1} y diseño arquitectónico en SDD v1.0. Su codificación y pruebas unitarias quedan formalmente declaradas como pendientes para el Hito 3.
+    \end{itemize}
+  \item \textbf{CC-02 (Pedidos por encargo sin stock): RECHAZADA CON SUSTENTO.}
+    \begin{itemize}
+      \item \textbf{Motivo:} Vendedores solicitaron registrar órdenes cuando el producto tiene stock cero.
+      \item \textbf{Impacto evaluado:} Requiere reestructurar la BD, crear estados diferidos, alterar el flujo FIFO de reposición y añade +22.0 h de desarrollo.
+      \item \textbf{Justificación de rechazo:} Introduce riesgo crítico de no entregar el producto en la fecha límite (02-12-2026) y vulnera el requisito RNF-08. Se pospone para una versión v2.0 futura.
+    \end{itemize}
+\end{itemize}
+\newpage
+
+% ==============================================================================
+% SECCIÓN 3: G03 ANÁLISIS DE SISTEMAS
+% ==============================================================================
+\Needspace*{14\baselineskip}\section{Guía G03: Análisis de Sistemas}
+
+\Needspace*{8\baselineskip}\subsection{Arquitectura lógica en 3 capas y aislamiento de servicios}
+En el documento \texttt{SDD\_v1.0.md} (referencia IEEE Std 1016) se formaliza una arquitectura desacoplada:
+\begin{enumerate}
+  \item \textbf{Capa de Presentación (\texttt{com.libreria.controller}):} Controladores web HTTP/REST y validación Bean Validation (\texttt{@Valid}, \texttt{@NotNull}, \texttt{@Min}).
+  \item \textbf{Capa de Lógica de Negocio (\texttt{com.libreria.service}):} Servicios transaccionales (\texttt{PedidoService}, \texttt{InventarioService}, \texttt{ProductoService}). Esta capa se mantiene libre de dependencias de interfaz para garantizar la meta de cobertura $\geq 80$\% en JaCoCo (RNF-06).
+  \item \textbf{Capa de Persistencia (\texttt{com.libreria.repository}):} Entidades JPA y repositorios Spring Data JPA con pool de conexiones HikariCP.
+\end{enumerate}
+
+\Needspace*{8\baselineskip}\subsection{Diagrama de casos de uso}
+La Figura~\ref{fig:cu} define la frontera del sistema, la separación de privilegios entre Vendedor y Administrador y las funciones excluidas del alcance (cubre RF-01 a RF-10).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{casos_uso.png}
+\caption{Diagrama de casos de uso del sistema (fuente: \texttt{casos\_uso.puml}).}
+\label{fig:cu}
+\end{figure}
+
+\Needspace*{8\baselineskip}\subsection{Diagrama de clases del dominio}
+La Figura~\ref{fig:clases} muestra el modelo orientado a objetos y el aislamiento de la capa \texttt{com.libreria.service} (RF-03, RF-05, RF-06, RNF-06).
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{clases.png}
+\caption{Diagrama de clases del dominio y de los servicios (fuente: \texttt{clases.puml}).}
+\label{fig:clases}
+\end{figure}
+
+\Needspace*{8\baselineskip}\subsection{Modelo de datos relacional y restricciones de integridad}
+El esquema físico (Figura~\ref{fig:er}) se compone de 5 tablas normalizadas en 3FN:
+\begin{itemize}
+  \item \texttt{usuario} (\underline{id}, username [UK], password\_hash, nombre\_completo, rol, activo, fecha\_creacion).
+  \item \texttt{producto} (\underline{id}, isbn [UK], titulo, autor, categoria, precio, stock\_fisico, stock\_minimo, activo), con restricciones \texttt{CHECK (stock\_fisico >= 0)} y \texttt{CHECK (stock\_minimo >= 0)}.
+  \item \texttt{pedido} (\underline{id}, fecha\_registro, estado, total, motivo\_rechazo, vendedor\_id [FK], admin\_id [FK]).
+  \item \texttt{detalle\_pedido} (\underline{id}, pedido\_id [FK], producto\_id [FK], cantidad, precio\_unitario, subtotal), con \texttt{CHECK (cantidad > 0)}.
+  \item \texttt{ingreso\_mercaderia} (\underline{id}, fecha\_ingreso, proveedor, producto\_id [FK], cantidad, costo\_unitario, costo\_total, admin\_id [FK]).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{entidad_relacion.png}
+\caption{Diagrama entidad-relación del esquema físico en 3FN (fuente: \texttt{entidad\_relacion.puml}).}
+\label{fig:er}
+\end{figure}
+
+\Needspace*{8\baselineskip}\subsection{Modelado dinámico y concurrencia (RNF-08 y CC-01)}
+Para satisfacer RNF-08 (cero casos de stock negativo) y la regla de stock vendible de CC-01, la confirmación de un pedido se modela con bloqueo pesimista a nivel de base de datos (Figura~\ref{fig:secuencia}):
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{secuencia_pedido.png}
+\caption{Diagrama de secuencia de la confirmación de un pedido con bloqueo pesimista (fuente: \texttt{secuencia\_pedido.puml}).}
+\label{fig:secuencia}
+\end{figure}
+\texttt{InventarioService} valida que $\text{cantidad} \leq (\text{stock\_fisico} - \text{stock\_minimo})$. Si la condición se cumple, descuenta atómicamente el stock físico y confirma el pedido; si la condición falla por una venta simultánea, efectúa \texttt{rollback} impidiendo la inconsistencia.
+
+\Needspace*{8\baselineskip}\subsection{Casos de uso detallados y diseño de mockups}
+En \texttt{casos\_de\_uso\_detallados.md} se especificaron los 3 procesos centrales con actores, precondiciones, flujo principal, alternativos, excepciones y poscondiciones:
+\begin{itemize}
+  \item \textbf{CU-01 Registrar Pedido (Proceso P1):} Flujo en mostrador con búsqueda en catálogo y cálculo de total en pantalla en $\leq 6$ pasos (RNF-04).
+  \item \textbf{CU-02 Confirmar/Rechazar Pedido y Registrar Entrega (Proceso P2):} Acción exclusiva de Administrador con modal de motivo obligatorio de rechazo y restitución de stock al anular.
+  \item \textbf{CU-03 Reponer Inventario (Proceso P3):} Incremento de stock físico y registro auditable de proveedor y costo.
+\end{itemize}
+La especificación detallada paso a paso de los tres casos de uso se incluye en el Anexo~A y la descripción funcional de las vistas en el Anexo~B. Las 7 pantallas del sistema (V-01 a V-07) cuentan con su mockup visual vectorial (Figuras~\ref{fig:mk1} a~\ref{fig:mk7}).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{mockup_v01_login.png}
+\caption{Mockup V-01: Inicio de sesión (público).}
+\label{fig:mk1}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{mockup_v02_catalogo.png}
+\caption{Mockup V-02: Catálogo de productos y stock vendible (Vendedor / Administrador).}
+\label{fig:mk2}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{mockup_registro_pedido.png}
+\caption{Mockup V-03: Registro de pedido en mostrador (Vendedor).}
+\label{fig:mk3}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{mockup_bandeja_pedidos.png}
+\caption{Mockup V-04: Bandeja de gestión de pedidos (Administrador).}
+\label{fig:mk4}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{mockup_v05_productos.png}
+\caption{Mockup V-05: Mantenimiento de productos con modal de alta (Administrador).}
+\label{fig:mk5}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{mockup_v06_reposicion.png}
+\caption{Mockup V-06: Reposición e ingreso de mercadería (Administrador).}
+\label{fig:mk6}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{mockup_v07_reporte.png}
+\caption{Mockup V-07: Reporte consolidado de ventas y stock mínimo (Administrador).}
+\label{fig:mk7}
+\end{figure}
+
+\Needspace*{8\baselineskip}\subsection{Utilidad de cada diagrama}
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.33\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.30\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Diagrama} & \textbf{\color{white}Pregunta que responde} & \textbf{\color{white}Decisión de diseño vinculada} & \textbf{\color{white}Requisitos} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}Diagrama} & \textbf{\color{white}Pregunta que responde} & \textbf{\color{white}Decisión de diseño vinculada} & \textbf{\color{white}Requisitos} \\
+\endhead
+\bottomrule
+\endlastfoot
+Casos de uso (Fig.~\ref{fig:cu}) & ¿Quién puede hacer qué y qué queda fuera del alcance? & Fronteras del sistema y separación de privilegios Vendedor/Administrador. & RF-01 a RF-10 \\
+\rowcolor{gris}Clases (Fig.~\ref{fig:clases}) & ¿Cuáles son los objetos del negocio y cómo se estructura el software para ser probado? & Relaciones pedido--detalle--producto y desacoplamiento de \texttt{com.libreria.service} ($\geq 80$\% JaCoCo). & RF-03, RF-05, RF-06, RNF-06 \\
+Secuencia (Fig.~\ref{fig:secuencia}) & ¿Cómo se confirma un pedido sin stock negativo ni vender el stock de seguridad? & Bloqueo \texttt{SELECT FOR UPDATE}, validación de stock vendible y persistencia atómica. & RF-06, RF-07, RNF-08 \\
+\rowcolor{gris}Entidad-relación (Fig.~\ref{fig:er}) & ¿Qué restricciones del motor SQL previenen la corrupción de datos? & 5 tablas en 3FN, claves foráneas y \texttt{CHECK (stock\_fisico >= 0)}. & RNF-03, RNF-05, RNF-08 \\
+Estados de requisito (Fig.~\ref{fig:estados}) & ¿Cómo madura un requisito hasta su aprobación o cierre? & Trazabilidad formal y control de cambios. & Transversal G02 \\*
+\end{longtable}
+}
+\newpage
+
+% ==============================================================================
+% SECCIÓN 4: G04 DIMENSIONAMIENTO Y ESTIMACIÓN
+% ==============================================================================
+\Needspace*{14\baselineskip}\section{Guía G04: Dimensionamiento y Estimación}
+
+\Needspace*{8\baselineskip}\subsection{Frontera de medición funcional}
+La frontera funcional delimitada en el libro \texttt{estimacion.xlsx} cubre los 10 RF del sistema y la regla refinada por CC-01. Se excluyen formalmente pasarelas de pago, facturación electrónica tributaria, pedidos por encargo y aplicaciones móviles.
+
+\Needspace*{8\baselineskip}\subsection{Medición funcional NESMA detallada (ISO/IEC 24570)}
+Bajo el conteo detallado de NESMA 2.2, se determinaron los Puntos de Función no ajustados (UFP):
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.35\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.20\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Componente Funcional} & \textbf{\color{white}Tipo} & \textbf{\color{white}RET / FTR} & \textbf{\color{white}DET} & \textbf{\color{white}Puntos de Función (FP)} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}Componente Funcional} & \textbf{\color{white}Tipo} & \textbf{\color{white}RET / FTR} & \textbf{\color{white}DET} & \textbf{\color{white}Puntos de Función (FP)} \\
+\endhead
+\bottomrule
+\endlastfoot
+producto (Catálogo y stock) & ILF & 1 & 9 & 7 FP (Baja) \\
+\rowcolor{gris}pedido\_con\_detalle (Órdenes y líneas) & ILF & 2 & 11 & 10 FP (Media) \\
+usuario (Credenciales y roles) & ILF & 1 & 7 & 7 FP (Baja) \\
+\rowcolor{gris}ingreso\_mercaderia (Reposición) & ILF & 1 & 8 & 7 FP (Baja) \\
+Archivos de interfaz externa & EIF & 0 & 0 & 0 FP (N/A) \\
+\midrule
+\rowcolor{azul!15}\textbf{Subtotal Funciones de Datos} & \multicolumn{3}{c}{\textbf{ILF + EIF}} & \textbf{31 FP (44.9 \%)} \\
+\midrule
+Autenticación / Login (RF-01) & EI & 1 & 3 & 3 FP (Baja) \\
+\rowcolor{gris}Alta / Edición de producto (RF-03) & EI & 1 & 8 & 4 FP (Media) \\
+Registrar pedido (RF-05, RF-06) & EI & 2 & 6 & 4 FP (Media) \\
+\rowcolor{gris}Confirmar / Rechazar pedido (RF-07) & EI & 2 & 4 & 4 FP (Media) \\
+Registrar entrega / Anular (RF-08) & EI & 2 & 4 & 4 FP (Media) \\
+\rowcolor{gris}Registrar reposición mercadería (RF-09) & EI & 2 & 6 & 4 FP (Media) \\
+Reporte consolidado de ventas (RF-10) & EO & 3 & 8 & 5 FP (Media) \\
+\rowcolor{gris}Alerta de stock vendible (RF-06/CC-01) & EO & 1 & 3 & 4 FP (Baja) \\
+Consultar catálogo con filtros (RF-04) & EQ & 1 & 6 & 3 FP (Baja) \\
+\rowcolor{gris}Consultar pedidos por estado (RF-07) & EQ & 2 & 5 & 3 FP (Baja) \\
+\midrule
+\rowcolor{azul!15}\textbf{Subtotal Funciones Transaccionales} & \multicolumn{3}{c}{\textbf{EI (23) + EO (9) + EQ (6)}} & \textbf{38 FP (55.1 \%)} \\
+\midrule
+\rowcolor{verde!20}\textbf{TOTAL TAMAÑO FUNCIONAL NESMA} & \multicolumn{3}{c}{\textbf{Puntos de Función No Ajustados (UFP)}} & \textbf{69 UFP} \\*
+\end{longtable}
+}
+
+\Needspace*{8\baselineskip}\subsection{Medición funcional COSMIC v4.0.2 (ISO/IEC 19761)}
+Cada movimiento individual cuenta exactamente 1 CFP (sin mezclar con unidades NESMA):
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.45\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Proceso Funcional COSMIC} & \textbf{\color{white}E} & \textbf{\color{white}X} & \textbf{\color{white}R} & \textbf{\color{white}W} & \textbf{\color{white}Total CFP} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}Proceso Funcional COSMIC} & \textbf{\color{white}E} & \textbf{\color{white}X} & \textbf{\color{white}R} & \textbf{\color{white}W} & \textbf{\color{white}Total CFP} \\
+\endhead
+\bottomrule
+\endlastfoot
+FP-01 Iniciar sesión / Autenticación (RF-01) & 1 & 2 & 1 & 0 & 4 CFP \\
+\rowcolor{gris}FP-02 Consultar catálogo con filtros (RF-04) & 1 & 1 & 1 & 0 & 3 CFP \\
+FP-03 Administrar producto en catálogo (RF-03) & 1 & 1 & 1 & 1 & 4 CFP \\
+\rowcolor{gris}FP-04 Registrar pedido en mostrador (RF-05, RF-06) & 1 & 1 & 1 & 2 & 5 CFP \\
+FP-05 Confirmar pedido y débito atómico (RF-07, CC-01) & 1 & 1 & 3 & 2 & 7 CFP \\
+\rowcolor{gris}FP-06 Anular pedido y restituir stock (RF-08) & 1 & 1 & 2 & 2 & 6 CFP \\
+FP-07 Registrar reposición de mercadería (RF-09) & 1 & 1 & 1 & 2 & 5 CFP \\
+\rowcolor{gris}FP-08 Emitir reporte consolidado (RF-10) & 1 & 2 & 3 & 0 & 6 CFP \\
+\midrule
+\rowcolor{verde!20}\textbf{TOTAL MOVIMIENTOS COSMIC} & \textbf{8} & \textbf{10} & \textbf{13} & \textbf{9} & \textbf{40 CFP} \\*
+\end{longtable}
+}
+
+\Needspace*{8\baselineskip}\subsection{Estimación paramétrica COCOMO 81 Orgánico y Backfiring}
+\begin{itemize}
+  \item \textbf{Conversión FP $\rightarrow$ KLOC (Java):} Factor estandarizado de QSM/Capers Jones para Java = 53 LOC/FP.
+    $$\text{LOC} = 69\text{ UFP} \times 53 = 3,657\text{ líneas} \implies \mathbf{3.657\text{ KLOC}}$$
+  \item \textbf{Ecuación de Esfuerzo Nominal (Modo Orgánico: $a=2.4, b=1.05$):}
+    $$\text{PM} = 2.4 \times (3.657)^{1.05} \approx \mathbf{9.34\text{ Persona-Mes (PM)}}$$
+  \item \textbf{Ecuación de Duración Nominal ($c=2.5, d=0.38$):}
+    $$\text{TDEV} = 2.5 \times (9.34)^{0.38} \approx \mathbf{5.86\text{ Meses}}$$
+\end{itemize}
+
+\Needspace*{8\baselineskip}\subsection{Análisis de costo, plazo y escenarios (1 y 3 personas)}
+\textbf{Parámetros explícitos declarados:}
+\begin{itemize}
+  \item Horas por Persona-Mes: 160 horas.
+  \item Tarifa horaria: \textbf{S/ 25.00 por hora} (supuesto declarado para perfil universitario en Arequipa).
+  \item Sobrecosto de coordinación para 3 personas: \textbf{+15 \% (factor 1.15)} por la Ley de Brooks.
+  \item Dedicación académica por estudiante: 60 horas al mes (15 horas semanales por carga de cursos).
+\end{itemize}
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.35\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.30\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.35\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Métrica / Dimensión} & \textbf{\color{white}Escenario A (1 Persona)} & \textbf{\color{white}Escenario B (3 Personas)} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}Métrica / Dimensión} & \textbf{\color{white}Escenario A (1 Persona)} & \textbf{\color{white}Escenario B (3 Personas)} \\
+\endhead
+\bottomrule
+\endlastfoot
+Esfuerzo de desarrollo & 9.34 PM (Nominal) & 10.74 PM (+15\% coordinación) \\
+\rowcolor{gris}Esfuerzo total en horas & 1,494.4 horas & 1,718.4 horas de equipo \\
+Capacidad mensual de trabajo & 60 horas/mes (parcial) & 180 horas/mes (3 x 60 h/mes) \\
+\rowcolor{gris}Duración estimada en semanas & 104.6 semanas & \textbf{40.1 semanas} \\
+Costo económico total & S/ 37,360.00 & \textbf{S/ 42,960.00} \\
+\rowcolor{gris}Costo por integrante & S/ 37,360.00 & S/ 14,320.00 por persona \\*
+\end{longtable}
+}
+
+\Needspace*{8\baselineskip}\subsection{Sensibilidad \texorpdfstring{$\pm 20$\%}{+/- 20\%} y confrontación con horas reales}
+\textbf{Análisis de sensibilidad del tamaño (KLOC):}
+\begin{itemize}
+  \item \textbf{Tamaño -20\% (2.926 KLOC):} Esfuerzo 7.40 PM, Duración 31.8 semanas, Costo S/ 34,047.88.
+  \item \textbf{Caso Base (3.657 KLOC):} Esfuerzo 9.34 PM, Duración 40.1 semanas, Costo S/ 42,960.00.
+  \item \textbf{Tamaño +20\% (4.388 KLOC):} Esfuerzo 11.31 PM, Duración 48.6 semanas, Costo S/ 52,028.98.
+\end{itemize}
+
+\textbf{Confrontación con horas reales trabajadas (\texttt{registro\_horas\_reales.xlsx}):}
+\begin{itemize}
+  \item Horas reales registradas en Entrega 2: \textbf{72.0 horas} (G01: 18.5 h, G02: 12.0 h, G03: 25.0 h, G04: 16.5 h) frente a 85.0 horas presupuestadas para la fase de análisis.
+  \item \textbf{Declaración formal de limitación:} Como el producto no se construye en la Entrega 2, la confrontación es \textbf{PARCIAL}. La comparación definitiva contra el esfuerzo de construcción y pruebas se cerrará en el Hito 3.
+\end{itemize}
+\newpage
+
+% ==============================================================================
+% SECCIÓN 5: PLANIFICACIÓN GUÍAS G05 A G09
+% ==============================================================================
+\Needspace*{14\baselineskip}\section{Planificación de Guías G05 a G09 (Hito 3: Entrega Final)}
+
+\textbf{Declaración formal de alcance:} Las guías G05 a G09 quedan formalmente \textbf{fuera del alcance de la Entrega 2} y se ejecutarán íntegramente hacia la sustentación del 02 de diciembre de 2026:
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.64\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Guía} & \textbf{\color{white}Área de conocimiento} & \textbf{\color{white}Plan de trabajo y artefactos previstos para el Hito 3 (02-12-2026)} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}Guía} & \textbf{\color{white}Área de conocimiento} & \textbf{\color{white}Plan de trabajo y artefactos previstos para el Hito 3 (02-12-2026)} \\
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{G05} & Gestión de Configuración & Inicializar repositorio SVN en carpeta \texttt{lab}, importar línea base v1.1 como revisión inicial \texttt{r1}, ramas y control de cambios en código. \\
+\rowcolor{gris}\textbf{G06} & Gestión de Riesgos & Elaborar el proyecto en PILAR (\texttt{PilarBasic\_2026.1}), matriz Magerit de amenazas, salvaguardas y evaluación del riesgo residual. \\
+\textbf{G07} & Pruebas Unitarias & Codificar suite JUnit 5 + Mockito para \texttt{com.libreria.service}, medir cobertura JaCoCo ($\geq 80$\%) y registrar defecto controlado. \\
+\rowcolor{gris}\textbf{G08} & Pruebas de Rendimiento & Diseñar y ejecutar planes JMeter (\texttt{.jmx}) simulando 10 usuarios concurrentes, verificando $p_{95} \leq 2\,\text{s}$ y tasa de error $\leq 1$\%. \\
+\textbf{G09} & Gestión de la Calidad & Automatizar suite end-to-end con Selenium WebDriver sobre Chrome (v120+), validando el flujo en $\leq 6$ pasos operacionales. \\*
+\end{longtable}
+}
+
+% ==============================================================================
+% SECCIÓN 6: TRAZABILIDAD Y CONCLUSIONES
+% ==============================================================================
+\Needspace*{14\baselineskip}\section{Trazabilidad Global, Conclusiones y Próximos Pasos}
+
+\Needspace*{8\baselineskip}\subsection{Matriz de trazabilidad hasta la fase de diseño}
+En el archivo \texttt{transversales/matriz\_trazabilidad.xlsx} se consolidó el enlace entre cada uno de los 10 RF y 8 RNF y sus respectivos componentes arquitectónicos:
+\begin{itemize}
+  \item Cada RF cuenta con su caso de uso asociado (\texttt{CU-00} a \texttt{CU-08}), clase del modelo (\texttt{Usuario}, \texttt{Producto}, \texttt{Pedido}, \texttt{DetallePedido}, \texttt{IngresoMercaderia}), servicio transaccional (\texttt{PedidoService}, \texttt{InventarioService}), tabla física relacional y pantalla mockup (\texttt{V-01} a \texttt{V-07}).
+  \item Las columnas correspondientes a Código Fuente, Pruebas Unitarias, JMeter y Selenium han sido declaradas formalmente como \textbf{«Pendiente Hito 3»}.
+\end{itemize}
+
+\Needspace*{8\baselineskip}\subsection{Conclusiones generales de la Entrega 2}
+\begin{enumerate}
+  \item La consolidación de la línea base congelada v1.0 y la posterior incorporación formal del cambio CC-01 (stock de seguridad en v1.1) demuestran un riguroso gobierno de requisitos sin incurrir en desviación de alcance.
+  \item El diseño arquitectónico (SDD v1.0) resuelve con solvencia técnica la integridad del inventario bajo concurrencia (RNF-08) mediante bloqueo pesimista en SQL y desacopla la lógica de negocio para asegurar una alta testabilidad.
+  \item El dimensionamiento funcional independiente bajo NESMA (69 UFP) y COSMIC (40 CFP), articulado con COCOMO 81 Orgánico y simulado para 3 personas (40.1 semanas, S/ 42,960.00), dota al proyecto de una estimación auditable, matemáticamente consistente y contrastada parcialmente con 72.0 horas reales.
+\end{enumerate}
+
+\Needspace*{8\baselineskip}\subsection{Próximos pasos inmediatos (Ruta crítica Hito 3)}
+\begin{enumerate}
+  \item Incorporar las observaciones recibidas del docente en \texttt{observaciones\_docente\_entrega2.md}.
+  \item Ejecutar el primer commit formal a SVN (G05).
+  \item Construir las entidades, repositorios y servicios Spring Boot en \texttt{01\_Producto/src/}.
+  \item Codificar las suites JUnit 5/JaCoCo (G07), JMeter (G08) y Selenium (G09).
+  \item Cerrar la memoria final para la sustentación del 02 de diciembre de 2026.
+\end{enumerate}
+
+\input{anexos_generados}
+
+\end{document}

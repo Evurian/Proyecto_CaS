@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{array,longtable,booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+
+\definecolor{azul}{HTML}{1F3864}
+\definecolor{gris}{HTML}{F2F4F8}
+\titleformat{\section}{\Large\bfseries\color{azul}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{azul}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{0.9ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus .3ex minus .2ex}{0.6ex}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5ex plus 0.2ex}
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}
+\setlength{\LTcapwidth}{\linewidth}
+% Evita títulos huérfanos al pie de página
+\widowpenalty=10000 \clubpenalty=10000
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{azul} Sistema de pedidos e inventario}
+\fancyhead[R]{\small\color{azul} Informe de alcance y requisitos -- v0.1}
+\fancyfoot[C]{\small Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{pdftitle={Sistema de pedidos e inventario para una librería -- Informe de alcance y requisitos v0.1},
+  pdfsubject={Calidad de Software -- Trabajo Final Integrador -- Primer entregable},
+  pdfauthor={Quispe Huaman Rodrigo Ferdinand, Quispe Marca Edysson Darwin, Salas Aguilar Juan Victor}, pdflang={es}}
+
+\begin{document}
+\pagenumbering{Alph}
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\large\bfseries\color{azul} UNIVERSIDAD NACIONAL DE SAN AGUSTÍN DE AREQUIPA\par}
+\vspace{0.4em}
+{\small Facultad de Ingeniería de Producción y Servicios\par
+Escuela Profesional de Ingeniería de Sistemas\par}
+
+\vspace{2.6cm}
+{\color{azul}\rule{\linewidth}{1pt}}\par
+\vspace{1.6em}
+{\LARGE\bfseries Trabajo Final Integrador -- Primer entregable\par}
+\vspace{0.9em}
+{\Large\itshape Sistema de pedidos e inventario para una librería\par}
+\vspace{0.4em}
+{\small Informe de alcance y requisitos -- v0.1\par}
+\vspace{1.4em}
+{\color{azul}\rule{\linewidth}{1pt}}\par
+
+\vspace{1.8cm}
+{\large Asignatura: Calidad de Software\par
+Primer entregable: validación del alcance\par}
+
+\vspace{1.6cm}
+{\bfseries Integrantes\par}
+\vspace{0.5em}
+\begin{tabular}{@{}l@{\hspace{1.6em}}l@{}}
+Quispe Huaman Rodrigo Ferdinand & \texttt{roquispehu@unsa.edu.pe} \\[2pt]
+Quispe Marca Edysson Darwin & \texttt{equispemar@unsa.edu.pe} \\[2pt]
+Salas Aguilar Juan Victor & \texttt{jsalasag@unsa.edu.pe} \\[2pt]
+\end{tabular}
+
+\vspace{1.4cm}
+{\bfseries Docente:\par}
+Jose Rafael Delgado Bastidas\par
+
+\vfill
+{\large Arequipa, noviembre de 2026\par}
+\end{titlepage}
+\pagenumbering{arabic}
+\tableofcontents
+\vspace{2em}
+\subsection*{Propósito del documento}
+Este informe presenta el alcance y los requisitos del \emph{Sistema de pedidos e inventario para una librería} para su validación por el docente antes de iniciar la construcción del producto. Describe el problema, los roles, los procesos de negocio, los requisitos funcionales y no funcionales con sus criterios de aceptación, las reglas de negocio, los conflictos identificados y el cronograma hasta la entrega final.
+
+\textbf{Versión:} v0.1 \quad \textbf{Estado:} revisado por el equipo \quad \textbf{Fecha:} 2026-11-11
+\newpage
+\Needspace*{14\baselineskip}\section{Problema y alcance}
+\Needspace*{8\baselineskip}\subsection{Problema actual}
+En una librería pequeña los pedidos y el inventario suelen gestionarse de forma manual. \textbf{Supuestos a validar mediante elicitación:}
+\begin{itemize}
+\item Pedidos anotados en cuadernos, WhatsApp u hojas sueltas.
+\item Ventas de títulos sin verificar el stock real.
+\item Faltantes descubiertos tarde.
+\item Errores al calcular totales.
+\item Reposición tardía o sin registro de lo recibido de editoriales o distribuidores.
+\end{itemize}
+\Needspace*{8\baselineskip}\subsection{Beneficio esperado}
+\begin{itemize}
+\item No vender más de lo disponible.
+\item Totales correctos.
+\item Trazabilidad de cada pedido.
+\item Stock actualizado tras cada confirmación o reposición.
+\item Alerta de productos bajo mínimo y reporte consolidado.
+\end{itemize}
+\Needspace*{8\baselineskip}\subsection{Dentro y fuera de alcance}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.400\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.600\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Dentro del alcance} & \textbf{\color{white}Fuera del alcance (a confirmar)} \\
+\endfirsthead
+\multicolumn{2}{@{}l}{\footnotesize\itshape (continuación)}\\
+\rowcolor{azul}\textbf{\color{white}Dentro del alcance} & \textbf{\color{white}Fuera del alcance (a confirmar)} \\
+\endhead
+\multicolumn{2}{r@{}}{\footnotesize\itshape continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Catálogo, pedidos, stock, reposición, reporte. & Pagos en línea, facturación electrónica real, integración con editoriales, distribuidores o pasarelas, delivery y rutas, varias sucursales, aplicación móvil, pedidos por encargo. \\*
+\end{longtable}
+}
+\Needspace*{8\baselineskip}\subsection{Restricciones y supuestos}
+\begin{itemize}
+\item Restricciones: aplicación web, ejecutable localmente, Java, persistencia entre reinicios, plazo 2-12-2026, equipo de 3.
+\item Supuestos (no confirmados): un solo local; catálogo pequeño; uso en Chrome.
+\item No hay aún resultados reales de elicitación; todos los requisitos tienen fuente «pendiente de confirmar».
+\end{itemize}
+\Needspace*{14\baselineskip}\section{Roles}
+\begin{itemize}
+\item \textbf{Vendedor:} toma y registra pedidos, consulta catálogo y stock.
+\item \textbf{Administrador:} gestiona productos, confirma o rechaza pedidos, registra entregas y anulaciones, repone inventario y obtiene reportes.
+\item Los clientes finales no usan el sistema; sus pedidos los registra el Vendedor.
+\end{itemize}
+\Needspace*{8\baselineskip}\subsection{Permisos rol × función}
+{\small
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.600\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Función} & \textbf{\color{white}Vendedor} & \textbf{\color{white}Administrador} \\
+\endfirsthead
+\multicolumn{3}{@{}l}{\footnotesize\itshape (continuación)}\\
+\rowcolor{azul}\textbf{\color{white}Función} & \textbf{\color{white}Vendedor} & \textbf{\color{white}Administrador} \\
+\endhead
+\multicolumn{3}{r@{}}{\footnotesize\itshape continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Autenticarse (RF-01) & Sí & Sí \\
+\rowcolor{gris}Consultar catálogo y stock (RF-04) & Sí & Sí \\
+Registrar un pedido (RF-05) & Sí & Sí \\
+\rowcolor{gris}Gestionar productos (RF-03) & No & Sí \\
+Confirmar o rechazar pedidos (RF-07) & No & Sí \\
+\rowcolor{gris}Registrar entrega y anular (RF-08) & No & Sí \\
+Reponer inventario (RF-09) & No & Sí \\
+\rowcolor{gris}Reporte consolidado (RF-10) & No & Sí \\*
+\end{longtable}
+}
+\Needspace*{14\baselineskip}\section{Procesos de negocio}
+\Needspace*{8\baselineskip}\subsection{P1 Registrar un pedido}
+\textbf{Rol:} Vendedor.\par
+\textbf{Pasos:}
+\begin{enumerate}
+\item Buscar productos en el catálogo y ver su stock.
+\item Agregar productos y cantidades al pedido.
+\item El sistema valida que cada cantidad ≤ stock disponible.
+\item El sistema calcula el total y guarda el pedido en estado «registrado».
+\end{enumerate}
+\textbf{Reglas:} Cada cantidad debe ser ≤ stock disponible; total = Σ precio × cantidad.\par
+\textbf{Resultado:} Pedido «registrado» con total correcto.\par
+\Needspace*{8\baselineskip}\subsection{P2 Confirmar o rechazar el pedido y registrar su entrega}
+\textbf{Rol:} Administrador.\par
+\textbf{Pasos:}
+\begin{enumerate}
+\item Revisar los pedidos «registrados».
+\item Confirmar (se revalida y descuenta el stock) o rechazar (con motivo).
+\item Cuando el cliente recibe los productos, registrar la entrega.
+\item Si corresponde, anular un pedido no entregado (se restituye el stock).
+\end{enumerate}
+\textbf{Reglas:} Solo el Administrador confirma; el stock nunca es negativo; la anulación restituye el stock.\par
+\textbf{Resultado:} Pedido «confirmado» → «entregado», o «rechazado» / «anulado».\par
+\Needspace*{8\baselineskip}\subsection{P3 Reponer inventario}
+\textbf{Rol:} Administrador.\par
+\textbf{Pasos:}
+\begin{enumerate}
+\item Consultar los productos bajo stock mínimo.
+\item Registrar el ingreso: proveedor, producto, cantidad y costo.
+\item El sistema incrementa el stock y guarda el registro del ingreso.
+\end{enumerate}
+\textbf{Reglas:} Solo el Administrador repone inventario; la cantidad ingresada debe ser > 0.\par
+\textbf{Resultado:} Stock actualizado y ingreso registrado.\par
+\Needspace*{8\baselineskip}\subsection{Ciclo de estados del pedido}
+\begin{center}
+\begin{tikzpicture}[node distance=1.2cm and 2.4cm, every node/.style={font=\small},
+  st/.style={draw=azul, rounded corners, fill=gris, minimum width=2.3cm, minimum height=0.8cm},
+  fin/.style={st, double}]
+\node[st] (reg) {registrado};
+\node[st, right=of reg] (conf) {confirmado};
+\node[fin, right=of conf] (ent) {entregado};
+\node[fin, below=of reg] (rech) {rechazado};
+\node[fin, below=of conf] (anu) {anulado};
+\draw[-{Stealth}] (reg) -- node[above]{confirmar} node[below,font=\scriptsize]{descuenta stock} (conf);
+\draw[-{Stealth}] (conf) -- node[above]{entregar} (ent);
+\draw[-{Stealth}] (reg) -- node[left]{rechazar (motivo)} (rech);
+\draw[-{Stealth}] (conf) -- node[right,align=left]{anular\\[-2pt]{\scriptsize restituye stock}} (anu);
+\draw[-{Stealth}] (reg) -- node[pos=0.35,below,sloped,font=\scriptsize]{anular} (anu);
+\end{tikzpicture}
+
+{\small Estados finales con doble borde.}
+\end{center}
+\Needspace*{14\baselineskip}\section{Requisitos funcionales}
+\textbf{Fuente:} propuesta del equipo; pendiente de confirmar mediante elicitación con usuarios de la librería.
+{\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.090\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.310\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.130\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.125\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.345\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Descripción} & \textbf{\color{white}Proceso} & \textbf{\color{white}Prioridad} & \textbf{\color{white}Criterio de aceptación} \\
+\endfirsthead
+\multicolumn{5}{@{}l}{\footnotesize\itshape (continuación)}\\
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Descripción} & \textbf{\color{white}Proceso} & \textbf{\color{white}Prioridad} & \textbf{\color{white}Criterio de aceptación} \\
+\endhead
+\multicolumn{5}{r@{}}{\footnotesize\itshape continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+RF-01 & El sistema debe autenticar usuarios con usuario y contraseña & Transversal & Alta & Con credenciales válidas el usuario accede a la pantalla de inicio; con credenciales inválidas se muestra un mensaje de error y no se crea sesión. \\
+\rowcolor{gris}RF-02 & El sistema debe restringir funciones según rol (Vendedor / Administrador) & Transversal & Alta & Un Vendedor que intenta abrir gestión de productos, confirmación, reposición o reportes recibe acceso denegado y el menú no le muestra esas opciones; el Administrador sí accede. \\
+RF-03 & El Administrador debe poder registrar, editar y dar de baja productos (título o nombre, ISBN o código, categoría, precio, stock inicial, stock mínimo) & Soporte & Alta & Un producto creado con los seis campos aparece en el catálogo con esos datos; tras editarlo, el cambio persiste; un producto dado de baja no se puede agregar a nuevos pedidos pero se conserva en pedidos históricos. \\
+\rowcolor{gris}RF-04 & El usuario debe poder consultar el catálogo con su stock disponible, con búsqueda por título, autor, ISBN o categoría & P1 & Alta & Buscar por un texto devuelve solo productos que lo contienen en el campo elegido, mostrando su stock; si no hay coincidencias se muestra el mensaje «sin resultados». \\
+RF-05 & El Vendedor debe poder registrar un pedido con uno o más productos y cantidades, y el sistema calcula el total & P1 & Alta & Un pedido con 3 ítems muestra un total igual a la suma de precio × cantidad de cada ítem y queda en estado «registrado». \\
+\rowcolor{gris}RF-06 & El sistema debe impedir registrar o confirmar un pedido cuando la cantidad pedida excede el stock disponible & P1 & Alta & Con stock 5, pedir 6 es rechazado con un mensaje y no se crea el pedido; pedir 5 es aceptado; al confirmar se revalida el stock y, si ya no alcanza, la confirmación falla. \\
+RF-07 & El Administrador debe poder confirmar o rechazar un pedido, con motivo si lo rechaza; al confirmar se descuenta el stock & P2 & Alta & Al confirmar un pedido «registrado» pasa a «confirmado» y el stock baja en las cantidades pedidas; rechazar exige un motivo no vacío, deja el pedido «rechazado» y el stock sin cambio. \\
+\rowcolor{gris}RF-08 & El Administrador debe poder registrar la entrega de un pedido confirmado y anular pedidos no entregados, restituyendo el stock & P2 & Media & Registrar la entrega de un pedido «confirmado» lo pasa a «entregado»; anular un pedido «confirmado» lo pasa a «anulado» y restituye el stock; anular un pedido «entregado» es denegado. \\
+RF-09 & El Administrador debe poder registrar el ingreso de mercadería (proveedor, producto, cantidad, costo) incrementando el stock & P3 & Alta & Registrar el ingreso de 20 unidades a un producto con stock 5 deja el stock en 25 y guarda un registro con proveedor, cantidad, costo y fecha. \\
+\rowcolor{gris}RF-10 & El Administrador debe poder obtener un reporte consolidado de ventas por periodo, producto y estado, y la lista de productos bajo stock mínimo & Reporte & Media & Al filtrar por un rango de fechas el reporte muestra cantidades y montos por producto y estado, cuyos totales coinciden con los pedidos del rango; la lista incluye todo producto con stock ≤ stock mínimo. \\*
+\end{longtable}
+}
+\Needspace*{14\baselineskip}\section{Requisitos no funcionales}
+Los umbrales p95 ≤ 2\,s, error ≤ 1\,\% y cobertura ≥ 80\,\% (y las cifras de usabilidad) son \textbf{exigencias académicas propuestas por el equipo}, no requisitos de las guías. Se destaca el \textbf{RNF-08}: el stock nunca es negativo bajo pedidos concurrentes; se verificará con pruebas unitarias y de concurrencia.
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.100\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.170\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.360\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.090\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.280\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Atributo} & \textbf{\color{white}Requisito medible} & \textbf{\color{white}Prior.} & \textbf{\color{white}Forma de verificación} \\
+\endfirsthead
+\multicolumn{5}{@{}l}{\footnotesize\itshape (continuación)}\\
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Atributo} & \textbf{\color{white}Requisito medible} & \textbf{\color{white}Prior.} & \textbf{\color{white}Forma de verificación} \\
+\endhead
+\multicolumn{5}{r@{}}{\footnotesize\itshape continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+RNF-01 & Rendimiento & Con 10 usuarios concurrentes, el p95 de consultar el catálogo y de registrar un pedido ≤ 2 s & Alta & Prueba de carga JMeter (G08) \\
+\rowcolor{gris}RNF-02 & Fiabilidad & Tasa de error ≤ 1 \% en la prueba de carga esperada & Alta & Prueba de carga JMeter (G08) \\
+RNF-03 & Seguridad & Contraseñas almacenadas con hash; el 100 \% de los accesos de un Vendedor a rutas exclusivas del Administrador son denegados & Alta & Pruebas unitarias/Selenium (G07, G09) y revisión de la base de datos \\
+\rowcolor{gris}RNF-04 & Usabilidad & Un vendedor nuevo registra un pedido de 3 productos en ≤ 3 minutos y ≤ 6 pasos sin ayuda & Media & Prueba con usuario (Selenium para pasos, cronómetro para tiempo) \\
+RNF-05 & Persistencia & El 100 \% de los registros se conservan tras reiniciar la aplicación & Alta & Prueba manual/Selenium: crear datos, reiniciar, comparar \\
+\rowcolor{gris}RNF-06 & Mantenibilidad & Cobertura de líneas ≥ 80 \% en el paquete de lógica de negocio & Media & Reporte JaCoCo (G07) \\
+RNF-07 & Portabilidad & Funciona en Chrome (última versión estable) ejecutado localmente & Media & Suite Selenium en Chrome (G09) \\
+\rowcolor{gris}RNF-08 & Integridad de datos & El stock nunca es negativo: 0 casos de stock negativo en la prueba con pedidos concurrentes sobre el mismo producto & Alta & Pruebas unitarias y de concurrencia (G07/G08) \\*
+\end{longtable}
+}
+\Needspace*{14\baselineskip}\section{Reglas de negocio}
+\begin{enumerate}
+\item No se puede registrar un pedido con cantidad mayor al stock disponible.
+\item Solo el Administrador confirma pedidos, gestiona productos y repone inventario.
+\item El stock nunca es negativo.
+\item El total del pedido es la suma de precio × cantidad de sus ítems.
+\item Estados del pedido: registrado → confirmado → entregado, con ramas rechazado (desde registrado) y anulado (desde registrado o confirmado).
+\item Confirmar un pedido descuenta el stock; anularlo (confirmado) lo restituye.
+\end{enumerate}
+\Needspace*{14\baselineskip}\section{Conflictos entre requisitos y su resolución}
+Se identificaron cuatro conflictos potenciales; cada uno indica los requisitos involucrados, la decisión tomada y su justificación.
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.070\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.380\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.330\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.220\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Conflicto} & \textbf{\color{white}Decisión} & \textbf{\color{white}Justificación} \\
+\endfirsthead
+\multicolumn{4}{@{}l}{\footnotesize\itshape (continuación)}\\
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Conflicto} & \textbf{\color{white}Decisión} & \textbf{\color{white}Justificación} \\
+\endhead
+\multicolumn{4}{r@{}}{\footnotesize\itshape continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+C-01 & Seguridad estricta vs. usabilidad (RNF-03, RNF-04, RF-01). Exigir autenticación fuerte (contraseñas largas, cierre de sesión corto) agrega pasos y fricción, lo que dificulta cumplir «≤ 6 pasos / ≤ 3 min» al registrar un pedido. & El inicio de sesión no cuenta dentro de los 6 pasos del pedido; la sesión se mantiene durante la jornada y se cierra por inactividad prolongada. La restricción por rol (RNF-03) no se relaja. & Mantiene el 100 \% de denegaciones sin añadir pasos al flujo de venta. \\
+\rowcolor{gris}C-02 & Rechazo estricto sin stock vs. pedidos por encargo (RF-06, RF-05, RF-07). RF-06 rechaza cualquier pedido que exceda el stock, pero una librería suele recibir encargos de títulos agotados que llegarán con reposición. & Decisión provisional: en v0.1 los encargos quedan fuera del alcance y RF-06 se aplica de forma estricta. Si la elicitación demuestra que son necesarios, se tratará como solicitud de cambio en G02. & Evita inflar el alcance y mantiene RF-06 verificable y reservada para CC-01. Pendiente de confirmar con el administrador. \\
+C-03 & Rapidez al registrar vs. validación completa (RNF-04, RNF-01, RF-06, RF-05). Validar stock y recalcular precios por cada ítem consume tiempo y pasos; la rapidez perseguida por RNF-04 podría sacrificarse. & Se valida cada ítem al agregarlo (retroalimentación inmediata) y el total se recalcula en el servidor al guardar; no se piden confirmaciones adicionales. La revalidación pesada ocurre solo al confirmar (RF-07). & La validación es de una consulta por ítem, compatible con p95 ≤ 2 s. \\
+\rowcolor{gris}C-04 & Integridad bajo concurrencia vs. rendimiento (RNF-08, RNF-01). Bloquear el stock para impedir valores negativos con pedidos simultáneos puede aumentar los tiempos de respuesta. & La actualización de stock será atómica sobre el producto afectado (descuento condicional en una sola operación) y no se bloquearán otros productos. Si hay choque, prevalece RNF-08. & La integridad del dato tiene prioridad sobre la latencia; se medirá en G08. \\*
+\end{longtable}
+}
+\Needspace*{14\baselineskip}\section{Próximos pasos y cronograma}
+Hitos y actividades previstas hasta la entrega final (fechas intermedias propuestas por el equipo, a validar).
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.250\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.750\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Fecha} & \textbf{\color{white}Hito / actividad} \\
+\endfirsthead
+\multicolumn{2}{@{}l}{\footnotesize\itshape (continuación)}\\
+\rowcolor{azul}\textbf{\color{white}Fecha} & \textbf{\color{white}Hito / actividad} \\
+\endhead
+\multicolumn{2}{r@{}}{\footnotesize\itshape continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+2026-11-11 & Hito 1: validación del alcance con el docente. \\
+\rowcolor{gris}2026-11-12 – 11-24 & Incorporar observaciones (ERS v0.2), SVN, modelado, desarrollo y pruebas unitarias. \\
+2026-11-25 & Hito 2: segundo entregable (contenido por confirmar). \\
+\rowcolor{gris}2026-11-26 – 12-01 & Cambio controlado CC-01, rendimiento, Selenium, riesgos, informe final. \\
+2026-12-02 & Entrega final y sustentación. \\*
+\end{longtable}
+}
+Cambios, configuración, riesgos y pruebas acompañan todo el desarrollo.
+\end{document}

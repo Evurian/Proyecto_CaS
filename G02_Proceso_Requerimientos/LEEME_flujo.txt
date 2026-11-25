@@ -1,0 +1,1 @@
+No se exportó PNG/SVG: PlantUML no está instalado en este equipo. Exportar flujo_estados.puml a PNG/SVG cuando se instale la herramienta.

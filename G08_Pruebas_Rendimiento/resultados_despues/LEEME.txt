@@ -1,0 +1,1 @@
+Carpeta resultados_despues: se llenará en etapas posteriores.

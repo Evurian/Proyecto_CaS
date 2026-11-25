@@ -1,0 +1,1 @@
+Carpeta defecto_controlado: se llenará en etapas posteriores.

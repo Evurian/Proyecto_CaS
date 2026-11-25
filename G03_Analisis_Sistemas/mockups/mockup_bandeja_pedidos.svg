@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 620" width="950" height="620" style="background-color:#F4F6F9;font-family:Arial,sans-serif;">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Browser window chrome -->
+  <rect x="25" y="20" width="900" height="580" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="25" y="20" width="900" height="36" rx="8" fill="#1F3864"/>
+  <circle cx="45" cy="38" r="5" fill="#EF4444"/>
+  <circle cx="60" cy="38" r="5" fill="#F59E0B"/>
+  <circle cx="75" cy="38" r="5" fill="#10B981"/>
+  <rect x="180" y="26" width="550" height="24" rx="4" fill="#2E4A7A"/>
+  <text x="455" y="42" text-anchor="middle" font-size="11" fill="#FFFFFF">http://localhost:8080/admin/pedidos — Bandeja de Gestión de Pedidos (V-04)</text>
+
+  <!-- Navbar Admin -->
+  <rect x="25" y="56" width="900" height="45" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="45" y="84" font-size="16" font-weight="bold" fill="#1F3864">📚 Librería Central</text>
+  <text x="240" y="84" font-size="13" font-weight="bold" fill="#1F3864">Bandeja de Pedidos</text>
+  <rect x="235" y="98" width="130" height="3" fill="#1F3864"/>
+  <text x="390" y="84" font-size="13" fill="#6B7280">Productos</text>
+  <text x="480" y="84" font-size="13" fill="#6B7280">Reposición</text>
+  <text x="580" y="84" font-size="13" fill="#6B7280">Reportes</text>
+  <text x="750" y="84" font-size="12" fill="#4B5563">👑 Administrador: <tspan font-weight="bold">Juan Salas</tspan></text>
+
+  <!-- Header -->
+  <text x="45" y="130" font-size="18" font-weight="bold" fill="#1F3864">Bandeja de Gestión y Confirmación de Pedidos</text>
+  <text x="45" y="148" font-size="12" fill="#6B7280">Proceso P2 — Confirmar (descuenta stock atómicamente), Rechazar (exige motivo), Entregar y Anular (RF-07, RF-08, RNF-08).</text>
+
+  <!-- Filter Pills -->
+  <g transform="translate(45, 165)">
+    <rect x="0" y="0" width="70" height="28" rx="14" fill="#1F3864"/>
+    <text x="35" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">Todos (14)</text>
+
+    <rect x="80" y="0" width="115" height="28" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+    <text x="137" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#B45F06">Registrados (3)</text>
+
+    <rect x="205" y="0" width="125" height="28" rx="14" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+    <text x="267" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#1D4ED8">Confirmados (4)</text>
+
+    <rect x="340" y="0" width="115" height="28" rx="14" fill="#DCFCE7" stroke="#10B981" stroke-width="1"/>
+    <text x="397" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803D">Entregados (5)</text>
+
+    <rect x="465" y="0" width="105" height="28" rx="14" fill="#FEE2E2" stroke="#EF4444" stroke-width="1"/>
+    <text x="517" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#B91C1C">Anulados (2)</text>
+  </g>
+
+  <!-- Orders Table -->
+  <g transform="translate(45, 205)">
+    <rect x="0" y="0" width="860" height="370" rx="6" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" filter="url(#shadow)"/>
+    
+    <!-- Table Header -->
+    <rect x="0" y="0" width="860" height="34" rx="6" fill="#F8FAFC"/>
+    <text x="20" y="22" font-size="11" font-weight="bold" fill="#475569">ID Pedido</text>
+    <text x="100" y="22" font-size="11" font-weight="bold" fill="#475569">Fecha / Hora</text>
+    <text x="220" y="22" font-size="11" font-weight="bold" fill="#475569">Vendedor</text>
+    <text x="330" y="22" font-size="11" font-weight="bold" fill="#475569">Total</text>
+    <text x="430" y="22" font-size="11" font-weight="bold" fill="#475569">Estado</text>
+    <text x="580" y="22" font-size="11" font-weight="bold" fill="#475569">Acciones Disponibles</text>
+    <line x1="0" y1="34" x2="860" y2="34" stroke="#E2E8F0"/>
+
+    <!-- Row 1: REGISTRADO -->
+    <text x="20" y="65" font-size="12" font-weight="bold" fill="#1F3864">#PED-105</text>
+    <text x="100" y="65" font-size="11.5" fill="#334155">2026-11-24 10:14</text>
+    <text x="220" y="65" font-size="11.5" fill="#334155">R. Quispe</text>
+    <text x="330" y="65" font-size="12" font-weight="bold" fill="#0F172A">S/ 181.50</text>
+    <rect x="430" y="49" width="95" height="22" rx="11" fill="#FEF3C7"/>
+    <text x="477" y="64" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#B45F06">REGISTRADO</text>
+    <!-- Action buttons Row 1 -->
+    <rect x="580" y="48" width="115" height="26" rx="4" fill="#15803D"/>
+    <text x="637" y="65" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#FFFFFF">✔ Confirmar</text>
+    <rect x="705" y="48" width="110" height="26" rx="4" fill="#DC2626"/>
+    <text x="760" y="65" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#FFFFFF">✖ Rechazar</text>
+    <line x1="0" y1="88" x2="860" y2="88" stroke="#F1F5F9"/>
+
+    <!-- Row 2: CONFIRMADO -->
+    <text x="20" y="115" font-size="12" font-weight="bold" fill="#1F3864">#PED-104</text>
+    <text x="100" y="115" font-size="11.5" fill="#334155">2026-11-24 09:30</text>
+    <text x="220" y="115" font-size="11.5" fill="#334155">E. Quispe</text>
+    <text x="330" y="115" font-size="12" font-weight="bold" fill="#0F172A">S/ 94.00</text>
+    <rect x="430" y="99" width="100" height="22" rx="11" fill="#DBEAFE"/>
+    <text x="480" y="114" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1D4ED8">CONFIRMADO</text>
+    <!-- Action buttons Row 2 -->
+    <rect x="580" y="98" width="125" height="26" rx="4" fill="#2563EB"/>
+    <text x="642" y="115" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#FFFFFF">📦 Marcar Entrega</text>
+    <rect x="715" y="98" width="100" height="26" rx="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1"/>
+    <text x="765" y="115" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#DC2626">Anular (Restituir)</text>
+    <line x1="0" y1="138" x2="860" y2="138" stroke="#F1F5F9"/>
+
+    <!-- Row 3: ENTREGADO -->
+    <text x="20" y="165" font-size="12" font-weight="bold" fill="#1F3864">#PED-103</text>
+    <text x="100" y="165" font-size="11.5" fill="#334155">2026-11-23 16:45</text>
+    <text x="220" y="165" font-size="11.5" fill="#334155">R. Quispe</text>
+    <text x="330" y="165" font-size="12" font-weight="bold" fill="#0F172A">S/ 230.00</text>
+    <rect x="430" y="149" width="95" height="22" rx="11" fill="#DCFCE7"/>
+    <text x="477" y="164" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#15803D">ENTREGADO</text>
+    <text x="580" y="164" font-size="11" font-style="italic" fill="#94A3B8">— Operación finalizada con éxito —</text>
+    <line x1="0" y1="188" x2="860" y2="188" stroke="#F1F5F9"/>
+
+    <!-- Row 4: ANULADO -->
+    <text x="20" y="215" font-size="12" font-weight="bold" fill="#1F3864">#PED-102</text>
+    <text x="100" y="215" font-size="11.5" fill="#334155">2026-11-23 14:10</text>
+    <text x="220" y="215" font-size="11.5" fill="#334155">E. Quispe</text>
+    <text x="330" y="215" font-size="12" font-weight="bold" fill="#0F172A">S/ 45.00</text>
+    <rect x="430" y="199" width="85" height="22" rx="11" fill="#FEE2E2"/>
+    <text x="472" y="214" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#B91C1C">ANULADO</text>
+    <text x="580" y="214" font-size="10.5" fill="#64748B">Stock restituido (+2 un. a catálogo)</text>
+    <line x1="0" y1="238" x2="860" y2="238" stroke="#F1F5F9"/>
+
+    <!-- Explanatory footer -->
+    <rect x="15" y="270" width="830" height="85" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="30" y="292" font-size="11" font-weight="bold" fill="#1E40AF">Garantía Transaccional y Concurrente (RNF-08):</text>
+    <text x="30" y="310" font-size="10.5" fill="#1E3A8A">• Confirmar: Aplica bloqueo de fila en BD (PESSIMISTIC_WRITE), revalida stock vendible con seguridad (CC-01) y descuenta atómicamente.</text>
+    <text x="30" y="326" font-size="10.5" fill="#1E3A8A">• Rechazar: Exige ingresar motivo no vacío en ventana modal para trazabilidad histórica.</text>
+    <text x="30" y="342" font-size="10.5" fill="#1E3A8A">• Anular: Si el pedido ya fue confirmado, el sistema repone automáticamente las unidades debitadas al stock disponible.</text>
+  </g>
+</svg>

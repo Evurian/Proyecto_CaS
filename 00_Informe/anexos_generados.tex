@@ -1,0 +1,190 @@
+\newpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\titleformat{\section}{\Large\bfseries\color{azul}}{Anexo \thesection.}{0.6em}{}
+
+\section{Especificación detallada de casos de uso}
+Fuente: \texttt{casos\_de\_uso\_detallados.md} (v1.0). Se detallan los tres procesos medulares P1, P2 y P3.
+
+\subsection*{CU-01 Registrar pedido (Proceso P1)}
+\textbf{Actores:} Vendedor (iniciador); Administrador (subsidiario). \textbf{Requisitos:} RF-04, RF-05, RF-06 (v1.1, CC-01), RNF-01, RNF-04.\par
+\textbf{Precondiciones:} (1) sesión iniciada con credenciales válidas (RF-01); (2) existen productos activos en el catálogo.
+\par\textbf{Flujo principal:}
+\begin{enumerate}[leftmargin=*]
+\item El Vendedor accede a la pantalla «Nuevo Pedido».
+\item Busca un producto por título, autor o ISBN (RF-04).
+\item El sistema muestra coincidencias con precio y \emph{stock vendible} ($stock\_vendible = stock\_f\acute{\imath}sico - stock\_m\acute{\imath}nimo$).
+\item Ingresa la cantidad y pulsa «Agregar al Pedido».
+\item El sistema valida cantidad $\leq stock\_vendible$ (RF-06).
+\item Agrega la línea, calcula el subtotal y actualiza el total en pantalla (RF-05).
+\item Repite los pasos 2 a 6 para los demás productos.
+\item Pulsa «Guardar y Registrar Pedido».
+\item El sistema revalida cada línea, genera un identificador único, guarda el pedido en estado \texttt{REGISTRADO} y muestra el resumen.
+\end{enumerate}
+\textbf{Alternativo FA-1:} en el paso 6 el Vendedor modifica o elimina una línea; el sistema recalcula subtotales y total.\par
+\textbf{Excepciones:} \textbf{FE-1} cantidad mayor al stock vendible: no se añade el ítem, el campo se resalta en rojo y se muestra «Cantidad excede el stock vendible disponible (Disponible: X unidades)». \textbf{FE-2} pedido sin ítems: el guardado se deshabilita o advierte «Debe agregar al menos un producto al pedido».\par
+\textbf{Poscondiciones:} pedido en \texttt{REGISTRADO} con su total; no se descuenta inventario (el descuento ocurre al confirmar).
+
+\subsection*{CU-02 Confirmar o rechazar pedido y registrar entrega (Proceso P2)}
+\textbf{Actor:} Administrador (RF-02). \textbf{Requisitos:} RF-06, RF-07, RF-08, RNF-08.\par
+\textbf{Precondiciones:} sesión con rol Administrador; existe al menos un pedido \texttt{REGISTRADO} o \texttt{CONFIRMADO}.
+\par\textbf{Flujo principal A (confirmación):}
+\begin{enumerate}[leftmargin=*]
+\item El Administrador accede a la «Bandeja de Gestión de Pedidos».
+\item El sistema lista pedidos con fecha, vendedor, cantidad de ítems y total.
+\item Selecciona un pedido \texttt{REGISTRADO} y pulsa «Confirmar Pedido».
+\item El sistema inicia una transacción con bloqueo atómico sobre los productos involucrados (RNF-08).
+\item Verifica que las cantidades sigan siendo $\leq stock\_vendible$.
+\item Descuenta las cantidades del \texttt{stock\_fisico}.
+\item Actualiza el pedido a \texttt{CONFIRMADO}, asocia administrador y fecha, y confirma la transacción.
+\item Muestra el mensaje de confirmación y actualiza el estado en pantalla.
+\end{enumerate}
+\textbf{Flujo principal B (entrega):} el cliente recoge el pedido; el Administrador ubica el pedido \texttt{CONFIRMADO} y pulsa «Registrar Entrega»; el sistema lo pasa a \texttt{ENTREGADO} (estado terminal) sin alterar el inventario.\par
+\textbf{Alternativos:} \textbf{FA-1 rechazo:} en el paso 3 pulsa «Rechazar Pedido»; un diálogo exige el motivo (RF-07); el pedido pasa a \texttt{RECHAZADO} y el stock no cambia. \textbf{FA-2 anulación de confirmado:} «Anular Pedido» restituye el stock de cada ítem, marca \texttt{ANULADO} y registra la anulación (RF-08).\par
+\textbf{Excepciones:} \textbf{FE-1} quiebre de stock por concurrencia: \emph{rollback}, el pedido sigue \texttt{REGISTRADO} y se alerta «No se puede confirmar: Stock insuficiente para el producto [Título] debido a una venta simultánea». \textbf{FE-2} rechazo sin motivo: se bloquea con «El motivo de rechazo es obligatorio». \textbf{FE-3} anular un pedido \texttt{ENTREGADO}: «Un pedido entregado no puede anularse».\par
+\textbf{Poscondiciones:} el pedido queda en su nuevo estado; el stock se reduce atómicamente al confirmar o se restituye al anular desde confirmado.
+
+\subsection*{CU-03 Reponer inventario / ingreso de mercadería (Proceso P3)}
+\textbf{Actor:} Administrador. \textbf{Requisitos:} RF-03, RF-09, RF-10.\par
+\textbf{Precondiciones:} sesión con privilegios administrativos; el producto está en el catálogo (si es nuevo se da de alta antes, CU-05).
+\par\textbf{Flujo principal:}
+\begin{enumerate}[leftmargin=*]
+\item Ingresa al módulo «Reposición e Ingreso de Mercadería».
+\item Opcionalmente consulta «Productos bajo stock mínimo» (RF-10).
+\item Selecciona el producto por título o ISBN.
+\item Ingresa proveedor, cantidad $N > 0$ y costo unitario (RF-09).
+\item El sistema calcula $\text{Costo Total} = N \times \text{Costo Unitario}$.
+\item Verifica los datos y pulsa «Registrar Ingreso de Mercadería».
+\item El sistema, en una transacción, incrementa $stock\_f\acute{\imath}sico = stock\_f\acute{\imath}sico + N$ e inserta el registro en \texttt{ingreso\_mercaderia} (fecha/hora, proveedor, cantidad, costos, administrador).
+\item Muestra confirmación y el nuevo stock físico y vendible.
+\end{enumerate}
+\textbf{Alternativo FA-1:} producto nuevo: en el paso 3 pulsa «Nuevo Producto», completa los campos maestros (RF-03) y continúa con la reposición.\par
+\textbf{Excepción FE-1:} cantidad $\leq 0$ o costo negativo: «La cantidad y el costo deben ser valores estrictamente positivos».\par
+\textbf{Poscondiciones:} el stock físico aumenta exactamente en la cantidad recibida y queda un comprobante interno auditable.
+
+\section{Especificación de vistas de interfaz}
+Fuente: \texttt{mockups\_pantallas.md} (v1.0). Mapa de navegación: V-01 Inicio de sesión $\rightarrow$ (Vendedor) V-02 Catálogo $\rightarrow$ V-03 Nuevo pedido; (Administrador) V-04 Bandeja de pedidos $\rightarrow$ V-05 Gestión de productos, V-06 Reposición y V-07 Reporte consolidado.
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.45\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Vista} & \textbf{\color{white}Pantalla} & \textbf{\color{white}Rol} & \textbf{\color{white}Requisitos} & \textbf{\color{white}Descripción y elementos de diseño} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}Vista} & \textbf{\color{white}Pantalla} & \textbf{\color{white}Rol} & \textbf{\color{white}Requisitos} & \textbf{\color{white}Descripción y elementos de diseño} \\
+\endhead
+\bottomrule
+\endlastfoot
+V-01 & Inicio de sesión & Público & RF-01, RF-02, RNF-03 & Campos Usuario y Contraseña; alerta ante credenciales inválidas; redirección según rol. \\
+\rowcolor{gris}V-02 & Catálogo de productos & Vendedor / Admin & RF-04, RF-06 & Búsqueda reactiva por título, autor, ISBN o categoría; tabla con precio, stock físico y stock vendible (verde si $>0$, rojo si $=0$). \\
+V-03 & Registro de pedido & Vendedor & RF-05, RF-06, RNF-04 & Selector con autocompletado y tabla de líneas; botones +/-; recálculo instantáneo; flujo en $\leq 6$ pasos y $\leq 3$ min. \\
+\rowcolor{gris}V-04 & Bandeja de gestión de pedidos & Administrador & RF-07, RF-08, RNF-08 & Filtros por estado; acciones Confirmar, Rechazar (modal con motivo obligatorio), Entregar y Anular. \\
+V-05 & Mantenimiento de productos & Administrador & RF-03 & Alta, edición y baja lógica; modal con ISBN, título, categoría, precio, stock inicial y stock mínimo. \\
+\rowcolor{gris}V-06 & Ingreso de mercadería & Administrador & RF-09 & Producto, proveedor, cantidad y costo; muestra el stock proyectado antes de confirmar. \\
+V-07 & Reporte consolidado & Administrador & RF-10 & Rango Desde/Hasta; KPI de total vendido y pedidos; ventas por estado; alerta de productos bajo stock mínimo. \\
+\end{longtable}
+}
+
+\section{Gestor de seguimiento de requisitos}
+Fuente: \texttt{exportacion\_gestor/seguimiento\_requisitos.csv}. Estado de los 18 requisitos de la línea base.
+{\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.09\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.06\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Requisito} & \textbf{\color{white}Estado} & \textbf{\color{white}Registro} & \textbf{\color{white}Análisis} & \textbf{\color{white}Aprob.} & \textbf{\color{white}Responsable} & \textbf{\color{white}ERS} & \textbf{\color{white}Cambio} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Requisito} & \textbf{\color{white}Estado} & \textbf{\color{white}Registro} & \textbf{\color{white}Análisis} & \textbf{\color{white}Aprob.} & \textbf{\color{white}Responsable} & \textbf{\color{white}ERS} & \textbf{\color{white}Cambio} \\
+\endhead
+\bottomrule
+\endlastfoot
+RF-01 & Autenticacion de usuarios & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Huaman Rodrigo Ferdinand & v1.0 & Ninguna \\
+\rowcolor{gris}RF-02 & Control de acceso por roles & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Huaman Rodrigo Ferdinand & v1.0 & Ninguna \\
+RF-03 & Gestion de catalogo y productos & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Marca Edysson Darwin & v1.0 & Ninguna \\
+\rowcolor{gris}RF-04 & Consulta y busqueda de catalogo & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Marca Edysson Darwin & v1.0 & Ninguna \\
+RF-05 & Registro y calculo de pedidos & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Salas Aguilar Juan Victor & v1.0 & Ninguna \\
+\rowcolor{gris}RF-06 & Validacion de disponibilidad y stock de seguridad & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Salas Aguilar Juan Victor & v1.1 & CC-01 (Aprobada) \\
+RF-07 & Confirmacion/rechazo y descuento stock & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Huaman Rodrigo Ferdinand & v1.0 & Ninguna \\
+\rowcolor{gris}RF-08 & Entrega fisica y restitucion de stock & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Marca Edysson Darwin & v1.0 & Ninguna \\
+RF-09 & Ingreso de mercaderia y reposicion & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Salas Aguilar Juan Victor & v1.0 & Ninguna \\
+\rowcolor{gris}RF-10 & Reporte consolidado y stock minimo & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Marca Edysson Darwin & v1.0 & Ninguna \\
+RNF-01 & Rendimiento p95 $\leq$ 2s con 10 usuarios & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Huaman Rodrigo Ferdinand & v1.0 & Ninguna \\
+\rowcolor{gris}RNF-02 & Tasa de error $\leq$ 1\% en prueba estres & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Huaman Rodrigo Ferdinand & v1.0 & Ninguna \\
+RNF-03 & Seguridad contrasenas hash y 403 & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Salas Aguilar Juan Victor & v1.0 & Ninguna \\
+\rowcolor{gris}RNF-04 & Usabilidad $\leq$ 3 min y $\leq$ 6 pasos & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Marca Edysson Darwin & v1.0 & Ninguna \\
+RNF-05 & Persistencia 100\% de registros & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Salas Aguilar Juan Victor & v1.0 & Ninguna \\
+\rowcolor{gris}RNF-06 & Cobertura lineas negocio $\geq$ 80\% & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Salas Aguilar Juan Victor & v1.0 & Ninguna \\
+RNF-07 & Portabilidad en Chrome 120+ & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Marca Edysson Darwin & v1.0 & Ninguna \\
+\rowcolor{gris}RNF-08 & Integridad de stock no negativo concurrente & Aprobado & 2026-11-10 & 2026-11-15 & 2026-11-24 & Quispe Huaman Rodrigo Ferdinand & v1.1 & CC-01 (Aprobada) \\
+\end{longtable}
+}
+
+\section{Matriz de trazabilidad hasta diseño}
+Fuente: \texttt{transversales/matriz\_trazabilidad.xlsx}. Las columnas de código, prueba unitaria, JMeter y Selenium figuran como «Pendiente Hito 3» (o «N/A» si no aplican) y no se reproducen fila por fila.
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.52\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.10\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Prior.} & \textbf{\color{white}Elementos de diseño asociados (G03)} & \textbf{\color{white}Riesgo} & \textbf{\color{white}Estado} & \textbf{\color{white}Versión} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}ID} & \textbf{\color{white}Prior.} & \textbf{\color{white}Elementos de diseño asociados (G03)} & \textbf{\color{white}Riesgo} & \textbf{\color{white}Estado} & \textbf{\color{white}Versión} \\
+\endhead
+\bottomrule
+\endlastfoot
+RF-01 & Alta & CU-00, Usuario, tabla:usuario, V-01 Login & R-01 & Aprobado & v1.0 \\
+\rowcolor{gris}RF-02 & Alta & CU-00, Usuario.rol, SecurityConfig, V-01 Login & R-01 & Aprobado & v1.0 \\
+RF-03 & Alta & CU-05, Producto, ProductoService, tabla:producto, V-05 CRUD & R-02 & Aprobado & v1.0 \\
+\rowcolor{gris}RF-04 & Alta & CU-04, ProductoService.buscarCatalogo, V-02 Catalogo & R-03 & Aprobado & v1.0 \\
+RF-05 & Alta & CU-01, Pedido, DetallePedido, PedidoService, tabla:pedido, V-03 & R-04 & Aprobado & v1.0 \\
+\rowcolor{gris}RF-06 & Alta & CU-06, Producto.getStockVendible, InventarioService, V-02, V-03 & R-05 & Aprobado & v1.1 \\
+RF-07 & Alta & CU-02, Pedido.confirmar, InventarioService, tabla:pedido, V-04 & R-05 & Aprobado & v1.0 \\
+\rowcolor{gris}RF-08 & Media & CU-07, Pedido.anular/entregar, InventarioService, V-04 Bandeja & R-05 & Aprobado & v1.0 \\
+RF-09 & Alta & CU-03, IngresoMercaderia, InventarioService, tabla:ingreso, V-06 & R-02 & Aprobado & v1.0 \\
+\rowcolor{gris}RF-10 & Media & CU-08, InventarioService, ReporteService, V-07 Reporte & R-06 & Aprobado & v1.0 \\
+RNF-01 & Alta & Arquitectura 3 capas, Pool HikariCP, Indexacion BD & R-03 & Aprobado & v1.0 \\
+\rowcolor{gris}RNF-02 & Alta & Manejo de transacciones @Transactional, Spring rollback & R-03 & Aprobado & v1.0 \\
+RNF-03 & Alta & BCryptPasswordEncoder, Spring Security FilterChain & R-01 & Aprobado & v1.0 \\
+\rowcolor{gris}RNF-04 & Media & V-03 NuevoPedido (flujo simplificado en 1 pantalla) & R-04 & Aprobado & v1.0 \\
+RNF-05 & Alta & H2 en archivo / PostgreSQL con DDL JPA Hibernate & R-07 & Aprobado & v1.0 \\
+\rowcolor{gris}RNF-06 & Media & Aislamiento com.libreria.service para reporte JaCoCo & R-08 & Aprobado & v1.0 \\
+RNF-07 & Media & Interfaz HTML5 responsive Bootstrap 5 (Chrome 120+) & R-09 & Aprobado & v1.0 \\
+\rowcolor{gris}RNF-08 & Alta & Bloqueo pesimista PESSIMISTIC\_WRITE en debito de stock & R-05 & Aprobado & v1.1 \\
+\end{longtable}
+}
+
+\section{Registro de horas reales}
+Fuente: \texttt{G04\_Dimensionamiento/registro\_horas\_reales.xlsx}.
+{\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.21\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.06\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.39\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{azul}\textbf{\color{white}Fecha} & \textbf{\color{white}Integrante} & \textbf{\color{white}Rol} & \textbf{\color{white}Guía} & \textbf{\color{white}Actividad} & \textbf{\color{white}Horas} \\
+\endfirsthead
+\rowcolor{azul}\textbf{\color{white}Fecha} & \textbf{\color{white}Integrante} & \textbf{\color{white}Rol} & \textbf{\color{white}Guía} & \textbf{\color{white}Actividad} & \textbf{\color{white}Horas} \\
+\endhead
+\bottomrule
+\endlastfoot
+2026-11-09 & Quispe Huaman Rodrigo Ferdinand & Analista & G01 & Definición de problema, alcance y roles de librería & 3.0 \\
+\rowcolor{gris}2026-11-09 & Quispe Marca Edysson Darwin & Analista & G01 & Diseño de instrumentos de elicitación (guion y cuestionario) & 2.5 \\
+2026-11-09 & Salas Aguilar Juan Victor & Analista & G01 & Estructuración preliminar de requisitos IEEE 830 & 2.5 \\
+\rowcolor{gris}2026-11-10 & Quispe Huaman Rodrigo Ferdinand & Analista & G01 & Identificación y resolución de conflictos C-01 a C-04 & 2.0 \\
+2026-11-10 & Quispe Marca Edysson Darwin & Evaluador de calidad & G01 & Lista de verificación y revisión de completitud ERS v0.1 & 2.5 \\
+\rowcolor{gris}2026-11-10 & Salas Aguilar Juan Victor & Analista & G01 & Comparación de herramientas y selección preliminar & 2.0 \\
+2026-11-11 & Quispe Huaman Rodrigo Ferdinand & Analista & G01 & Preparación de diapositivas y sustentación Hito 1 & 2.0 \\
+\rowcolor{gris}2026-11-24 & Quispe Marca Edysson Darwin & Analista & G01 & Cierre formal de ERS v1.0 y formalización de usuario representado & 2.0 \\
+2026-11-10 & Salas Aguilar Juan Victor & Analista & G02 & Definición del flujo de estados de requisitos en PlantUML & 2.0 \\
+\rowcolor{gris}2026-11-12 & Quispe Huaman Rodrigo Ferdinand & Responsable de configuración & G02 & Configuración de hoja de seguimiento y exportación gestor & 2.5 \\
+2026-11-13 & Quispe Marca Edysson Darwin & Analista & G02 & Registro de historial de transiciones de 5 requisitos base & 2.5 \\
+\rowcolor{gris}2026-11-23 & Salas Aguilar Juan Victor & Analista & G02 & Formulación de solicitud de cambio CC-01 (stock de seguridad) & 2.5 \\
+2026-11-24 & Quispe Huaman Rodrigo Ferdinand & Analista & G02 & Análisis de impacto CC-01 y formulación/rechazo de CC-02 & 2.5 \\
+\rowcolor{gris}2026-11-14 & Quispe Huaman Rodrigo Ferdinand & Desarrollador & G03 & Definición de arquitectura por capas y stack tecnológico & 3.0 \\
+2026-11-15 & Quispe Marca Edysson Darwin & Analista & G03 & Diagramación UML de casos de uso del subsistema comercial & 3.0 \\
+\rowcolor{gris}2026-11-16 & Salas Aguilar Juan Victor & Desarrollador & G03 & Modelado de diagrama de clases del dominio y servicios & 3.5 \\
+2026-11-17 & Quispe Huaman Rodrigo Ferdinand & Desarrollador & G03 & Diseño de diagrama de secuencia de confirmación de pedido y stock & 3.0 \\
+\rowcolor{gris}2026-11-18 & Quispe Marca Edysson Darwin & Analista & G03 & Elaboración detallada de casos de uso P1, P2 y P3 & 3.5 \\
+2026-11-19 & Salas Aguilar Juan Victor & Desarrollador & G03 & Diseño del modelo entidad-relación y restricciones SQL & 3.0 \\
+\rowcolor{gris}2026-11-20 & Quispe Huaman Rodrigo Ferdinand & Analista & G03 & Elaboración de wireframes y mockups de interfaz de usuario & 3.5 \\
+2026-11-24 & Quispe Marca Edysson Darwin & Evaluador de calidad & G03 & Redacción del SDD v1.0 y tabla de utilidad de diagramas & 2.5 \\
+\rowcolor{gris}2026-11-21 & Salas Aguilar Juan Victor & Analista & G04 & Conteo funcional detallado NESMA (ILF, EIF, EI, EO, EQ) & 3.5 \\
+2026-11-22 & Quispe Huaman Rodrigo Ferdinand & Analista & G04 & Medición de movimientos de datos COSMIC (CFP) por proceso & 3.5 \\
+\rowcolor{gris}2026-11-23 & Quispe Marca Edysson Darwin & Analista & G04 & Modelado paramétrico COCOMO básico/intermedio y KLOC & 3.5 \\
+2026-11-24 & Salas Aguilar Juan Victor & Analista & G04 & Modelado de escenarios (1 y 3 personas), coordinación y sensibilidad & 3.5 \\
+\rowcolor{gris}2026-11-24 & Quispe Huaman Rodrigo Ferdinand & Evaluador de calidad & G04 & Redacción de memoria de cálculo y confrontación de horas & 2.5 \\
+ &  &  &  & \textbf{Total} & \textbf{72.0} \\
+\end{longtable}
+}
+Subtotales: G01 = 18.5 h, G02 = 12.0 h, G03 = 25.0 h, G04 = 16.5 h; total = 72.0 h.

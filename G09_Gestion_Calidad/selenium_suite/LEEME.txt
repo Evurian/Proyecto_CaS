@@ -1,0 +1,1 @@
+Carpeta selenium_suite: se llenará en etapas posteriores.

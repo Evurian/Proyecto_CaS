@@ -1,0 +1,1 @@
+Carpeta reportes_ejecucion: se llenará en etapas posteriores.
