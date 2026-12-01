@@ -1,0 +1,74 @@
+{
+  "fecha": "2026-12-01T16:11:23.828339-05:00",
+  "revision": "r21",
+  "url_local": "http://127.0.0.1:3021",
+  "instrumento": "Selenium WebDriver en Chrome",
+  "navegador": "158.0.8127.89",
+  "alcance": "Ejecución automatizada con datos sintéticos en una base aislada.",
+  "calentamiento": 1,
+  "acciones": [
+    "Abrir Nuevo pedido",
+    "Agregar LIB-001",
+    "Agregar PAP-001",
+    "Agregar PAP-003",
+    "Registrar"
+  ],
+  "inicio_medicion": "Antes de abrir Nuevo pedido",
+  "fin_medicion": "Cuando el navegador confirma el registro y muestra el identificador",
+  "promedio_segundos": 2.603,
+  "mediana_segundos": 2.572,
+  "minimo_segundos": 2.07,
+  "maximo_segundos": 3.204,
+  "muestras": [
+    {
+      "muestra": 1,
+      "pedido": 34,
+      "segundos": 3.204
+    },
+    {
+      "muestra": 2,
+      "pedido": 35,
+      "segundos": 2.568
+    },
+    {
+      "muestra": 3,
+      "pedido": 36,
+      "segundos": 2.586
+    },
+    {
+      "muestra": 4,
+      "pedido": 37,
+      "segundos": 2.754
+    },
+    {
+      "muestra": 5,
+      "pedido": 38,
+      "segundos": 2.518
+    },
+    {
+      "muestra": 6,
+      "pedido": 39,
+      "segundos": 2.07
+    },
+    {
+      "muestra": 7,
+      "pedido": 40,
+      "segundos": 2.679
+    },
+    {
+      "muestra": 8,
+      "pedido": 41,
+      "segundos": 2.541
+    },
+    {
+      "muestra": 9,
+      "pedido": 42,
+      "segundos": 2.576
+    },
+    {
+      "muestra": 10,
+      "pedido": 43,
+      "segundos": 2.537
+    }
+  ]
+}

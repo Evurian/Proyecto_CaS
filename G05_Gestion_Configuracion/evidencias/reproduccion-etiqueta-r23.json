@@ -1,0 +1,19 @@
+{
+  "fecha_verificacion": "2026-12-01T16:52:12.466181-05:00",
+  "version": "1.0.0",
+  "etiqueta_svn": "entrega-final",
+  "revision_etiqueta": 23,
+  "revision_fuentes": 21,
+  "procedimiento": "svn export tags/entrega-final en carpeta nueva e invocacion de 01_Producto/scripts/Instalar.ps1",
+  "next": "compilacion de produccion aprobada",
+  "java": {
+    "pruebas": 31,
+    "fallos": 0,
+    "errores": 0
+  },
+  "jacoco_servicios": {
+    "cubiertas": 184,
+    "no_cubiertas": 17
+  },
+  "resultados_de_referencia": "G07_Pruebas_Unitarias/reportes_ejecucion/r21"
+}

@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-12-01T11:22:08.4779844-05:00",
+  "producto": "Pliego",
+  "version_producto": "1.0.0",
+  "revision_controles": "r12",
+  "herramienta": "PILAR Basic 2026.1.1",
+  "distribucion": "https://www.pilar-tools.com/download/v20261/pilarbasic_202611_es.exe",
+  "huella_openpgp": "4A300953F62C234A0E371CDC189A5FB7D48D125B",
+  "instalador_sha256": "a0f7d0eeb8632e951c4454c31581c4656dc09b2c31a3e7116e64ad11e380ecba",
+  "instalacion_comprobada": true,
+  "configuracion": "BASIC_es.car",
+  "licencia_observada": "test",
+  "codigo_proyecto_en_memoria": "PLIEGO",
+  "estado_analisis": "pendiente",
+  "bloqueo": "La ventana A.1 quedo minimizada. El controlador devolvio: user input was detected in this window.",
+  "procedimiento": "Descargar instalador, firma y clave oficiales. Validar huella y gpg --verify. Instalar, iniciar Java 17, elegir BASIC_es.car y crear proyecto."
+}

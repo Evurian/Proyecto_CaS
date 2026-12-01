@@ -1,0 +1,128 @@
+{
+  "fecha": "2026-12-01T11:05:19.646310-05:00",
+  "revision": 11,
+  "version": "1.0.0",
+  "navegacion_teclado": "usuario Tab contraseña, Enter inicia sesión",
+  "mediciones": [
+    {
+      "ruta": "/admin/pedidos",
+      "viewport": 1440,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/productos",
+      "viewport": 1440,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/reposicion",
+      "viewport": 1440,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/reportes",
+      "viewport": 1440,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/catalogo",
+      "viewport": 1440,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/pedidos/nuevo",
+      "viewport": 1440,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/pedidos",
+      "viewport": 1024,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/productos",
+      "viewport": 1024,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/reposicion",
+      "viewport": 1024,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/reportes",
+      "viewport": 1024,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/catalogo",
+      "viewport": 1024,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/pedidos/nuevo",
+      "viewport": 1024,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/pedidos",
+      "viewport": 768,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/productos",
+      "viewport": 768,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/reposicion",
+      "viewport": 768,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/reportes",
+      "viewport": 768,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/catalogo",
+      "viewport": 768,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/pedidos/nuevo",
+      "viewport": 768,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/pedidos",
+      "viewport": 390,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/productos",
+      "viewport": 390,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/reposicion",
+      "viewport": 390,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/admin/reportes",
+      "viewport": 390,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/catalogo",
+      "viewport": 390,
+      "resultado": "sin desbordamiento global"
+    },
+    {
+      "ruta": "/pedidos/nuevo",
+      "viewport": 390,
+      "resultado": "sin desbordamiento global"
+    }
+  ]
+}

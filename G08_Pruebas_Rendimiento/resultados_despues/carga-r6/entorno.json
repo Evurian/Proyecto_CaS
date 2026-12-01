@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-12-01T10:44:56.4718620-05:00",
+  "version": "1.0.0",
+  "revision": "6",
+  "etapa": "despues",
+  "perfil": "carga",
+  "equipo": "83K1",
+  "procesadoresLogicos": 16,
+  "memoriaBytes": 16824262656,
+  "sistema": "Microsoft Windows 11 Pro",
+  "red": "HTTP loopback",
+  "base": "H2 archivo, datos demo en copia aislada",
+  "carga": "Catálogo y registro consecutivo de tres productos, pausa de 1 s por operación",
+  "jmeter": "5.6.3",
+  "comando": "jmeter -n -t carga.jmx -Jport=18081 -l resultados.jtl -e -o html"
+}

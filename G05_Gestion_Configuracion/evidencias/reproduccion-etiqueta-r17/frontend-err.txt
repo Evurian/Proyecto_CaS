@@ -1,0 +1,224 @@
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Failed to proxy http://127.0.0.1:18085/api/estado Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}
+Error: connect ECONNREFUSED 127.0.0.1:18085
+    at ignore-listed frames {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 18085
+}

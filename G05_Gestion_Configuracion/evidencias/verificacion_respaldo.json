@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-01T14:06:59.698619-05:00",
+  "version": "1.0.0",
+  "etiqueta": "tags/v1.0.0",
+  "revision_etiqueta": "17",
+  "revision_contenido": "16",
+  "ultima_revision": "17",
+  "revision_restaurada": "17",
+  "comparacion_fuentes_probadas": {
+    "01_Producto/backend/src/main": "6",
+    "01_Producto/db": "6",
+    "01_Producto/frontend": "11",
+    "01_Producto/backend/src/test": "12",
+    "01_Producto/backend/pom.xml": "12"
+  },
+  "archivos_iguales": 1410,
+  "resultado": "aprobado",
+  "sha256_respaldo": "9797a7128e57d655c5abd23036924d575e27be220a6dccde57822cd86744a896",
+  "procedimiento": "svnadmin dump, gzip, svnadmin load, svn export y comparación SHA-256 por archivo"
+}

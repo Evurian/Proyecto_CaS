@@ -1,0 +1,85 @@
+{
+  "inicio_evidencia": "2026-12-01T15:05:49.911535-05:00",
+  "version": "1.0.0",
+  "revision": "inicio",
+  "base": "http://127.0.0.1:3019",
+  "versiones": {
+    "chrome": "158.0.8127.89",
+    "chromedriver": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+    "selenium": "4.40.0"
+  },
+  "casos": [
+    {
+      "caso": "__main__.PliegoWeb.test_pw01_acceso_correcto",
+      "estado": "aprobado",
+      "tiempo_s": 15.656,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw02_credenciales_invalidas",
+      "estado": "aprobado",
+      "tiempo_s": 3.472,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw03_restriccion_de_rol_en_api_y_ui",
+      "estado": "aprobado",
+      "tiempo_s": 5.158,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw04_registro_valido",
+      "estado": "aprobado",
+      "tiempo_s": 6.197,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw05_importe_cero_en_ingreso_y_pedido_vacio",
+      "estado": "aprobado",
+      "tiempo_s": 6.672,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw06_consulta_catalogo",
+      "estado": "aprobado",
+      "tiempo_s": 5.985,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw07_confirmacion_y_entrega",
+      "estado": "aprobado",
+      "tiempo_s": 9.933,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw08_cierre_de_sesion",
+      "estado": "aprobado",
+      "tiempo_s": 3.991,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw09_reposicion_auditable",
+      "estado": "aprobado",
+      "tiempo_s": 6.417,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw10_productos_y_reporte",
+      "estado": "aprobado",
+      "tiempo_s": 7.023,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw11_vista_estrecha",
+      "estado": "aprobado",
+      "tiempo_s": 5.475,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw12_inicio_filtra_y_permite_explorar_con_teclado",
+      "estado": "aprobado",
+      "tiempo_s": 7.405,
+      "detalle": null
+    }
+  ]
+}

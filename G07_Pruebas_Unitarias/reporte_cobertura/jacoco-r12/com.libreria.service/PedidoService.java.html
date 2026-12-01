@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PedidoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Pliego API</a> &gt; <a href="index.source.html" class="el_package">com.libreria.service</a> &gt; <span class="el_source">PedidoService.java</span></div><h1>PedidoService.java</h1><pre class="source lang-java linenums">package com.libreria.service;
+
+import com.libreria.dto.ApiModel.*;
+import com.libreria.model.EstadoPedido;
+import com.libreria.model.Pedido;
+import com.libreria.repository.PedidoRepository;
+import com.libreria.repository.ProductoRepository;
+import com.libreria.repository.UsuarioRepository;
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.util.EnumMap;
+import java.util.TreeMap;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import com.libreria.model.Producto;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class PedidoService {
+    private final PedidoRepository pedidos;
+    private final ProductoRepository catalogo;
+    private final ProductoService productos;
+    private final UsuarioRepository usuarios;
+    private final InventarioService inventario;
+    private final Clock reloj;
+
+    public PedidoService(PedidoRepository pedidos, ProductoRepository catalogo, ProductoService productos,
+<span class="fc" id="L31">                         UsuarioRepository usuarios, InventarioService inventario, Clock reloj) {</span>
+<span class="fc" id="L32">        this.pedidos = pedidos;</span>
+<span class="fc" id="L33">        this.catalogo = catalogo;</span>
+<span class="fc" id="L34">        this.productos = productos;</span>
+<span class="fc" id="L35">        this.usuarios = usuarios;</span>
+<span class="fc" id="L36">        this.inventario = inventario;</span>
+<span class="fc" id="L37">        this.reloj = reloj;</span>
+<span class="fc" id="L38">    }</span>
+
+    @Transactional
+    public PedidoVista registrar(PedidoNuevo solicitud, String operador) {
+<span class="fc bfc" id="L42" title="All 2 branches covered.">        if (solicitud.items().isEmpty()) {</span>
+<span class="fc" id="L43">            throw ReglaNegocio.invalida(&quot;PEDIDO_VACIO&quot;, &quot;Agrega al menos un producto.&quot;);</span>
+        }
+<span class="fc" id="L45">        var cantidades = new TreeMap&lt;Long, Integer&gt;();</span>
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        for (var linea : solicitud.items()) {</span>
+<span class="pc bpc" id="L47" title="1 of 2 branches missed.">            if (linea.cantidad() &lt;= 0) throw ReglaNegocio.invalida(&quot;CANTIDAD&quot;, &quot;La cantidad debe ser positiva.&quot;);</span>
+            try {
+<span class="fc" id="L49">                cantidades.merge(linea.productoId(), linea.cantidad(), Math::addExact);</span>
+<span class="nc" id="L50">            } catch (ArithmeticException error) {</span>
+<span class="nc" id="L51">                throw ReglaNegocio.invalida(&quot;CANTIDAD&quot;, &quot;La cantidad supera el máximo admitido.&quot;);</span>
+<span class="fc" id="L52">            }</span>
+<span class="fc" id="L53">        }</span>
+<span class="fc" id="L54">        var usuario = usuarios.findByUsername(operador).orElseThrow();</span>
+<span class="fc" id="L55">        var pedido = new Pedido(usuario, LocalDateTime.now(reloj));</span>
+<span class="fc" id="L56">        var seleccionados = catalogo.findAllById(cantidades.keySet()).stream()</span>
+<span class="fc" id="L57">                .collect(Collectors.toMap(Producto::getId, Function.identity()));</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        for (var entrada : cantidades.entrySet()) {</span>
+<span class="fc" id="L59">            var producto = seleccionados.get(entrada.getKey());</span>
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">            if (producto == null) throw ReglaNegocio.ausente(&quot;El producto no existe.&quot;);</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">            if (!producto.isActivo()) {</span>
+<span class="fc" id="L62">                throw ReglaNegocio.conflicto(&quot;PRODUCTO_INACTIVO&quot;, producto.getTitulo() + &quot; ya no está activo.&quot;);</span>
+            }
+<span class="fc" id="L64">            inventario.validarDisponibilidad(producto, entrada.getValue());</span>
+<span class="fc" id="L65">            pedido.agregar(producto, entrada.getValue());</span>
+<span class="fc" id="L66">        }</span>
+<span class="fc" id="L67">        return vista(pedidos.save(pedido));</span>
+    }
+
+    @Transactional
+    public PedidoVista cambiar(long id, EstadoPedido destino, String motivo, String operador) {
+<span class="pc" id="L72">        var pedido = pedidos.bloquear(id).orElseThrow(() -&gt; ReglaNegocio.ausente(&quot;El pedido no existe.&quot;));</span>
+<span class="fc" id="L73">        var origen = pedido.getEstado();</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        if (!transicionValida(origen, destino)) {</span>
+<span class="fc" id="L75">            throw ReglaNegocio.conflicto(&quot;ESTADO_PEDIDO&quot;, &quot;La acción no está disponible para el estado actual.&quot;);</span>
+        }
+<span class="pc bpc" id="L77" title="1 of 6 branches missed.">        if (destino == EstadoPedido.RECHAZADO &amp;&amp; (motivo == null || motivo.isBlank())) {</span>
+<span class="fc" id="L78">            throw ReglaNegocio.invalida(&quot;MOTIVO_RECHAZO&quot;, &quot;Indica el motivo del rechazo.&quot;);</span>
+        }
+<span class="fc" id="L80">        var administrador = usuarios.findByUsername(operador).orElseThrow();</span>
+<span class="fc bfc" id="L81" title="All 6 branches covered.">        if (destino == EstadoPedido.CONFIRMADO || (origen == EstadoPedido.CONFIRMADO &amp;&amp; destino == EstadoPedido.ANULADO)) {</span>
+<span class="fc" id="L82">            var cantidades = new TreeMap&lt;Long, Integer&gt;();</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">            for (var item : pedido.getDetalles()) cantidades.put(item.getProducto().getId(), item.getCantidad());</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">            for (var entrada : cantidades.entrySet()) {</span>
+<span class="fc" id="L85">                var producto = productos.bloquear(entrada.getKey());</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">                if (destino == EstadoPedido.CONFIRMADO) {</span>
+<span class="fc" id="L87">                    inventario.validarDisponibilidad(producto, entrada.getValue());</span>
+<span class="fc" id="L88">                    producto.descontar(entrada.getValue());</span>
+                } else {
+<span class="fc" id="L90">                    inventario.incrementar(producto, entrada.getValue());</span>
+                }
+<span class="fc" id="L92">            }</span>
+        }
+<span class="fc bfc" id="L94" title="All 2 branches covered.">        pedido.transicion(destino, administrador, LocalDateTime.now(reloj), motivo == null ? null : motivo.strip());</span>
+<span class="fc" id="L95">        return vista(pedido);</span>
+    }
+
+    static boolean transicionValida(EstadoPedido origen, EstadoPedido destino) {
+<span class="fc bfc" id="L99" title="All 3 branches covered.">        return switch (origen) {</span>
+<span class="pc bpc" id="L100" title="1 of 6 branches missed.">            case REGISTRADO -&gt; destino == EstadoPedido.CONFIRMADO || destino == EstadoPedido.RECHAZADO || destino == EstadoPedido.ANULADO;</span>
+<span class="fc bfc" id="L101" title="All 4 branches covered.">            case CONFIRMADO -&gt; destino == EstadoPedido.ENTREGADO || destino == EstadoPedido.ANULADO;</span>
+<span class="fc" id="L102">            case ENTREGADO, RECHAZADO, ANULADO -&gt; false;</span>
+        };
+    }
+
+    @Transactional(readOnly = true)
+    public PedidoVista consultar(long id) {
+<span class="pc" id="L108">        return vista(pedidos.conDetalle(id).orElseThrow(() -&gt; ReglaNegocio.ausente(&quot;El pedido no existe.&quot;)));</span>
+    }
+
+    @Transactional(readOnly = true)
+    public Bandeja bandeja(EstadoPedido estado, int pagina, int limite) {
+<span class="fc" id="L113">        var page = PageRequest.of(pagina, limite, Sort.by(Sort.Direction.DESC, &quot;id&quot;));</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">        var resultados = estado == null ? pedidos.findAll(page) : pedidos.findByEstado(estado, page);</span>
+<span class="fc" id="L115">        var porEstado = new EnumMap&lt;EstadoPedido, Long&gt;(EstadoPedido.class);</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">        for (var conteo : pedidos.contarEstados()) porEstado.put(conteo.getEstado(), conteo.getCantidad());</span>
+<span class="fc" id="L117">        return new Bandeja(Pagina.desde(resultados.map(p -&gt; new PedidoFila(p.getId(), p.getFechaRegistro(),</span>
+<span class="fc" id="L118">                p.getEstado(), p.getRegistradoPor().getNombreCompleto(), p.getTotal()))), porEstado);</span>
+    }
+
+    private static PedidoVista vista(Pedido pedido) {
+<span class="fc" id="L122">        var items = pedido.getDetalles().stream().map(detalle -&gt; new LineaVista(detalle.getProducto().getId(),</span>
+<span class="fc" id="L123">                detalle.getProducto().getCodigo(), detalle.getProducto().getTitulo(), detalle.getCantidad(),</span>
+<span class="fc" id="L124">                detalle.getPrecioUnitario(), detalle.getSubtotal())).toList();</span>
+<span class="fc" id="L125">        return new PedidoVista(pedido.getId(), pedido.getFechaRegistro(), pedido.getFechaConfirmacion(),</span>
+<span class="fc" id="L126">                pedido.getFechaActualizacion(), pedido.getEstado(), pedido.getRegistradoPor().getNombreCompleto(),</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">                pedido.getAdministrador() == null ? null : pedido.getAdministrador().getNombreCompleto(),</span>
+<span class="fc" id="L128">                pedido.getMotivoRechazo(), pedido.getTotal(), items);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

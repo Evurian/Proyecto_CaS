@@ -1,0 +1,58 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+class Usuario {
+  username
+  passwordHash
+  rol
+  activo
+}
+class Producto {
+  codigo
+  titulo
+  autor
+  editorial
+  precio
+  stockFisico
+  stockMinimo
+  activo
+}
+class Pedido {
+  estado
+  fechaRegistro
+  fechaConfirmacion
+  fechaActualizacion
+  total
+  motivoRechazo
+}
+class DetallePedido {
+  cantidad
+  precioUnitario
+  subtotal
+}
+class IngresoMercaderia {
+  fechaIngreso
+  proveedor
+  cantidad
+  costoUnitario
+  costoTotal
+}
+class ApiController
+class PedidoService
+class ProductoService
+class InventarioService
+class ReporteService
+Usuario "1" -- "0..*" Pedido : registra
+Usuario "0..1" -- "0..*" Pedido : procesa
+Pedido "1" *-- "1..*" DetallePedido
+Producto "1" -- "0..*" DetallePedido
+Producto "1" -- "0..*" IngresoMercaderia
+Usuario "1" -- "0..*" IngresoMercaderia
+ApiController --> PedidoService
+ApiController --> ProductoService
+ApiController --> InventarioService
+ApiController --> ReporteService
+PedidoService --> InventarioService
+InventarioService --> ProductoService
+ReporteService --> InventarioService
+@enduml

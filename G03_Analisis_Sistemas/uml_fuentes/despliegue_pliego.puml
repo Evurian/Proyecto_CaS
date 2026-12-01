@@ -1,0 +1,13 @@
+@startuml
+!pragma layout smetana
+title Despliegue local de Pliego
+node "Estación de evaluación" {
+  [Chrome] as browser
+  [Next.js / App Router\nReact · TypeScript · Tailwind] as web
+  [Spring Boot REST\nServicios Java transaccionales] as api
+  database "H2 persistente\nArchivo local" as db
+  browser --> web : HTTP 127.0.0.1:3000
+  web --> api : /api · proxy mismo origen\nHTTP 127.0.0.1:8080
+  api --> db : JPA/Hibernate · JDBC/HikariCP
+}
+@enduml

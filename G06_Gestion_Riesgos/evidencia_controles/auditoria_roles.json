@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-01T11:28:10.8266014-05:00",
+  "version": "1.0.0",
+  "revision_backend": "6",
+  "revision_frontend": "11",
+  "ruta": "/api/admin/pedidos",
+  "usuario_anonimo": 401,
+  "vendedor": 403,
+  "eventos": [
+    "Acceso denegado estado=401 metodo=GET ruta=/api/admin/pedidos cuenta=anonimo",
+    "Acceso denegado estado=403 metodo=GET ruta=/api/admin/pedidos cuenta=vendedor"
+  ],
+  "resultado": "aprobado",
+  "reproduccion": "GET sin cookie, POST de login con CSRF y GET con sesión Vendedor. Consultar backend.log."
+}

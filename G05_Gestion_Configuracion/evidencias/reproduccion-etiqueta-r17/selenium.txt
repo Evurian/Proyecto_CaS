@@ -1,0 +1,16 @@
+test_pw01_acceso_correcto (__main__.PliegoWeb.test_pw01_acceso_correcto) ... ok
+test_pw02_credenciales_invalidas (__main__.PliegoWeb.test_pw02_credenciales_invalidas) ... ok
+test_pw03_restriccion_de_rol_en_api_y_ui (__main__.PliegoWeb.test_pw03_restriccion_de_rol_en_api_y_ui) ... ok
+test_pw04_registro_valido (__main__.PliegoWeb.test_pw04_registro_valido) ... ok
+test_pw05_importe_cero_en_ingreso_y_pedido_vacio (__main__.PliegoWeb.test_pw05_importe_cero_en_ingreso_y_pedido_vacio) ... ok
+test_pw06_consulta_catalogo (__main__.PliegoWeb.test_pw06_consulta_catalogo) ... ok
+test_pw07_confirmacion_y_entrega (__main__.PliegoWeb.test_pw07_confirmacion_y_entrega) ... ok
+test_pw08_cierre_de_sesion (__main__.PliegoWeb.test_pw08_cierre_de_sesion) ... ok
+test_pw09_reposicion_auditable (__main__.PliegoWeb.test_pw09_reposicion_auditable) ... ok
+test_pw10_productos_y_reporte (__main__.PliegoWeb.test_pw10_productos_y_reporte) ... ok
+test_pw11_vista_estrecha (__main__.PliegoWeb.test_pw11_vista_estrecha) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 24.819s
+
+OK

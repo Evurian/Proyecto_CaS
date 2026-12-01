@@ -1,1 +1,2 @@
-Carpeta proyecto_PILAR: se llenará en etapas posteriores.
+Abrir Pliego.mgr con PILAR Basic 2026.1.1 y BASIC_es.car.
+Estado_proyecto.md describe el escenario, los archivos y cómo reproducir sus resultados.

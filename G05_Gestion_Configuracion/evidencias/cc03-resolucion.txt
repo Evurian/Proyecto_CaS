@@ -1,0 +1,14 @@
+Merge conflicts in 'G03_Analisis_Sistemas\SDD_v2.0.md' marked as resolved.
+Index: G03_Analisis_Sistemas/SDD_v2.0.md
+===================================================================
+--- G03_Analisis_Sistemas/SDD_v2.0.md	(revision 9)
++++ G03_Analisis_Sistemas/SDD_v2.0.md	(working copy)
+@@ -14,7 +14,7 @@
+ 
+ El proxy Next.js usa rutas del mismo origen hacia Spring Boot en loopback. El frontend público de evaluación opera en http://127.0.0.1:3000 y el servicio Java en http://127.0.0.1:8080. H2 guarda un archivo local fuera del control de versiones. El despliegue de evaluación y el de carga usan archivos separados.
+ 
+-La sesión HTTP pertenece a Spring Security y se invalida al cerrar sesión mediante POST. La cookie de sesión es HttpOnly y SameSite Strict. El navegador obtiene el token CSRF de /api/auth/csrf para mutaciones y usa el token actualizado después de autenticar. El backend distingue 401, 403 y 409. En una publicación con TLS se configura la cookie Secure y se conserva el backend detrás del proxy.
++Next.js reenvía peticiones de mismo origen. Spring Security mantiene la sesión HTTP, exige CSRF para mutaciones, verifica permisos y la invalida mediante POST al cerrar sesión. La cookie de sesión es HttpOnly y SameSite Strict. El navegador obtiene el token CSRF de /api/auth/csrf para mutaciones y usa el token actualizado después de autenticar. El backend distingue 401, 403 y 409. En una publicación con TLS se configura la cookie Secure y se conserva el backend detrás del proxy.
+ 
+ ## 3. Vista lógica y de datos
+ 

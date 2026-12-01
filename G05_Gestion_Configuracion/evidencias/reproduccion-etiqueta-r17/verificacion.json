@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-01T14:14:03.6585185-05:00",
+  "producto": "Pliego 1.0.0",
+  "revision_etiqueta": 17,
+  "revision_contenido": 16,
+  "resultado": "aprobado",
+  "selenium": 11,
+  "java": "21 unitarias y 7 integracion",
+  "instalacion": "01_Producto/scripts/Instalar.ps1",
+  "entorno": "Java 17, Maven 3.9.16, npm, Chrome, H2 nuevo y puertos 3001 y 18085",
+  "sha256_jar": "980bfab1e19aae8aee07eb493d2d94c4d03cf141c6c27b9222128265423f2ea7"
+}

@@ -1,0 +1,9 @@
+--- Merging r7 through r9 into '.':
+C    G03_Analisis_Sistemas\SDD_v2.0.md
+--- Recording mergeinfo for merge of r7 through r9 into '.':
+ U   .
+Summary of conflicts:
+  Text conflicts: 1
+C       G03_Analisis_Sistemas\SDD_v2.0.md
+Summary of conflicts:
+  Text conflicts: 1

@@ -1,0 +1,79 @@
+{
+  "inicio_evidencia": "2026-12-01T10:49:22.512140-05:00",
+  "version": "1.0.0",
+  "revision": "r11",
+  "base": "http://127.0.0.1:3000",
+  "versiones": {
+    "chrome": "158.0.8127.89",
+    "chromedriver": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+    "selenium": "4.40.0"
+  },
+  "casos": [
+    {
+      "caso": "__main__.PliegoWeb.test_pw01_acceso_correcto",
+      "estado": "aprobado",
+      "tiempo_s": 2.482,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw02_credenciales_invalidas",
+      "estado": "aprobado",
+      "tiempo_s": 1.03,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw03_restriccion_de_rol_en_api_y_ui",
+      "estado": "aprobado",
+      "tiempo_s": 1.986,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw04_registro_valido",
+      "estado": "aprobado",
+      "tiempo_s": 2.226,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw05_importe_cero_en_ingreso_y_pedido_vacio",
+      "estado": "aprobado",
+      "tiempo_s": 1.976,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw06_consulta_catalogo",
+      "estado": "aprobado",
+      "tiempo_s": 1.449,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw07_confirmacion_y_entrega",
+      "estado": "aprobado",
+      "tiempo_s": 5.129,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw08_cierre_de_sesion",
+      "estado": "aprobado",
+      "tiempo_s": 1.54,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw09_reposicion_auditable",
+      "estado": "aprobado",
+      "tiempo_s": 2.614,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw10_productos_y_reporte",
+      "estado": "aprobado",
+      "tiempo_s": 1.711,
+      "detalle": null
+    },
+    {
+      "caso": "__main__.PliegoWeb.test_pw11_vista_estrecha",
+      "estado": "aprobado",
+      "tiempo_s": 2.009,
+      "detalle": null
+    }
+  ]
+}

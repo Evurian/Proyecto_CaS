@@ -1,0 +1,91 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796140968761,5,Preparar sesión,200,,10 usuarios desde 0s 1-3,text,true,CSRF debe retornar un token,575,131,3,3,http://127.0.0.1:18084/api/auth/csrf,5,0,2
+1796140969063,6,Preparar sesión,200,,10 usuarios desde 0s 1-6,text,true,CSRF debe retornar un token,575,131,6,6,http://127.0.0.1:18084/api/auth/csrf,6,0,2
+1796140968962,6,Preparar sesión,200,,10 usuarios desde 0s 1-5,text,true,CSRF debe retornar un token,575,131,5,5,http://127.0.0.1:18084/api/auth/csrf,6,0,1
+1796140969263,7,Preparar sesión,200,,10 usuarios desde 0s 1-8,text,true,CSRF debe retornar un token,575,131,8,8,http://127.0.0.1:18084/api/auth/csrf,6,0,2
+1796140969162,6,Preparar sesión,200,,10 usuarios desde 0s 1-7,text,true,CSRF debe retornar un token,575,131,7,7,http://127.0.0.1:18084/api/auth/csrf,6,0,2
+1796140969462,5,Preparar sesión,200,,10 usuarios desde 0s 1-10,text,true,CSRF debe retornar un token,575,131,10,10,http://127.0.0.1:18084/api/auth/csrf,5,0,1
+1796140969365,6,Preparar sesión,200,,10 usuarios desde 0s 1-9,text,true,CSRF debe retornar un token,575,131,9,9,http://127.0.0.1:18084/api/auth/csrf,5,0,1
+1796140968863,6,Preparar sesión,200,,10 usuarios desde 0s 1-4,text,true,CSRF debe retornar un token,575,131,4,4,http://127.0.0.1:18084/api/auth/csrf,6,0,2
+1796140968663,52,Preparar sesión,200,,10 usuarios desde 0s 1-1,text,true,CSRF debe retornar un token,575,131,2,2,http://127.0.0.1:18084/api/auth/csrf,46,0,33
+1796140968664,52,Preparar sesión,200,,10 usuarios desde 0s 1-2,text,true,CSRF debe retornar un token,575,131,2,2,http://127.0.0.1:18084/api/auth/csrf,46,0,33
+1796140970094,224,Iniciar sesión,204,,10 usuarios desde 0s 1-3,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970094,253,Iniciar sesión,204,,10 usuarios desde 0s 1-2,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970094,241,Iniciar sesión,204,,10 usuarios desde 0s 1-10,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970094,254,Iniciar sesión,204,,10 usuarios desde 0s 1-6,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970352,5,Renovar CSRF,200,,10 usuarios desde 0s 1-3,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,5,0,0
+1796140970352,5,Renovar CSRF,200,,10 usuarios desde 0s 1-6,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,5,0,0
+1796140970352,6,Renovar CSRF,200,,10 usuarios desde 0s 1-2,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,6,0,0
+1796140970352,6,Renovar CSRF,200,,10 usuarios desde 0s 1-10,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,6,0,0
+1796140970094,284,Iniciar sesión,204,,10 usuarios desde 0s 1-1,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970094,291,Iniciar sesión,204,,10 usuarios desde 0s 1-5,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970094,291,Iniciar sesión,204,,10 usuarios desde 0s 1-4,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970381,4,Renovar CSRF,200,,10 usuarios desde 0s 1-1,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,4,0,0
+1796140970388,4,Renovar CSRF,200,,10 usuarios desde 0s 1-4,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,4,0,0
+1796140970388,5,Renovar CSRF,200,,10 usuarios desde 0s 1-5,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,4,0,0
+1796140970094,300,Iniciar sesión,204,,10 usuarios desde 0s 1-8,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970397,5,Renovar CSRF,200,,10 usuarios desde 0s 1-8,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,5,0,0
+1796140970094,497,Iniciar sesión,204,,10 usuarios desde 0s 1-9,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970596,6,Renovar CSRF,200,,10 usuarios desde 0s 1-9,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,6,0,0
+1796140970604,31,RNF-08 Registrar solicitud,201,,10 usuarios desde 0s 1-9,text,true,Las diez solicitudes deben quedar registradas,734,393,10,10,http://127.0.0.1:18084/api/pedidos,31,0,0
+1796140970396,130,RNF-08 Registrar solicitud,201,,10 usuarios desde 0s 1-5,text,true,Las diez solicitudes deben quedar registradas,736,393,10,10,http://127.0.0.1:18084/api/pedidos,130,0,0
+1796140970396,127,RNF-08 Registrar solicitud,201,,10 usuarios desde 0s 1-4,text,true,Las diez solicitudes deben quedar registradas,735,393,10,10,http://127.0.0.1:18084/api/pedidos,126,0,0
+1796140970406,117,RNF-08 Registrar solicitud,201,,10 usuarios desde 0s 1-8,text,true,Las diez solicitudes deben quedar registradas,736,393,10,10,http://127.0.0.1:18084/api/pedidos,115,0,0
+1796140970361,161,RNF-08 Registrar solicitud,201,,10 usuarios desde 0s 1-6,text,true,Las diez solicitudes deben quedar registradas,736,393,10,10,http://127.0.0.1:18084/api/pedidos,161,0,0
+1796140970361,156,RNF-08 Registrar solicitud,201,,10 usuarios desde 0s 1-10,text,true,Las diez solicitudes deben quedar registradas,736,393,10,10,http://127.0.0.1:18084/api/pedidos,156,0,0
+1796140970360,169,RNF-08 Registrar solicitud,201,,10 usuarios desde 0s 1-3,text,true,Las diez solicitudes deben quedar registradas,735,393,10,10,http://127.0.0.1:18084/api/pedidos,169,0,0
+1796140970388,133,RNF-08 Registrar solicitud,201,,10 usuarios desde 0s 1-1,text,true,Las diez solicitudes deben quedar registradas,736,393,10,10,http://127.0.0.1:18084/api/pedidos,132,0,0
+1796140970361,156,RNF-08 Registrar solicitud,201,,10 usuarios desde 0s 1-2,text,true,Las diez solicitudes deben quedar registradas,735,393,10,10,http://127.0.0.1:18084/api/pedidos,155,0,0
+1796140970094,562,Iniciar sesión,204,,10 usuarios desde 0s 1-7,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970659,6,Renovar CSRF,200,,10 usuarios desde 0s 1-7,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,6,0,0
+1796140970668,26,RNF-08 Registrar solicitud,201,,10 usuarios desde 0s 1-7,text,true,Las diez solicitudes deben quedar registradas,736,393,10,10,http://127.0.0.1:18084/api/pedidos,26,0,0
+1796140970697,155,RNF-08 Confirmación concurrente,409,,10 usuarios desde 0s 1-9,text,true,Se admite confirmación o conflicto de stock según el resultado de la carrera,467,371,10,10,http://127.0.0.1:18084/api/admin/pedidos/15/confirmar,155,0,0
+1796140970698,162,RNF-08 Confirmación concurrente,409,,10 usuarios desde 0s 1-10,text,true,Se admite confirmación o conflicto de stock según el resultado de la carrera,467,371,10,10,http://127.0.0.1:18084/api/admin/pedidos/10/confirmar,162,0,0
+1796140970700,148,RNF-08 Confirmación concurrente,409,,10 usuarios desde 0s 1-2,text,true,Se admite confirmación o conflicto de stock según el resultado de la carrera,467,370,10,10,http://127.0.0.1:18084/api/admin/pedidos/8/confirmar,145,0,0
+1796140970697,168,RNF-08 Confirmación concurrente,409,,10 usuarios desde 0s 1-4,text,true,Se admite confirmación o conflicto de stock según el resultado de la carrera,467,370,10,10,http://127.0.0.1:18084/api/admin/pedidos/9/confirmar,168,0,0
+1796140970699,103,RNF-08 Confirmación concurrente,200,,10 usuarios desde 0s 1-3,text,true,Se admite confirmación o conflicto de stock según el resultado de la carrera,769,370,10,10,http://127.0.0.1:18084/api/admin/pedidos/7/confirmar,102,0,0
+1796140970699,149,RNF-08 Confirmación concurrente,409,,10 usuarios desde 0s 1-6,text,true,Se admite confirmación o conflicto de stock según el resultado de la carrera,467,371,10,10,http://127.0.0.1:18084/api/admin/pedidos/11/confirmar,146,0,0
+1796140970698,159,RNF-08 Confirmación concurrente,409,,10 usuarios desde 0s 1-8,text,true,Se admite confirmación o conflicto de stock según el resultado de la carrera,467,371,10,10,http://127.0.0.1:18084/api/admin/pedidos/13/confirmar,159,0,0
+1796140970697,153,RNF-08 Confirmación concurrente,409,,10 usuarios desde 0s 1-5,text,true,Se admite confirmación o conflicto de stock según el resultado de la carrera,467,371,10,10,http://127.0.0.1:18084/api/admin/pedidos/14/confirmar,153,0,0
+1796140970697,152,RNF-08 Confirmación concurrente,409,,10 usuarios desde 0s 1-7,text,true,Se admite confirmación o conflicto de stock según el resultado de la carrera,467,371,10,10,http://127.0.0.1:18084/api/admin/pedidos/16/confirmar,151,0,0
+1796140970699,158,RNF-08 Confirmación concurrente,409,,10 usuarios desde 0s 1-1,text,true,Se admite confirmación o conflicto de stock según el resultado de la carrera,467,371,10,10,http://127.0.0.1:18084/api/admin/pedidos/12/confirmar,158,0,0
+1796140970888,7,Preparar sesión,200,,10 usuarios desde 0s 1-6,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,7,0,0
+1796140970888,8,Preparar sesión,200,,10 usuarios desde 0s 1-4,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,7,0,0
+1796140970886,7,Preparar sesión,200,,10 usuarios desde 0s 1-10,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,7,0,0
+1796140970888,9,Preparar sesión,200,,10 usuarios desde 0s 1-3,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,8,0,0
+1796140970889,9,Preparar sesión,200,,10 usuarios desde 0s 1-5,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,8,0,0
+1796140970886,12,Preparar sesión,200,,10 usuarios desde 0s 1-2,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,11,0,0
+1796140970891,14,Preparar sesión,200,,10 usuarios desde 0s 1-1,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,14,0,0
+1796140970891,23,Preparar sesión,200,,10 usuarios desde 0s 1-7,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,23,0,0
+1796140970889,29,Preparar sesión,200,,10 usuarios desde 0s 1-8,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,29,0,0
+1796140970886,34,Preparar sesión,200,,10 usuarios desde 0s 1-9,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,33,0,0
+1796140970898,223,Iniciar sesión,204,,10 usuarios desde 0s 1-4,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970901,221,Iniciar sesión,204,,10 usuarios desde 0s 1-5,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140971124,4,Renovar CSRF,200,,10 usuarios desde 0s 1-4,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,3,0,0
+1796140971124,5,Renovar CSRF,200,,10 usuarios desde 0s 1-5,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,5,0,0
+1796140970925,202,Iniciar sesión,204,,10 usuarios desde 0s 1-9,,true,Debe iniciar sesión,368,422,10,10,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140971132,5,Renovar CSRF,200,,10 usuarios desde 0s 1-9,text,true,CSRF debe retornar un token,479,188,10,10,http://127.0.0.1:18084/api/auth/csrf,4,0,0
+1796140971130,14,RNF-08 Registrar solicitud,409,,10 usuarios desde 0s 1-4,text,false,Las diez solicitudes deben quedar registradas,467,393,10,10,http://127.0.0.1:18084/api/pedidos,14,0,0
+1796140971131,20,RNF-08 Registrar solicitud,409,,10 usuarios desde 0s 1-5,text,false,Las diez solicitudes deben quedar registradas,467,393,9,9,http://127.0.0.1:18084/api/pedidos,19,0,0
+1796140970917,234,Iniciar sesión,204,,10 usuarios desde 0s 1-7,,true,Debe iniciar sesión,368,422,9,9,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140971139,13,RNF-08 Registrar solicitud,409,,10 usuarios desde 0s 1-9,text,false,Las diez solicitudes deben quedar registradas,467,393,9,9,http://127.0.0.1:18084/api/pedidos,13,0,0
+1796140971153,4,Renovar CSRF,200,,10 usuarios desde 0s 1-7,text,true,CSRF debe retornar un token,479,188,7,7,http://127.0.0.1:18084/api/auth/csrf,4,0,0
+1796140970902,256,Iniciar sesión,204,,10 usuarios desde 0s 1-3,,true,Debe iniciar sesión,368,422,7,7,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970905,262,Iniciar sesión,204,,10 usuarios desde 0s 1-2,,true,Debe iniciar sesión,368,422,7,7,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140971160,11,Renovar CSRF,200,,10 usuarios desde 0s 1-3,text,true,CSRF debe retornar un token,479,188,7,7,http://127.0.0.1:18084/api/auth/csrf,4,0,0
+1796140971169,5,Renovar CSRF,200,,10 usuarios desde 0s 1-2,text,true,CSRF debe retornar un token,479,188,7,7,http://127.0.0.1:18084/api/auth/csrf,5,0,0
+1796140971160,18,RNF-08 Registrar solicitud,409,,10 usuarios desde 0s 1-7,text,false,Las diez solicitudes deben quedar registradas,467,393,7,7,http://127.0.0.1:18084/api/pedidos,17,0,0
+1796140970909,274,Iniciar sesión,204,,10 usuarios desde 0s 1-1,,true,Debe iniciar sesión,368,422,6,6,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140970900,285,Iniciar sesión,204,,10 usuarios desde 0s 1-10,,true,Debe iniciar sesión,368,422,6,6,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140971186,7,Renovar CSRF,200,,10 usuarios desde 0s 1-1,text,true,CSRF debe retornar un token,479,188,6,6,http://127.0.0.1:18084/api/auth/csrf,6,0,0
+1796140970924,269,Iniciar sesión,204,,10 usuarios desde 0s 1-8,,true,Debe iniciar sesión,368,422,6,6,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140971176,19,RNF-08 Registrar solicitud,409,,10 usuarios desde 0s 1-2,text,false,Las diez solicitudes deben quedar registradas,467,393,6,6,http://127.0.0.1:18084/api/pedidos,18,0,0
+1796140971190,5,Renovar CSRF,200,,10 usuarios desde 0s 1-10,text,true,CSRF debe retornar un token,479,188,6,6,http://127.0.0.1:18084/api/auth/csrf,5,0,0
+1796140971173,27,RNF-08 Registrar solicitud,409,,10 usuarios desde 0s 1-3,text,false,Las diez solicitudes deben quedar registradas,467,393,5,5,http://127.0.0.1:18084/api/pedidos,25,0,0
+1796140971195,7,Renovar CSRF,200,,10 usuarios desde 0s 1-8,text,true,CSRF debe retornar un token,479,188,5,5,http://127.0.0.1:18084/api/auth/csrf,5,0,0
+1796140971195,21,RNF-08 Registrar solicitud,409,,10 usuarios desde 0s 1-1,text,false,Las diez solicitudes deben quedar registradas,467,393,4,4,http://127.0.0.1:18084/api/pedidos,21,0,0
+1796140971198,18,RNF-08 Registrar solicitud,409,,10 usuarios desde 0s 1-10,text,false,Las diez solicitudes deben quedar registradas,467,393,4,4,http://127.0.0.1:18084/api/pedidos,18,0,0
+1796140971204,17,RNF-08 Registrar solicitud,409,,10 usuarios desde 0s 1-8,text,false,Las diez solicitudes deben quedar registradas,467,393,2,2,http://127.0.0.1:18084/api/pedidos,16,0,0
+1796140970898,381,Iniciar sesión,204,,10 usuarios desde 0s 1-6,,true,Debe iniciar sesión,368,422,1,1,http://127.0.0.1:18084/api/auth/login,0,0,0
+1796140971281,4,Renovar CSRF,200,,10 usuarios desde 0s 1-6,text,true,CSRF debe retornar un token,479,188,1,1,http://127.0.0.1:18084/api/auth/csrf,4,0,0
+1796140971287,15,RNF-08 Registrar solicitud,409,,10 usuarios desde 0s 1-6,text,false,Las diez solicitudes deben quedar registradas,467,393,1,1,http://127.0.0.1:18084/api/pedidos,15,0,0

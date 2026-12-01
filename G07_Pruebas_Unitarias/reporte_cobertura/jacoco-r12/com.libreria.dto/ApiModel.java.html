@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ApiModel.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Pliego API</a> &gt; <a href="index.source.html" class="el_package">com.libreria.dto</a> &gt; <span class="el_source">ApiModel.java</span></div><h1>ApiModel.java</h1><pre class="source lang-java linenums">package com.libreria.dto;
+
+import com.libreria.model.EstadoPedido;
+import com.libreria.model.Rol;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+import org.springframework.data.domain.Page;
+
+public final class ApiModel {
+    private ApiModel() {}
+
+<span class="nc" id="L16">    public record UsuarioVista(String username, String nombre, Rol rol) {}</span>
+<span class="nc" id="L17">    public record CsrfVista(String headerName, String token) {}</span>
+<span class="fc" id="L18">    public record ErrorVista(String codigo, String mensaje, Map&lt;String, String&gt; campos) {}</span>
+
+<span class="fc" id="L20">    public record Pagina&lt;T&gt;(List&lt;T&gt; items, int pagina, int paginas, long total) {</span>
+        public static &lt;T&gt; Pagina&lt;T&gt; desde(Page&lt;T&gt; origen) {
+<span class="fc" id="L22">            return new Pagina&lt;&gt;(origen.getContent(), origen.getNumber(), origen.getTotalPages(), origen.getTotalElements());</span>
+        }
+    }
+
+<span class="fc" id="L26">    public record NuevoProducto(</span>
+        @NotBlank @Size(max = 30) String codigo,
+        @NotBlank @Size(max = 150) String titulo,
+        @Size(max = 100) String autor,
+        @Size(max = 100) String editorial,
+        @NotBlank @Size(max = 50) String categoria,
+        @NotNull @DecimalMin(&quot;0&quot;) @Digits(integer = 10, fraction = 2) BigDecimal precio,
+        @NotNull @Min(0) Integer stockInicial,
+        @NotNull @Min(0) Integer stockMinimo
+    ) {}
+
+<span class="fc" id="L37">    public record EditarProducto(</span>
+        @NotBlank @Size(max = 30) String codigo,
+        @NotBlank @Size(max = 150) String titulo,
+        @Size(max = 100) String autor,
+        @Size(max = 100) String editorial,
+        @NotBlank @Size(max = 50) String categoria,
+        @NotNull @DecimalMin(&quot;0&quot;) @Digits(integer = 10, fraction = 2) BigDecimal precio,
+        @NotNull @Min(0) Integer stockMinimo
+    ) {}
+
+<span class="fc" id="L47">    public record ProductoVista(Long id, String codigo, String titulo, String autor, String editorial,</span>
+                                String categoria, BigDecimal precio, int stockFisico,
+                                int stockMinimo, int stockVendible, boolean activo) {}
+<span class="nc" id="L50">    public record OpcionProducto(Long id, String codigo, String titulo) {}</span>
+
+<span class="fc" id="L52">    public record LineaNueva(@NotNull @Positive Long productoId, @NotNull @Positive Integer cantidad) {}</span>
+<span class="fc" id="L53">    public record PedidoNuevo(@NotEmpty @Size(max = 100) List&lt;@NotNull @Valid LineaNueva&gt; items) {}</span>
+<span class="nc" id="L54">    public record Rechazo(@NotBlank @Size(max = 255) String motivo) {}</span>
+
+<span class="fc" id="L56">    public record LineaVista(Long productoId, String codigo, String titulo, int cantidad,</span>
+                             BigDecimal precioUnitario, BigDecimal subtotal) {}
+<span class="fc" id="L58">    public record PedidoVista(Long id, LocalDateTime fechaRegistro, LocalDateTime fechaConfirmacion,</span>
+                              LocalDateTime fechaActualizacion, EstadoPedido estado, String registradoPor,
+                              String administrador, String motivoRechazo, BigDecimal total, List&lt;LineaVista&gt; items) {}
+<span class="fc" id="L61">    public record PedidoFila(Long id, LocalDateTime fechaRegistro, EstadoPedido estado,</span>
+                              String registradoPor, BigDecimal total) {}
+<span class="fc" id="L63">    public record Bandeja(Pagina&lt;PedidoFila&gt; pedidos, Map&lt;EstadoPedido, Long&gt; porEstado) {}</span>
+
+<span class="fc" id="L65">    public record IngresoNuevo(@NotNull @Positive Long productoId, @NotBlank @Size(max = 100) String proveedor,</span>
+                               @NotNull @Positive Integer cantidad,
+                               @NotNull @DecimalMin(&quot;0.01&quot;) @Digits(integer = 10, fraction = 2) BigDecimal costoUnitario) {}
+<span class="fc" id="L68">    public record IngresoVista(Long id, LocalDateTime fecha, Long productoId, String titulo, String proveedor,</span>
+                               int cantidad, BigDecimal costoUnitario, BigDecimal costoTotal, String administrador) {}
+
+<span class="fc" id="L71">    public record VentaProducto(Long productoId, String codigo, String titulo, long unidades, BigDecimal importe) {}</span>
+<span class="fc" id="L72">    public record Reporte(BigDecimal totalVendido, long unidadesVendidas, long pedidosDeVenta,</span>
+                          Map&lt;EstadoPedido, Long&gt; porEstado, List&lt;VentaProducto&gt; productos,
+                          List&lt;ProductoVista&gt; bajoMinimo) {}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

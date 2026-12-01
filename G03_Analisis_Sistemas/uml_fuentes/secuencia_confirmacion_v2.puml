@@ -1,0 +1,26 @@
+@startuml
+actor Administrador
+participant "V-04 Next.js" as V
+participant "Spring Security + API" as A
+participant PedidoService as P
+participant InventarioService as I
+database "H2" as DB
+Administrador -> V : Confirmar pedido
+V -> A : POST /api/admin/pedidos/{id}/confirmar\nCookie y X-CSRF-TOKEN
+A -> P : cambiar(id, CONFIRMADO)
+P -> DB : bloquear pedido (SELECT FOR UPDATE)
+loop Productos por ID ascendente
+  P -> DB : bloquear producto
+  P -> I : validar disponibilidad(max(0, físico − mínimo))
+  alt suficiente
+    P -> DB : debitar unidades
+  else insuficiente
+    P -> DB : rollback de todos los cambios
+    break devuelve 409 al operador
+    end
+  end
+end
+P -> DB : guardar estado, administrador y fecha de confirmación
+P -> A : DTO confirmado
+A -> V : 200 y pedido actualizado
+@enduml

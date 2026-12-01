@@ -1,0 +1,9 @@
+{
+  "fecha": "2026-12-01T10:59:13.245597-05:00",
+  "revision": "6",
+  "version": "1.0.0",
+  "prueba": "concurrencia",
+  "puerto": 18084,
+  "resultado": "fallo",
+  "detalle": "[]"
+}

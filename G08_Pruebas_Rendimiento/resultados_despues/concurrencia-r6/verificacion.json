@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-12-01T11:02:27.474107-05:00",
+  "revision": "6",
+  "version": "1.0.0",
+  "prueba": "concurrencia",
+  "puerto": 18084,
+  "resultado": "aprobado",
+  "respuestas": [
+    "409",
+    "409",
+    "409",
+    "409",
+    "200",
+    "409",
+    "409",
+    "409",
+    "409",
+    "409"
+  ],
+  "inventario_final": {
+    "id": 17,
+    "codigo": "RNF08-CARGA-1796140965",
+    "titulo": "Ejemplar de verificación",
+    "autor": null,
+    "editorial": null,
+    "categoria": "Pruebas",
+    "precio": 10.0,
+    "stockFisico": 3,
+    "stockMinimo": 3,
+    "stockVendible": 0,
+    "activo": true
+  },
+  "stock_inicial": 10,
+  "minimo": 3,
+  "unidades_por_solicitud": 7
+}

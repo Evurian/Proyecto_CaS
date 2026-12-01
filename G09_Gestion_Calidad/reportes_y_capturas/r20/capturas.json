@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-12-01T15:40:12.856020-05:00",
+  "revision": 20,
+  "navegador": "158.0.8127.89",
+  "capturas": {
+    "v01-acceso.png": "http://127.0.0.1:3000/login",
+    "v02-catalogo.png": "http://127.0.0.1:3000/catalogo",
+    "v03-registro.png": "http://127.0.0.1:3000/pedidos/nuevo",
+    "v04-pedidos.png": "http://127.0.0.1:3000/admin/pedidos",
+    "v05-productos.png": "http://127.0.0.1:3000/admin/productos",
+    "v06-reposicion.png": "http://127.0.0.1:3000/admin/reposicion",
+    "v07-reportes.png": "http://127.0.0.1:3000/admin/reportes",
+    "v08-inicio.png": "http://127.0.0.1:3000/inicio",
+    "v08-movil.png": "http://127.0.0.1:3000/inicio"
+  }
+}

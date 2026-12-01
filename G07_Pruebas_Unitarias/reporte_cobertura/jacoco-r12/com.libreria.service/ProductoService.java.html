@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Pliego API</a> &gt; <a href="index.source.html" class="el_package">com.libreria.service</a> &gt; <span class="el_source">ProductoService.java</span></div><h1>ProductoService.java</h1><pre class="source lang-java linenums">package com.libreria.service;
+
+import com.libreria.dto.ApiModel.*;
+import com.libreria.model.Producto;
+import com.libreria.repository.ProductoRepository;
+import java.util.List;
+import java.util.Locale;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class ProductoService {
+    private final ProductoRepository productos;
+
+<span class="fc" id="L17">    public ProductoService(ProductoRepository productos) {</span>
+<span class="fc" id="L18">        this.productos = productos;</span>
+<span class="fc" id="L19">    }</span>
+
+    public static int vendible(Producto producto) {
+<span class="fc" id="L22">        return Math.max(0, producto.getStockFisico() - producto.getStockMinimo());</span>
+    }
+
+    public static ProductoVista vista(Producto producto) {
+<span class="fc" id="L26">        return new ProductoVista(producto.getId(), producto.getCodigo(), producto.getTitulo(), producto.getAutor(),</span>
+<span class="fc" id="L27">                producto.getEditorial(), producto.getCategoria(), producto.getPrecio(), producto.getStockFisico(),</span>
+<span class="fc" id="L28">                producto.getStockMinimo(), vendible(producto), producto.isActivo());</span>
+    }
+
+    @Transactional(readOnly = true)
+    public Pagina&lt;ProductoVista&gt; buscar(String q, String categoria, boolean incluirBajas, int pagina, int limite) {
+<span class="nc" id="L33">        var orden = Sort.by(&quot;titulo&quot;, &quot;id&quot;);</span>
+<span class="nc" id="L34">        var resultados = productos.buscar(normalizarBusqueda(q), normalizarBusqueda(categoria), incluirBajas,</span>
+<span class="nc" id="L35">                PageRequest.of(pagina, limite, orden));</span>
+<span class="nc" id="L36">        return Pagina.desde(resultados.map(ProductoService::vista));</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;String&gt; categorias() {
+<span class="nc" id="L41">        return productos.categoriasActivas();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;OpcionProducto&gt; opciones(boolean incluirBajas) {
+<span class="nc" id="L46">        return productos.findAll(Sort.by(&quot;titulo&quot;, &quot;id&quot;)).stream()</span>
+<span class="nc bnc" id="L47" title="All 4 branches missed.">                .filter(p -&gt; incluirBajas || p.isActivo())</span>
+<span class="nc" id="L48">                .map(p -&gt; new OpcionProducto(p.getId(), p.getCodigo(), p.getTitulo()))</span>
+<span class="nc" id="L49">                .toList();</span>
+    }
+
+    @Transactional
+    public ProductoVista crear(NuevoProducto datos) {
+<span class="fc" id="L54">        var codigo = codigo(datos.codigo());</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (productos.existsByCodigo(codigo)) throw codigoDuplicado();</span>
+<span class="fc" id="L56">        return vista(productos.save(new Producto(codigo, datos.titulo().strip(), opcional(datos.autor()),</span>
+<span class="fc" id="L57">                opcional(datos.editorial()), datos.categoria().strip(), datos.precio(),</span>
+<span class="fc" id="L58">                datos.stockInicial(), datos.stockMinimo())));</span>
+    }
+
+    @Transactional
+    public ProductoVista editar(long id, EditarProducto datos) {
+<span class="fc" id="L63">        var producto = bloquear(id);</span>
+<span class="fc" id="L64">        var codigo = codigo(datos.codigo());</span>
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">        if (productos.existsByCodigoAndIdNot(codigo, id)) throw codigoDuplicado();</span>
+<span class="fc" id="L66">        producto.actualizar(codigo, datos.titulo().strip(), opcional(datos.autor()), opcional(datos.editorial()),</span>
+<span class="fc" id="L67">                datos.categoria().strip(), datos.precio(), datos.stockMinimo());</span>
+<span class="fc" id="L68">        return vista(producto);</span>
+    }
+
+    @Transactional
+    public void darDeBaja(long id) {
+<span class="fc" id="L73">        bloquear(id).darDeBaja();</span>
+<span class="fc" id="L74">    }</span>
+
+    Producto bloquear(long id) {
+<span class="pc" id="L77">        return productos.bloquear(id).orElseThrow(() -&gt; ReglaNegocio.ausente(&quot;El producto no existe.&quot;));</span>
+    }
+
+    private static String codigo(String valor) {
+<span class="fc" id="L81">        return valor.strip().toUpperCase(Locale.ROOT);</span>
+    }
+
+    private static String normalizarBusqueda(String valor) {
+<span class="nc" id="L85">        return valor.strip().toLowerCase(Locale.ROOT);</span>
+    }
+
+    private static String opcional(String valor) {
+<span class="pc bpc" id="L89" title="1 of 4 branches missed.">        return valor == null || valor.isBlank() ? null : valor.strip();</span>
+    }
+
+    private static ReglaNegocio codigoDuplicado() {
+<span class="fc" id="L93">        return ReglaNegocio.conflicto(&quot;CODIGO_DUPLICADO&quot;, &quot;Ya existe un producto con ese ISBN o código.&quot;);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

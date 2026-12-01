@@ -1,0 +1,366 @@
+{
+  "productos": {
+    "items": [
+      {
+        "id": 8,
+        "codigo": "LIB-008",
+        "titulo": "Atlas escolar del Perú",
+        "autor": null,
+        "editorial": "Océano",
+        "categoria": "Escolar",
+        "precio": 37.9,
+        "stockFisico": 3,
+        "stockMinimo": 4,
+        "stockVendible": 0,
+        "activo": true
+      },
+      {
+        "id": 11,
+        "codigo": "PAP-003",
+        "titulo": "Bolígrafo de gel negro",
+        "autor": null,
+        "editorial": null,
+        "categoria": "Escritura",
+        "precio": 4.0,
+        "stockFisico": 70,
+        "stockMinimo": 15,
+        "stockVendible": 55,
+        "activo": true
+      },
+      {
+        "id": 1,
+        "codigo": "LIB-001",
+        "titulo": "Cien años de soledad",
+        "autor": "Gabriel García Márquez",
+        "editorial": "Debolsillo",
+        "categoria": "Literatura",
+        "precio": 65.0,
+        "stockFisico": 27,
+        "stockMinimo": 5,
+        "stockVendible": 22,
+        "activo": true
+      },
+      {
+        "id": 9,
+        "codigo": "PAP-001",
+        "titulo": "Cuaderno cuadriculado A4",
+        "autor": null,
+        "editorial": null,
+        "categoria": "Papelería",
+        "precio": 12.5,
+        "stockFisico": 72,
+        "stockMinimo": 12,
+        "stockVendible": 60,
+        "activo": true
+      },
+      {
+        "id": 10,
+        "codigo": "PAP-002",
+        "titulo": "Cuaderno rayado A5",
+        "autor": null,
+        "editorial": null,
+        "categoria": "Papelería",
+        "precio": 9.9,
+        "stockFisico": 46,
+        "stockMinimo": 8,
+        "stockVendible": 38,
+        "activo": true
+      },
+      {
+        "id": 17,
+        "codigo": "RNF05-FIJO",
+        "titulo": "Ejemplar de verificación",
+        "autor": null,
+        "editorial": null,
+        "categoria": "Pruebas",
+        "precio": 10.0,
+        "stockFisico": 5,
+        "stockMinimo": 3,
+        "stockVendible": 2,
+        "activo": true
+      },
+      {
+        "id": 7,
+        "codigo": "LIB-007",
+        "titulo": "El caballero Carmelo",
+        "autor": "Abraham Valdelomar",
+        "editorial": "Peisa",
+        "categoria": "Infantil",
+        "precio": 23.5,
+        "stockFisico": 14,
+        "stockMinimo": 3,
+        "stockVendible": 11,
+        "activo": true
+      },
+      {
+        "id": 4,
+        "codigo": "LIB-004",
+        "titulo": "El principito",
+        "autor": "Antoine de Saint-Exupéry",
+        "editorial": "Salamandra",
+        "categoria": "Infantil",
+        "precio": 34.9,
+        "stockFisico": 27,
+        "stockMinimo": 5,
+        "stockVendible": 22,
+        "activo": true
+      },
+      {
+        "id": 2,
+        "codigo": "LIB-002",
+        "titulo": "La ciudad y los perros",
+        "autor": "Mario Vargas Llosa",
+        "editorial": "Alfaguara",
+        "categoria": "Literatura",
+        "precio": 56.0,
+        "stockFisico": 15,
+        "stockMinimo": 4,
+        "stockVendible": 11,
+        "activo": true
+      },
+      {
+        "id": 6,
+        "codigo": "LIB-006",
+        "titulo": "Los ríos profundos",
+        "autor": "José María Arguedas",
+        "editorial": "Horizonte",
+        "categoria": "Literatura",
+        "precio": 45.0,
+        "stockFisico": 9,
+        "stockMinimo": 3,
+        "stockVendible": 6,
+        "activo": true
+      },
+      {
+        "id": 12,
+        "codigo": "PAP-004",
+        "titulo": "Lápiz grafito HB",
+        "autor": null,
+        "editorial": null,
+        "categoria": "Escritura",
+        "precio": 1.8,
+        "stockFisico": 95,
+        "stockMinimo": 20,
+        "stockVendible": 75,
+        "activo": true
+      },
+      {
+        "id": 16,
+        "codigo": "PAP-008",
+        "titulo": "Notas adhesivas 76 × 76",
+        "autor": null,
+        "editorial": null,
+        "categoria": "Papelería",
+        "precio": 6.9,
+        "stockFisico": 27,
+        "stockMinimo": 8,
+        "stockVendible": 19,
+        "activo": true
+      },
+      {
+        "id": 5,
+        "codigo": "LIB-005",
+        "titulo": "Paco Yunque",
+        "autor": "César Vallejo",
+        "editorial": "Peisa",
+        "categoria": "Infantil",
+        "precio": 26.0,
+        "stockFisico": 5,
+        "stockMinimo": 5,
+        "stockVendible": 0,
+        "activo": true
+      },
+      {
+        "id": 14,
+        "codigo": "PAP-006",
+        "titulo": "Papel bond A4, 500 hojas",
+        "autor": null,
+        "editorial": null,
+        "categoria": "Papelería",
+        "precio": 26.9,
+        "stockFisico": 17,
+        "stockMinimo": 5,
+        "stockVendible": 12,
+        "activo": true
+      },
+      {
+        "id": 15,
+        "codigo": "PAP-007",
+        "titulo": "Regla transparente 30 cm",
+        "autor": null,
+        "editorial": null,
+        "categoria": "Escolar",
+        "precio": 3.5,
+        "stockFisico": 5,
+        "stockMinimo": 5,
+        "stockVendible": 0,
+        "activo": true
+      },
+      {
+        "id": 13,
+        "codigo": "PAP-005",
+        "titulo": "Resaltador amarillo",
+        "autor": null,
+        "editorial": null,
+        "categoria": "Escritura",
+        "precio": 5.2,
+        "stockFisico": 8,
+        "stockMinimo": 10,
+        "stockVendible": 0,
+        "activo": true
+      },
+      {
+        "id": 3,
+        "codigo": "LIB-003",
+        "titulo": "Tradiciones peruanas",
+        "autor": "Ricardo Palma",
+        "editorial": "Peisa",
+        "categoria": "Literatura",
+        "precio": 42.0,
+        "stockFisico": 18,
+        "stockMinimo": 4,
+        "stockVendible": 14,
+        "activo": true
+      }
+    ],
+    "pagina": 0,
+    "paginas": 1,
+    "total": 17
+  },
+  "pedidos": {
+    "pedidos": {
+      "items": [
+        {
+          "id": 7,
+          "fechaRegistro": "2026-12-01T10:48:10.811845",
+          "estado": "CONFIRMADO",
+          "registradoPor": "Clara Medina",
+          "total": 70.0
+        },
+        {
+          "id": 6,
+          "fechaRegistro": "2026-12-01T10:48:09.183342",
+          "estado": "ANULADO",
+          "registradoPor": "Mateo Quiroz",
+          "total": 37.3
+        },
+        {
+          "id": 5,
+          "fechaRegistro": "2026-12-01T10:48:09.150319",
+          "estado": "RECHAZADO",
+          "registradoPor": "Mateo Quiroz",
+          "total": 59.6
+        },
+        {
+          "id": 4,
+          "fechaRegistro": "2026-12-01T10:48:09.130293",
+          "estado": "REGISTRADO",
+          "registradoPor": "Mateo Quiroz",
+          "total": 50.0
+        },
+        {
+          "id": 3,
+          "fechaRegistro": "2026-12-01T10:48:09.102737",
+          "estado": "REGISTRADO",
+          "registradoPor": "Mateo Quiroz",
+          "total": 64.8
+        },
+        {
+          "id": 2,
+          "fechaRegistro": "2026-12-01T10:48:09.054139",
+          "estado": "CONFIRMADO",
+          "registradoPor": "Mateo Quiroz",
+          "total": 59.9
+        },
+        {
+          "id": 1,
+          "fechaRegistro": "2026-12-01T10:48:08.898012",
+          "estado": "ENTREGADO",
+          "registradoPor": "Mateo Quiroz",
+          "total": 73.0
+        }
+      ],
+      "pagina": 0,
+      "paginas": 1,
+      "total": 7
+    },
+    "porEstado": {
+      "REGISTRADO": 2,
+      "CONFIRMADO": 2,
+      "ENTREGADO": 1,
+      "RECHAZADO": 1,
+      "ANULADO": 1
+    }
+  },
+  "detalle": {
+    "id": 7,
+    "fechaRegistro": "2026-12-01T10:48:10.811845",
+    "fechaConfirmacion": "2026-12-01T10:48:10.910866",
+    "fechaActualizacion": "2026-12-01T10:48:10.910866",
+    "estado": "CONFIRMADO",
+    "registradoPor": "Clara Medina",
+    "administrador": "Clara Medina",
+    "motivoRechazo": null,
+    "total": 70.0,
+    "items": [
+      {
+        "productoId": 17,
+        "codigo": "RNF05-FIJO",
+        "titulo": "Ejemplar de verificación",
+        "cantidad": 7,
+        "precioUnitario": 10.0,
+        "subtotal": 70.0
+      }
+    ]
+  },
+  "ingresos": {
+    "items": [
+      {
+        "id": 3,
+        "fecha": "2026-12-01T10:48:10.731193",
+        "productoId": 17,
+        "titulo": "Ejemplar de verificación",
+        "proveedor": "Fixture persistencia",
+        "cantidad": 2,
+        "costoUnitario": 4.0,
+        "costoTotal": 8.0,
+        "administrador": "Clara Medina"
+      },
+      {
+        "id": 2,
+        "fecha": "2026-12-01T10:48:08.882941",
+        "productoId": 4,
+        "titulo": "El principito",
+        "proveedor": "Editorial Viento Sur",
+        "cantidad": 8,
+        "costoUnitario": 21.1,
+        "costoTotal": 168.8,
+        "administrador": "Clara Medina"
+      },
+      {
+        "id": 1,
+        "fecha": "2026-12-01T10:48:08.83537",
+        "productoId": 9,
+        "titulo": "Cuaderno cuadriculado A4",
+        "proveedor": "Distribuidora del Sur",
+        "cantidad": 12,
+        "costoUnitario": 7.2,
+        "costoTotal": 86.4,
+        "administrador": "Clara Medina"
+      }
+    ],
+    "pagina": 0,
+    "paginas": 1,
+    "total": 3
+  },
+  "administrador": {
+    "username": "administrador",
+    "nombre": "Clara Medina",
+    "rol": "ADMINISTRADOR"
+  },
+  "vendedor": {
+    "username": "vendedor",
+    "nombre": "Mateo Quiroz",
+    "rol": "VENDEDOR"
+  }
+}

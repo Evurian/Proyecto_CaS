@@ -1,0 +1,44 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-01T14:13:24.369-05:00  INFO 18924 --- [pliego] [           main] com.libreria.PliegoApplication           : Starting PliegoApplication v1.0.0 using Java 17.0.18 with PID 18924 (C:\UNSA\8SEMESTRE\CAS_LAB\PROYECTOFINAL\Proyecto_CaS\lab\ejecucion-r17\01_Producto\backend\target\pliego-1.0.0.jar started by Rodrigo in C:\UNSA\8SEMESTRE\CAS_LAB\PROYECTOFINAL\Proyecto_CaS\lab\ejecucion-r17)
+2026-12-01T14:13:24.376-05:00  INFO 18924 --- [pliego] [           main] com.libreria.PliegoApplication           : The following 1 profile is active: "demo"
+2026-12-01T14:13:26.297-05:00  INFO 18924 --- [pliego] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T14:13:26.425-05:00  INFO 18924 --- [pliego] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 93 ms. Found 5 JPA repository interfaces.
+2026-12-01T14:13:27.897-05:00  INFO 18924 --- [pliego] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18085 (http)
+2026-12-01T14:13:27.938-05:00  INFO 18924 --- [pliego] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T14:13:27.939-05:00  INFO 18924 --- [pliego] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-01T14:13:28.006-05:00  INFO 18924 --- [pliego] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-01T14:13:28.009-05:00  INFO 18924 --- [pliego] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3541 ms
+2026-12-01T14:13:28.369-05:00  INFO 18924 --- [pliego] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-01T14:13:29.122-05:00  INFO 18924 --- [pliego] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:C:/UNSA/8SEMESTRE/CAS_LAB/PROYECTOFINAL/Proyecto_CaS/lab/ejecucion-r17/demo-regresion user=SA
+2026-12-01T14:13:29.128-05:00  INFO 18924 --- [pliego] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-01T14:13:29.587-05:00  INFO 18924 --- [pliego] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-01T14:13:29.920-05:00  INFO 18924 --- [pliego] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-12-01T14:13:30.050-05:00  INFO 18924 --- [pliego] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-01T14:13:30.792-05:00  INFO 18924 --- [pliego] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T14:13:30.903-05:00  INFO 18924 --- [pliego] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T14:13:32.101-05:00  INFO 18924 --- [pliego] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T14:13:32.148-05:00  INFO 18924 --- [pliego] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T14:13:32.493-05:00  INFO 18924 --- [pliego] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-01T14:13:34.905-05:00  INFO 18924 --- [pliego] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name cuentas
+2026-12-01T14:13:37.235-05:00  INFO 18924 --- [pliego] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18085 (http) with context path '/'
+2026-12-01T14:13:37.288-05:00  INFO 18924 --- [pliego] [           main] com.libreria.PliegoApplication           : Started PliegoApplication in 14.183 seconds (process running for 15.426)
+2026-12-01T14:13:37.784-05:00  INFO 18924 --- [pliego] [.1-18085-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T14:13:37.787-05:00  INFO 18924 --- [pliego] [.1-18085-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T14:13:37.788-05:00  INFO 18924 --- [pliego] [.1-18085-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-01T14:13:44.026-05:00  WARN 18924 --- [pliego] [.1-18085-exec-2] pliego.accesos                           : Acceso denegado estado=403 metodo=GET ruta=/api/admin/pedidos cuenta=vendedor

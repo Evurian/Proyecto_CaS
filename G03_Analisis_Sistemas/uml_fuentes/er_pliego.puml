@@ -1,0 +1,64 @@
+@startuml
+!pragma layout smetana
+hide circle
+entity usuario {
+ * id : BIGINT PK
+ --
+ * username : VARCHAR UK
+ * password_hash : VARCHAR
+ * nombre_completo : VARCHAR
+ * rol : VARCHAR
+ * activo : BOOLEAN
+}
+entity producto {
+ * id : BIGINT PK
+ --
+ * codigo : VARCHAR UK
+ * titulo : VARCHAR
+ autor : VARCHAR
+ editorial : VARCHAR
+ * categoria : VARCHAR
+ * precio : DECIMAL
+ * stock_fisico : INT
+ * stock_minimo : INT
+ * activo : BOOLEAN
+}
+entity pedido {
+ * id : BIGINT PK
+ --
+ * fecha_registro : TIMESTAMP
+ fecha_confirmacion : TIMESTAMP
+ * fecha_actualizacion : TIMESTAMP
+ * estado : VARCHAR
+ * total : DECIMAL
+ motivo_rechazo : VARCHAR
+ * registrado_por : BIGINT FK
+ admin_id : BIGINT FK
+}
+entity detalle_pedido {
+ * id : BIGINT PK
+ --
+ * pedido_id : BIGINT FK
+ * producto_id : BIGINT FK
+ * cantidad : INT
+ * precio_unitario : DECIMAL
+ * subtotal : DECIMAL
+}
+entity ingreso_mercaderia {
+ * id : BIGINT PK
+ --
+ * fecha_ingreso : TIMESTAMP
+ * proveedor : VARCHAR
+ * producto_id : BIGINT FK
+ * cantidad : INT
+ * costo_unitario : DECIMAL
+ * costo_total : DECIMAL
+ * admin_id : BIGINT FK
+}
+usuario ||--o{ pedido : registra
+usuario |o--o{ pedido : administra
+pedido ||--|{ detalle_pedido
+producto ||--o{ detalle_pedido
+producto ||--o{ ingreso_mercaderia
+usuario ||--o{ ingreso_mercaderia
+@enduml

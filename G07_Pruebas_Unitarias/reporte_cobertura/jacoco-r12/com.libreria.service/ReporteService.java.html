@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReporteService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Pliego API</a> &gt; <a href="index.source.html" class="el_package">com.libreria.service</a> &gt; <span class="el_source">ReporteService.java</span></div><h1>ReporteService.java</h1><pre class="source lang-java linenums">package com.libreria.service;
+
+import com.libreria.dto.ApiModel.*;
+import com.libreria.model.EstadoPedido;
+import com.libreria.repository.DetalleRepository;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class ReporteService {
+    private final DetalleRepository detalles;
+    private final InventarioService inventario;
+
+<span class="fc" id="L20">    public ReporteService(DetalleRepository detalles, InventarioService inventario) {</span>
+<span class="fc" id="L21">        this.detalles = detalles;</span>
+<span class="fc" id="L22">        this.inventario = inventario;</span>
+<span class="fc" id="L23">    }</span>
+
+    @Transactional(readOnly = true)
+    public Reporte generar(LocalDate desde, LocalDate hasta, Long producto, EstadoPedido estado) {
+<span class="pc bpc" id="L27" title="1 of 4 branches missed.">        if (hasta.isBefore(desde) || hasta.equals(LocalDate.MAX)) {</span>
+<span class="fc" id="L28">            throw ReglaNegocio.invalida(&quot;RANGO_FECHAS&quot;, &quot;La fecha final debe ser igual o posterior a la inicial.&quot;);</span>
+        }
+<span class="fc" id="L30">        var conteo = new EnumMap&lt;EstadoPedido, Long&gt;(EstadoPedido.class);</span>
+<span class="fc" id="L31">        var productos = new HashMap&lt;Long, VentaProducto&gt;();</span>
+<span class="fc" id="L32">        var procesados = new HashSet&lt;Long&gt;();</span>
+<span class="fc" id="L33">        var vendidos = new HashSet&lt;Long&gt;();</span>
+<span class="fc" id="L34">        long unidades = 0;</span>
+<span class="fc" id="L35">        var importe = BigDecimal.ZERO;</span>
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        for (var linea : detalles.lineasReporte(desde.atStartOfDay(), hasta.plusDays(1).atStartOfDay(), producto, estado)) {</span>
+<span class="fc" id="L37">            var pedido = linea.getPedido();</span>
+<span class="pc bpc" id="L38" title="1 of 2 branches missed.">            if (procesados.add(pedido.getId())) conteo.merge(pedido.getEstado(), 1L, Long::sum);</span>
+<span class="pc bpc" id="L39" title="3 of 4 branches missed.">            if (pedido.getEstado() != EstadoPedido.CONFIRMADO &amp;&amp; pedido.getEstado() != EstadoPedido.ENTREGADO) continue;</span>
+<span class="fc" id="L40">            vendidos.add(pedido.getId());</span>
+<span class="fc" id="L41">            unidades += linea.getCantidad();</span>
+<span class="fc" id="L42">            importe = importe.add(linea.getSubtotal());</span>
+<span class="fc" id="L43">            var p = linea.getProducto();</span>
+<span class="fc" id="L44">            var venta = new VentaProducto(p.getId(), p.getCodigo(), p.getTitulo(), linea.getCantidad(), linea.getSubtotal());</span>
+<span class="pc" id="L45">            productos.merge(p.getId(), venta, (a, b) -&gt; new VentaProducto(a.productoId(), a.codigo(), a.titulo(),</span>
+<span class="nc" id="L46">                    a.unidades() + b.unidades(), a.importe().add(b.importe())));</span>
+<span class="fc" id="L47">        }</span>
+<span class="fc" id="L48">        var porProducto = productos.values().stream().sorted(Comparator.comparing(VentaProducto::importe).reversed()</span>
+<span class="fc" id="L49">                .thenComparing(VentaProducto::productoId)).toList();</span>
+<span class="fc" id="L50">        return new Reporte(importe, unidades, vendidos.size(), conteo, porProducto, inventario.bajoMinimo());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

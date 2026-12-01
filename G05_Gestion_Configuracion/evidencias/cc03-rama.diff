@@ -1,0 +1,13 @@
+Index: C:/UNSA/8SEMESTRE/CAS_LAB/PROYECTOFINAL/Proyecto_CaS/lab/cc03-sesion/G03_Analisis_Sistemas/SDD_v2.0.md
+===================================================================
+--- C:/UNSA/8SEMESTRE/CAS_LAB/PROYECTOFINAL/Proyecto_CaS/lab/cc03-sesion/G03_Analisis_Sistemas/SDD_v2.0.md	(revision 7)
++++ C:/UNSA/8SEMESTRE/CAS_LAB/PROYECTOFINAL/Proyecto_CaS/lab/cc03-sesion/G03_Analisis_Sistemas/SDD_v2.0.md	(working copy)
+@@ -14,7 +14,7 @@
+ 
+ El proxy Next.js usa rutas del mismo origen hacia Spring Boot en loopback. El frontend público de evaluación opera en http://127.0.0.1:3000 y el servicio Java en http://127.0.0.1:8080. H2 guarda un archivo local fuera del control de versiones. El despliegue de evaluación y el de carga usan archivos separados.
+ 
+-La sesión HTTP se mantiene en Spring Security. La cookie de sesión es HttpOnly y SameSite Strict. El navegador obtiene el token CSRF de /api/auth/csrf para mutaciones y usa el token actualizado después de autenticar. El backend distingue 401, 403 y 409. En una publicación con TLS se configura la cookie Secure y se conserva el backend detrás del proxy.
++Next.js reenvía la cookie de sesión por mismo origen, y Spring Security valida token CSRF y permisos por operación. La cookie de sesión es HttpOnly y SameSite Strict. El navegador obtiene el token CSRF de /api/auth/csrf para mutaciones y usa el token actualizado después de autenticar. El backend distingue 401, 403 y 409. En una publicación con TLS se configura la cookie Secure y se conserva el backend detrás del proxy.
+ 
+ ## 3. Vista lógica y de datos
+ 

@@ -1,0 +1,13 @@
+------------------------------------------------------------------------
+r23 | codex-local | 2026-12-01 16:43:21 -0500 (mar, 01 Dic. 2026) | 1 line
+
+Etiquetar entrega final desde trunk r22 con codigo probado en r21
+------------------------------------------------------------------------
+r22 | codex-local | 2026-12-01 16:43:20 -0500 (mar, 01 Dic. 2026) | 1 line
+
+Consolidar entrega, informe LaTeX y evidencias verificadas de publicacion
+------------------------------------------------------------------------
+r21 | codex-local | 2026-12-01 16:08:06 -0500 (mar, 01 Dic. 2026) | 1 line
+
+Ampliar la demo e incorporar medicion repetible del flujo en Chrome
+------------------------------------------------------------------------

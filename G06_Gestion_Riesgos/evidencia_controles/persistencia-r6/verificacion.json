@@ -1,0 +1,18 @@
+{
+  "fecha": "2026-12-01T10:47:49.034495-05:00",
+  "revision": "6",
+  "version": "1.0.0",
+  "prueba": "reinicio",
+  "puerto": 18082,
+  "resultado": "aprobado",
+  "grupos_comparados": [
+    "productos",
+    "pedidos",
+    "detalle",
+    "ingresos",
+    "administrador",
+    "vendedor"
+  ],
+  "pedido_confirmado": 7,
+  "comparacion": "Coinciden los datos completos de la muestra antes y después del reinicio del proceso Java y H2."
+}

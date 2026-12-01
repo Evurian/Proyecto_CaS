@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Seguridad.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Pliego API</a> &gt; <a href="index.source.html" class="el_package">com.libreria.config</a> &gt; <span class="el_source">Seguridad.java</span></div><h1>Seguridad.java</h1><pre class="source lang-java linenums">package com.libreria.config;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.libreria.dto.ApiModel.ErrorVista;
+import com.libreria.repository.UsuarioRepository;
+import jakarta.servlet.DispatcherType;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.Map;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
+
+@Configuration
+<span class="fc" id="L27">public class Seguridad {</span>
+<span class="fc" id="L28">    private static final org.slf4j.Logger AUDITORIA = LoggerFactory.getLogger(&quot;pliego.accesos&quot;);</span>
+
+    @Bean
+    PasswordEncoder encoder() {
+<span class="fc" id="L32">        return new BCryptPasswordEncoder();</span>
+    }
+
+    @Bean
+    UserDetailsService cuentas(UsuarioRepository usuarios) {
+<span class="fc" id="L37">        return username -&gt; usuarios.findByUsername(username)</span>
+<span class="fc" id="L38">                .map(u -&gt; User.withUsername(u.getUsername()).password(u.getPasswordHash())</span>
+<span class="pc bpc" id="L39" title="1 of 2 branches missed.">                        .roles(u.getRol().name()).disabled(!u.isActivo()).build())</span>
+<span class="pc" id="L40">                .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;Cuenta inexistente&quot;));</span>
+    }
+
+    @Bean
+    SecurityFilterChain cadena(HttpSecurity http, ObjectMapper json) throws Exception {
+<span class="fc" id="L45">        http.authorizeHttpRequests(reglas -&gt; reglas</span>
+<span class="fc" id="L46">                    .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()</span>
+<span class="fc" id="L47">                    .requestMatchers(HttpMethod.GET, &quot;/api/auth/csrf&quot;, &quot;/api/estado&quot;).permitAll()</span>
+<span class="fc" id="L48">                    .requestMatchers(HttpMethod.POST, &quot;/api/auth/login&quot;).permitAll()</span>
+<span class="fc" id="L49">                    .requestMatchers(&quot;/api/admin/**&quot;).hasRole(&quot;ADMINISTRADOR&quot;)</span>
+<span class="fc" id="L50">                    .requestMatchers(&quot;/api/auth/**&quot;, &quot;/api/catalogo/**&quot;, &quot;/api/pedidos&quot;).authenticated()</span>
+<span class="fc" id="L51">                    .anyRequest().denyAll())</span>
+<span class="fc" id="L52">            .csrf(csrf -&gt; csrf.csrfTokenRepository(new HttpSessionCsrfTokenRepository()))</span>
+<span class="fc" id="L53">            .requestCache(cache -&gt; cache.disable())</span>
+<span class="fc" id="L54">            .formLogin(login -&gt; login.loginProcessingUrl(&quot;/api/auth/login&quot;)</span>
+<span class="fc" id="L55">                    .successHandler((req, res, auth) -&gt; res.setStatus(HttpServletResponse.SC_NO_CONTENT))</span>
+<span class="fc" id="L56">                    .failureHandler((req, res, error) -&gt; responder(json, res, 401, &quot;CREDENCIALES&quot;,</span>
+                            &quot;El usuario o la contraseña no son correctos.&quot;)))
+<span class="fc" id="L58">            .logout(logout -&gt; logout.logoutUrl(&quot;/api/auth/logout&quot;).deleteCookies(&quot;PLIEGO_SESSION&quot;)</span>
+<span class="pc" id="L59">                    .logoutSuccessHandler((req, res, auth) -&gt; res.setStatus(HttpServletResponse.SC_NO_CONTENT)))</span>
+<span class="fc" id="L60">            .exceptionHandling(config -&gt; config</span>
+<span class="fc" id="L61">                    .authenticationEntryPoint((req, res, error) -&gt; {</span>
+<span class="nc" id="L62">                        auditar(req, 401);</span>
+<span class="nc" id="L63">                        responder(json, res, 401, &quot;SESION&quot;, &quot;Inicia sesión para continuar.&quot;);</span>
+<span class="nc" id="L64">                    })</span>
+<span class="fc" id="L65">                    .accessDeniedHandler((req, res, error) -&gt; {</span>
+<span class="fc" id="L66">                        auditar(req, 403);</span>
+<span class="fc" id="L67">                        responder(json, res, 403, &quot;DENEGADO&quot;, &quot;Acceso denegado. Si venció la sesión, ingresa de nuevo.&quot;);</span>
+<span class="fc" id="L68">                    }));</span>
+<span class="fc" id="L69">        return http.build();</span>
+    }
+
+    private static void auditar(HttpServletRequest request, int estado) {
+<span class="pc bpc" id="L73" title="1 of 2 branches missed.">        if (!request.getServletPath().startsWith(&quot;/api/admin/&quot;)) return;</span>
+<span class="nc" id="L74">        var auth = SecurityContextHolder.getContext().getAuthentication();</span>
+<span class="nc bnc" id="L75" title="All 2 branches missed.">        var usuario = auth == null ? &quot;anonimo&quot; : auth.getName();</span>
+<span class="nc" id="L76">        AUDITORIA.warn(&quot;Acceso denegado estado={} metodo={} ruta={} cuenta={}&quot;, estado, request.getMethod(),</span>
+<span class="nc" id="L77">                request.getServletPath().replaceAll(&quot;[\\p{Cntrl}]&quot;, &quot;&quot;), usuario);</span>
+<span class="nc" id="L78">    }</span>
+
+    private static void responder(ObjectMapper json, HttpServletResponse response, int estado, String codigo,
+                                  String mensaje) throws IOException {
+<span class="fc" id="L82">        response.setStatus(estado);</span>
+<span class="fc" id="L83">        response.setContentType(MediaType.APPLICATION_JSON_VALUE);</span>
+<span class="fc" id="L84">        json.writeValue(response.getOutputStream(), new ErrorVista(codigo, mensaje, Map.of()));</span>
+<span class="fc" id="L85">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

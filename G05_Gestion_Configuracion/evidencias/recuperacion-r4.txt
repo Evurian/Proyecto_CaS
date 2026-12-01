@@ -1,0 +1,7 @@
+Exported revision 4.
+
+Algorithm : SHA256
+Hash      : A839F952E387853142B68CF530D003BE92EFB5D537507832FE1B037978B985B5
+Path      : C:\UNSA\8SEMESTRE\CAS_LAB\PROYECTOFINAL\Proyecto_CaS\lab\recuperacion-r4\pom.xml
+
+

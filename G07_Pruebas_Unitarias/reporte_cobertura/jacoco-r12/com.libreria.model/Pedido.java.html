@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Pedido.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Pliego API</a> &gt; <a href="index.source.html" class="el_package">com.libreria.model</a> &gt; <span class="el_source">Pedido.java</span></div><h1>Pedido.java</h1><pre class="source lang-java linenums">package com.libreria.model;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;pedido&quot;)
+public class Pedido {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(nullable = false)
+    private LocalDateTime fechaRegistro;
+    private LocalDateTime fechaConfirmacion;
+    @Column(nullable = false)
+    private LocalDateTime fechaActualizacion;
+<span class="fc" id="L19">    @Enumerated(EnumType.STRING)</span>
+    @Column(nullable = false, length = 20)
+    private EstadoPedido estado = EstadoPedido.REGISTRADO;
+<span class="fc" id="L22">    @Column(nullable = false, precision = 22, scale = 2)</span>
+    private BigDecimal total = BigDecimal.ZERO;
+    private String motivoRechazo;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;registrado_por&quot;)
+    private Usuario registradoPor;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;admin_id&quot;)
+    private Usuario administrador;
+<span class="fc" id="L31">    @OneToMany(mappedBy = &quot;pedido&quot;, cascade = CascadeType.PERSIST)</span>
+    @OrderBy(&quot;id ASC&quot;)
+    private List&lt;DetallePedido&gt; detalles = new ArrayList&lt;&gt;();
+
+<span class="fc" id="L35">    protected Pedido() {}</span>
+
+<span class="fc" id="L37">    public Pedido(Usuario registradoPor, LocalDateTime fechaRegistro) {</span>
+<span class="fc" id="L38">        this.registradoPor = registradoPor;</span>
+<span class="fc" id="L39">        this.fechaRegistro = fechaRegistro;</span>
+<span class="fc" id="L40">        this.fechaActualizacion = fechaRegistro;</span>
+<span class="fc" id="L41">    }</span>
+
+    public void agregar(Producto producto, int cantidad) {
+<span class="fc" id="L44">        var detalle = new DetallePedido(this, producto, cantidad);</span>
+<span class="fc" id="L45">        detalles.add(detalle);</span>
+<span class="fc" id="L46">        total = total.add(detalle.getSubtotal());</span>
+<span class="fc" id="L47">    }</span>
+
+    public void transicion(EstadoPedido destino, Usuario administrador, LocalDateTime fecha, String motivo) {
+<span class="fc" id="L50">        estado = destino;</span>
+<span class="fc" id="L51">        this.administrador = administrador;</span>
+<span class="fc" id="L52">        fechaActualizacion = fecha;</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (destino == EstadoPedido.CONFIRMADO) fechaConfirmacion = fecha;</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (destino == EstadoPedido.RECHAZADO) motivoRechazo = motivo;</span>
+<span class="fc" id="L55">    }</span>
+
+<span class="fc" id="L57">    public Long getId() { return id; }</span>
+<span class="fc" id="L58">    public LocalDateTime getFechaRegistro() { return fechaRegistro; }</span>
+<span class="fc" id="L59">    public LocalDateTime getFechaConfirmacion() { return fechaConfirmacion; }</span>
+<span class="fc" id="L60">    public LocalDateTime getFechaActualizacion() { return fechaActualizacion; }</span>
+<span class="fc" id="L61">    public EstadoPedido getEstado() { return estado; }</span>
+<span class="fc" id="L62">    public BigDecimal getTotal() { return total; }</span>
+<span class="fc" id="L63">    public String getMotivoRechazo() { return motivoRechazo; }</span>
+<span class="fc" id="L64">    public Usuario getRegistradoPor() { return registradoPor; }</span>
+<span class="fc" id="L65">    public Usuario getAdministrador() { return administrador; }</span>
+<span class="fc" id="L66">    public List&lt;DetallePedido&gt; getDetalles() { return detalles; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

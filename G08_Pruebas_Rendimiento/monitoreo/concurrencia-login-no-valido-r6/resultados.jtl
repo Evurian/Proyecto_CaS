@@ -1,0 +1,21 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796140783208,6,Preparar sesión,200,,10 usuarios desde 0s 1-3,text,true,CSRF debe retornar un token,575,131,3,3,http://127.0.0.1:18084/api/auth/csrf,5,0,1
+1796140783707,6,Preparar sesión,200,,10 usuarios desde 0s 1-8,text,true,CSRF debe retornar un token,575,131,8,8,http://127.0.0.1:18084/api/auth/csrf,6,0,1
+1796140783607,5,Preparar sesión,200,,10 usuarios desde 0s 1-7,text,true,CSRF debe retornar un token,575,131,7,7,http://127.0.0.1:18084/api/auth/csrf,5,0,1
+1796140783106,50,Preparar sesión,200,,10 usuarios desde 0s 1-1,text,true,CSRF debe retornar un token,575,131,2,2,http://127.0.0.1:18084/api/auth/csrf,44,0,31
+1796140783506,5,Preparar sesión,200,,10 usuarios desde 0s 1-6,text,true,CSRF debe retornar un token,575,131,6,6,http://127.0.0.1:18084/api/auth/csrf,5,0,1
+1796140783308,5,Preparar sesión,200,,10 usuarios desde 0s 1-4,text,true,CSRF debe retornar un token,575,131,4,4,http://127.0.0.1:18084/api/auth/csrf,5,0,1
+1796140783908,19,Preparar sesión,200,,10 usuarios desde 0s 1-10,text,true,CSRF debe retornar un token,575,131,10,10,http://127.0.0.1:18084/api/auth/csrf,18,0,13
+1796140783818,10,Preparar sesión,200,,10 usuarios desde 0s 1-9,text,true,CSRF debe retornar un token,575,131,9,9,http://127.0.0.1:18084/api/auth/csrf,10,0,5
+1796140783109,48,Preparar sesión,200,,10 usuarios desde 0s 1-2,text,true,CSRF debe retornar un token,575,131,2,2,http://127.0.0.1:18084/api/auth/csrf,42,0,29
+1796140783407,5,Preparar sesión,200,,10 usuarios desde 0s 1-5,text,true,CSRF debe retornar un token,575,131,5,5,http://127.0.0.1:18084/api/auth/csrf,5,0,1
+1796140784545,181,Iniciar sesión,401,,10 usuarios desde 0s 1-5,text,false,Debe iniciar sesión,419,422,10,10,http://127.0.0.1:18084/api/auth/login,181,0,0
+1796140784545,194,Iniciar sesión,401,,10 usuarios desde 0s 1-4,text,false,Debe iniciar sesión,419,422,10,10,http://127.0.0.1:18084/api/auth/login,194,0,0
+1796140784545,200,Iniciar sesión,401,,10 usuarios desde 0s 1-7,text,false,Debe iniciar sesión,419,422,10,10,http://127.0.0.1:18084/api/auth/login,200,0,0
+1796140784545,212,Iniciar sesión,401,,10 usuarios desde 0s 1-3,text,false,Debe iniciar sesión,419,422,10,10,http://127.0.0.1:18084/api/auth/login,212,0,0
+1796140784545,201,Iniciar sesión,401,,10 usuarios desde 0s 1-2,text,false,Debe iniciar sesión,419,422,10,10,http://127.0.0.1:18084/api/auth/login,201,0,0
+1796140784545,218,Iniciar sesión,401,,10 usuarios desde 0s 1-1,text,false,Debe iniciar sesión,419,422,10,10,http://127.0.0.1:18084/api/auth/login,218,0,0
+1796140784545,190,Iniciar sesión,401,,10 usuarios desde 0s 1-6,text,false,Debe iniciar sesión,419,422,10,10,http://127.0.0.1:18084/api/auth/login,190,0,0
+1796140784545,192,Iniciar sesión,401,,10 usuarios desde 0s 1-8,text,false,Debe iniciar sesión,419,422,10,10,http://127.0.0.1:18084/api/auth/login,192,0,0
+1796140784545,215,Iniciar sesión,401,,10 usuarios desde 0s 1-9,text,false,Debe iniciar sesión,419,422,10,10,http://127.0.0.1:18084/api/auth/login,214,0,0
+1796140784545,208,Iniciar sesión,401,,10 usuarios desde 0s 1-10,text,false,Debe iniciar sesión,419,422,10,10,http://127.0.0.1:18084/api/auth/login,207,0,0

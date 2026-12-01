@@ -1,0 +1,19 @@
+{
+  "fecha": "2026-12-01T10:53:05.293396-05:00",
+  "revision": "6",
+  "version": "1.0.0",
+  "prueba": "traza",
+  "puerto": 18083,
+  "resultado": "aprobado",
+  "id_pedido": 7,
+  "lineas": 3,
+  "consultas_producto": 1,
+  "sql_registro": [
+    "select u1_0.id,u1_0.activo,u1_0.nombre_completo,u1_0.password_hash,u1_0.rol,u1_0.username from usuario u1_0 where u1_0.username=?",
+    "select p1_0.id,p1_0.activo,p1_0.autor,p1_0.categoria,p1_0.codigo,p1_0.editorial,p1_0.precio,p1_0.stock_fisico,p1_0.stock_minimo,p1_0.titulo from producto p1_0 where p1_0.id in (?,?,?)",
+    "insert into pedido (admin_id,estado,fecha_actualizacion,fecha_confirmacion,fecha_registro,motivo_rechazo,registrado_por,total,id) values (?,?,?,?,?,?,?,?,default)",
+    "insert into detalle_pedido (cantidad,pedido_id,precio_unitario,producto_id,subtotal,id) values (?,?,?,?,?,default)",
+    "insert into detalle_pedido (cantidad,pedido_id,precio_unitario,producto_id,subtotal,id) values (?,?,?,?,?,default)",
+    "insert into detalle_pedido (cantidad,pedido_id,precio_unitario,producto_id,subtotal,id) values (?,?,?,?,?,default)"
+  ]
+}

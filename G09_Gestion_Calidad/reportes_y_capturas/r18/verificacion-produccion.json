@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-12-01T15:09:14.363520-05:00",
+  "revision": 18,
+  "ruta": "http://127.0.0.1:3000/inicio",
+  "animacion": "inicio-dibujar",
+  "anchos_con_movimiento_reducido": [
+    {
+      "animacion": "none",
+      "contenido": 753,
+      "viewport": 768
+    },
+    {
+      "animacion": "none",
+      "contenido": 390,
+      "viewport": 390
+    },
+    {
+      "animacion": "none",
+      "contenido": 320,
+      "viewport": 320
+    }
+  ]
+}

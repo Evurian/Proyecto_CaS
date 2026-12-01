@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<pilar_domain_values><asset C="A01"><set dcode="D" dimension="es.d" vl="5"><why>5</why>
+</set><set dcode="I" dimension="es.i" vl="7"><why>7</why>
+</set><set dcode="T" dimension="es.t" vl="4"><why>4</why>
+</set></asset><asset C="A02"><set dcode="D" dimension="es.d" vl="5"><why>5</why>
+</set><set dcode="I" dimension="es.i" vl="7"><why>7</why>
+</set><set dcode="T" dimension="es.t" vl="7"><why>7</why>
+</set></asset><asset C="A03"><set dcode="C" dimension="es.c" vl="7"><why>7</why>
+</set><set dcode="A" dimension="es.a" vl="7"><why>7</why>
+</set><set dcode="T" dimension="es.t" vl="5"><why>5</why>
+</set></asset><asset C="A04"><set dcode="D" dimension="es.d" vl="7"><why>7</why>
+</set><set dcode="I" dimension="es.i" vl="7"><why>7</why>
+</set><set dcode="A" dimension="es.a" vl="5"><why>5</why>
+</set></asset><asset C="A05"><set dcode="D" dimension="es.d" vl="4"><why>4</why>
+</set><set dcode="I" dimension="es.i" vl="5"><why>5</why>
+</set><set dcode="T" dimension="es.t" vl="7"><why>7</why>
+</set></asset><asset C="A07"><set dcode="D" dimension="es.d" vl="5"><why>5</why>
+</set><set dcode="I" dimension="es.i" vl="7"><why>7</why>
+</set><set dcode="T" dimension="es.t" vl="7"><why>7</why>
+</set></asset></pilar_domain_values>

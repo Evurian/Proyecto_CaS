@@ -1,0 +1,13 @@
+{
+  "pasos": 5,
+  "tiempo_automatizado_segundos": 1.253,
+  "revision": "r17-etiqueta-restaurada",
+  "acciones": [
+    "abrir Nuevo pedido",
+    "agregar LIB-001",
+    "agregar PAP-001",
+    "agregar PAP-003",
+    "Registrar pedido"
+  ],
+  "alcance": "Tiempo del controlador Selenium. El ensayo con un vendedor nuevo es independiente."
+}

@@ -1,0 +1,544 @@
+% Proyecto principal de Overleaf. Compilador: pdfLaTeX.
+% Subir este archivo junto con la carpeta figuras_final, al mismo nivel.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{array,longtable,booktabs,tabularx}
+\usepackage{enumitem,titlesec,fancyhdr,lastpage,needspace,tocloft}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{azul}{HTML}{1F3864}
+\definecolor{gris}{HTML}{F2F4F8}
+\definecolor{verde}{HTML}{274E13}
+\definecolor{rojo}{HTML}{990000}
+
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftsecnumwidth}{2em}
+\setlength{\cftsubsecnumwidth}{2.6em}
+\titleformat{\section}{\Large\bfseries\color{azul}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{azul}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{.9ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus .3ex minus .2ex}{.6ex}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.5ex plus .2ex}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{6pt}
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000 \clubpenalty=10000
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\repourl}{https://github.com/Evurian/Proyecto_CaS}
+\newcommand{\repofile}[2]{\href{\repourl/blob/main/#1}{#2}}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{azul} Sistema de pedidos e inventario}
+\fancyhead[R]{\small\color{azul} Informe final -- G01 a G09}
+\fancyfoot[C]{\small Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{.4pt}
+\hypersetup{
+  pdftitle={Pliego -- Informe final de Calidad de Software},
+  pdfsubject={Trabajo Final Integrador -- Guías G01 a G09},
+  pdfauthor={Quispe Huaman Rodrigo Ferdinand, Quispe Marca Edysson Darwin y Salas Aguilar Juan Victor},
+  pdflang={es-PE}
+}
+
+% #1 archivo, #2 ancho, #3 texto alternativo si falta el archivo.
+\newcommand{\imagenfinal}[3]{%
+  \IfFileExists{figuras_final/#1}{%
+    \includegraphics[width=#2,height=.69\textheight,keepaspectratio]{figuras_final/#1}%
+  }{%
+    \fbox{\parbox[c][3.4cm][c]{\dimexpr#2-2\fboxsep-2\fboxrule\relax}{%
+      \centering\small\bfseries Espacio para figura\par
+      \normalfont #3\par\smallskip
+      \texttt{\detokenize{#1}}%
+    }}%
+  }%
+}
+\newcommand{\figfinal}[4][.94\linewidth]{%
+  \begin{figure}[htbp]
+    \centering\imagenfinal{#2}{#1}{#3}
+    \caption{#3}\label{#4}
+  \end{figure}
+}
+
+\begin{document}
+\pagenumbering{Alph}
+
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+{\large\bfseries\color{azul} UNIVERSIDAD NACIONAL DE SAN AGUSTÍN DE AREQUIPA\par}
+\vspace{.4em}
+{\small Facultad de Ingeniería de Producción y Servicios\par
+Escuela Profesional de Ingeniería de Sistemas\par}
+\vspace{2.15cm}
+{\color{azul}\rule{\linewidth}{1.2pt}}\par
+\vspace{1.4em}
+{\LARGE\bfseries Trabajo Final Integrador\par}
+\vspace{.7em}
+{\Large\itshape Pliego, sistema de pedidos e inventario para una librería y papelería\par}
+\vspace{.5em}
+{\large\color{azul} Informe técnico final de las guías G01 a G09\par}
+\vspace{1.2em}
+{\color{azul}\rule{\linewidth}{1.2pt}}\par
+
+\vspace{1.35cm}
+{\large Asignatura de Calidad de Software, semestre 2026-B\par}
+{\small Producto v1.0.0, corte final con código SVN r21\par}
+
+\vspace{1.35cm}
+{\bfseries Integrantes del equipo\par}\vspace{.5em}
+Quispe Huaman Rodrigo Ferdinand\par
+Quispe Marca Edysson Darwin\par
+Salas Aguilar Juan Victor\par
+
+\vspace{1.05cm}
+{\bfseries Docente tutor\par}
+Ing. Jose Rafael Delgado Bastidas\par
+\vfill
+{\large Arequipa, 2 de diciembre de 2026\par}
+\end{titlepage}
+
+\pagenumbering{arabic}
+{\small\tableofcontents}
+\newpage
+
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+Pliego integra el registro de pedidos de mostrador, su procesamiento y la reposición de mercadería de una librería y papelería. El sistema conserva precios históricos, protege la reserva de inventario y separa los permisos de Vendedor y Administrador. Se documentan los diez requisitos funcionales y ocho atributos de calidad de la ERS, su implementación y las evidencias de las nueve guías del trabajo final.
+
+La entrega reproducible conserva la etiqueta histórica SVN \texttt{v1.0.0}, creada en r17 desde \texttt{trunk} r16. Desde ese respaldo se recompilaron ambas aplicaciones y pasaron 28 pruebas Java y 11 casos de navegador. El corte final incorpora Inicio, la nueva marca y datos para 40 productos, 30 pedidos y 26 ingresos. En el código de r21 pasaron 31 pruebas Java y 12 casos de navegador. JMeter evaluó las dos transacciones críticas y la confirmación concurrente en r6. Los resultados se atribuyen a la revisión en la que se obtuvieron.
+
+El dictamen del corte final es \textbf{apto con observaciones para evaluación local}. PILAR calculó el riesgo potencial y el residual recomendado. Quedan pendientes la exportación de riesgo en una edición que la habilite, la valoración de madurez de las fases actual y objetivo, y el ensayo de usabilidad con un vendedor nuevo. La sección~\ref{sec:liberacion} explica el alcance de la evaluación.
+
+\section{Problema, usuarios y alcance}
+\label{sec:alcance}
+Una librería y papelería de un solo local requiere conocer el inventario vendible antes de comprometer mercancía, conservar los importes pactados y conciliar las ventas con la reposición. Un registro manual disperso hace difícil distinguir un pedido anotado de uno confirmado, verificar las cantidades y saber si un lote de ingreso se sumó al inventario.
+
+Vendedor atiende al cliente de mostrador, consulta el catálogo y registra pedidos. Administrador también puede registrar pedidos y se encarga de confirmarlos, rechazarlos, cerrarlos o anularlos según el estado. Además, administra productos, registra ingresos y consulta reportes. Clientes y proveedores participan en la operación física. Los usuarios del sistema son quienes se autentican como Vendedor o Administrador.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{.22\linewidth}YY@{}}
+\toprule
+\textbf{Proceso} & \textbf{Resultado esperado} & \textbf{Regla principal}\\
+\midrule
+P1. Registrar pedido & Pedido identificado con productos, cantidades y total. & Comprobar el stock vendible y recalcular el importe en la API.\\
+P2. Procesar pedido & Pedido confirmado, rechazado, entregado o anulado según su estado. & Proteger la reserva en la confirmación y restituir las unidades al anular un pedido confirmado.\\
+P3. Reponer mercadería & Ingreso auditable y saldo actualizado. & Registrar un costo unitario positivo y confirmar ingreso y saldo en una transacción.\\
+\bottomrule
+\end{tabularx}
+}
+
+El alcance incluye autenticación, catálogo, baja lógica, ingresos y reportes consolidados. La ERS v1.0 y su delta v1.1 fijan las reglas \cite{ers}. CC-02 documenta el rechazo de los pedidos por encargo. La regla de capacidad del 50\,\% queda como asunto de definición funcional. La elicitación se documentó mediante usuario representado, con instrumentos para entrevista, cuestionario y observación.
+
+\section{Objetivos y organización}
+\label{sec:organizacion}
+El objetivo del producto es disminuir las discrepancias de inventario y dar al equipo de mostrador una secuencia de trabajo comprobable. El objetivo del trabajo integrador es aplicar las nueve guías al mismo sistema y enlazar cada requisito con su diseño, código, prueba y evidencia \cite{enunciado}.
+
+\begin{itemize}
+  \item Consolidar la ERS y el control de cambios antes de implementar transiciones y operaciones de inventario.
+  \item Mantener las reglas de negocio en Java para probarlas con JUnit y JaCoCo, e integrar el navegador con una API REST real.
+  \item Obtener evidencia de rendimiento, concurrencia, persistencia y control de accesos en el entorno local.
+  \item Entregar repositorio, respaldo, manuales, matrices y resultados con procedencia y revisión identificables.
+\end{itemize}
+
+G01 conserva el organigrama y el cronograma de los roles de análisis, desarrollo, configuración y calidad. El primer hito de alcance corresponde al 11 de noviembre y el segundo, de análisis y diseño, al 25 de noviembre de 2026. El cierre técnico se verificó el 1 de diciembre. El enunciado fija la sustentación para el 2 de diciembre y especifica un equipo de cuatro alumnos. El expediente registra a los tres integrantes de portada. La conformidad de esa composición se deja a validación docente.
+
+Las horas humanas disponibles en G01--G04 son 72. Las tareas posteriores asistidas por Codex se declaran por actividad. Las horas humanas posteriores se incorporarán cuando el equipo disponga de registros verificables.
+
+\section{Arquitectura y descripción del producto}
+\label{sec:arquitectura}
+CC-03 y DA-01 registran el paso del diseño histórico con Thymeleaf y Bootstrap a una interfaz separada. Next.js App Router, React, TypeScript y Tailwind presentan el producto y consumen rutas bajo \texttt{/api}. Spring Boot recibe solicitudes REST, valida los DTO, autoriza las operaciones y ejecuta los servicios transaccionales. Spring Data JPA, Hibernate y HikariCP gestionan la persistencia en H2 de archivo. La arquitectura permanece modular por capas \cite{sdd}.
+
+En la demostración, el navegador usa \texttt{127.0.0.1:3000}. El proxy Next.js reenvía las rutas API a Spring en \texttt{127.0.0.1:8080}. La comunicación de mismo origen conserva la sesión mediante cookie \texttt{HttpOnly} y \texttt{SameSite=Strict}. Las solicitudes mutables requieren token CSRF. Las contraseñas se verifican mediante BCrypt y los accesos denegados a rutas administrativas dejan evidencia en el registro. Un despliegue fuera del entorno local requiere TLS y activación de la cookie segura.
+
+\figfinal{despliegue_pliego.png}{Despliegue local de los componentes y persistencia, según SDD v2.0.}{fig:despliegue}
+
+\subsection{Modelo de datos y reglas}
+El esquema define Usuario, Producto, Pedido, DetallePedido e IngresoMercaderia. El producto conserva código, título, autor, editorial, categoría, precio, stock físico y mínimo. El pedido conserva quién lo registró, su fecha de registro, fecha de confirmación cuando corresponde, estado y total. El detalle conserva el precio aplicado durante el registro. El ingreso conserva proveedor, fecha, cantidad, costo y operador.
+
+El cálculo de CC-01 se aplica en el registro y se comprueba de nuevo al confirmar:
+\[
+  \text{stock vendible}=\max(0,\text{stock físico}-\text{stock mínimo}).
+\]
+Al confirmar o anular, el servicio bloquea el pedido y después los productos afectados en orden ascendente de identificador. El estado y el movimiento de inventario se guardan en la misma transacción. Si la validación de una línea falla, se revierten los cambios de esa confirmación. La baja lógica impide nuevas selecciones y conserva el historial.
+
+Los reportes usan la fecha de registro del pedido con zona \texttt{America/Lima}. El importe vendido suma las líneas de confirmados y entregados y admite filtros de producto, fechas y estado. Inventario marca alerta con stock físico igual o inferior al mínimo. El modelo y los estados se muestran en las figuras~\ref{fig:er} y~\ref{fig:estados}.
+
+\figfinal[.98\linewidth]{er_pliego.png}{Modelo entidad--relación de H2, según el SDD v2.0.}{fig:er}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  estado/.style={draw=azul!70,fill=gris,rounded corners=3pt,inner sep=6pt,font=\small\bfseries,align=center},
+  paso/.style={-{Latex[length=2mm]},semithick,draw=azul},
+  texto/.style={font=\scriptsize,align=center,fill=white,inner sep=2pt}
+]
+\node[estado] (reg) at (0,0) {Registrado};
+\node[estado] (con) at (4.25,0) {Confirmado};
+\node[estado] (ent) at (8.5,0) {Entregado};
+\node[estado] (rec) at (0,-2.25) {Rechazado};
+\node[estado] (anu) at (4.25,-2.25) {Anulado};
+\draw[paso] (reg) -- node[texto,above] {Confirmar\\debita stock} (con);
+\draw[paso] (con) -- node[texto,above] {Entregar} (ent);
+\draw[paso] (reg) -- node[texto,left] {Rechazar\\con motivo} (rec);
+\draw[paso] (con) -- node[texto,right] {Anular\\restituye stock} (anu);
+\draw[paso] (reg.south east) -- node[texto,below,sloped] {Anular} (anu.north west);
+\end{tikzpicture}
+\caption{Transiciones válidas de un pedido. Elaboración a partir de \texttt{PedidoService}.}
+\label{fig:estados}
+\end{figure}
+\FloatBarrier
+
+\subsection{Interfaz y mejora Inicio}
+La línea base documenta las vistas V-01 a V-07 de acceso, catálogo, registro, bandeja, productos, reposición y reportes. El anexo~\ref{anexo:capturas} reúne capturas de la aplicación. Tras la etiqueta, r18 incorporó \textbf{Inicio} al menú lateral y como destino de sesión para ambos roles. Presenta actividad diaria, distribución por estado, períodos de 7, 14 y 30 días y pedidos recientes. Administración recibe ventas y alertas de stock. La API delimita la consulta de Vendedor a su propia cuenta. El gráfico admite navegación con flechas, Inicio y Fin y respeta la preferencia de movimiento reducido.
+
+\figfinal{v08-inicio.png}{V-08. Inicio de Administración con métricas, actividad diaria y pedidos por estado. Chrome, compilación local r20.}{fig:inicio}
+\FloatBarrier
+
+\section{Herramientas y configuración}
+\label{sec:herramientas}
+{\small
+\begin{longtable}{@{}L{.21\linewidth}L{.34\linewidth}L{.39\linewidth}@{}}
+\toprule
+\textbf{Área} & \textbf{Herramienta o versión utilizada} & \textbf{Uso en la entrega}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Área} & \textbf{Herramienta o versión utilizada} & \textbf{Uso en la entrega}\\
+\midrule
+\endhead
+G01--G02 & ERS Markdown, exportación CSV y PlantUML 1.2025.10 & Línea base, revisión, seguimiento y flujo de cambios.\\
+G03--G04 & PlantUML 1.2025.10, diagramas editables y libro XLSX & Modelado, mockups y conciliación de fórmulas de estimación.\\
+G05 & SVN 1.14.5 con CLI de TortoiseSVN & Repositorio local, historial, rama, conflicto, etiqueta y respaldo.\\
+G06 & MAGERIT, PILAR Basic 2026.1.1 y referencia RMAT 5.5 & Inventario, matriz complementaria, tratamientos y comparación de herramientas.\\
+G07 & Java 17.0.18, Maven 3.9.16, JUnit, Mockito, Surefire y JaCoCo 0.8.14 & Pruebas unitarias e integración, defecto controlado y cobertura.\\
+G08 & JMeter 5.6.3 y PowerShell 7 & Carga HTTP, aserciones y monitor de CPU y memoria.\\
+G09 & Selenium 4.40.0, Chrome 158.0.8127.89 y ChromeDriver 158.0.8127.88 & Pruebas reales de navegador y capturas de regresión.\\
+Producto & Spring Boot 3.5.16, H2 2.3.232, Node.js 24.14.1, Next.js 16.4.6, React 19.3.1 y Tailwind 4.3.5 & API, persistencia y frontend en Windows 11.\\
+\bottomrule
+\end{longtable}
+}
+
+El detalle de versiones, dependencias, artefactos y alternativas está en \path{transversales/fichas_herramientas/FICHAS_HITO3.md}. La comparación distingue gestores de requisitos, herramientas UML y hojas de cálculo. SVN satisface la práctica de revisión global y restauración centralizada. Git aporta historial distribuido y GitHub aloja el remoto. Se documentó Webpack para la compilación de Next.js en la estación usada.
+
+\section{Desarrollo de G01 a G09}
+\label{sec:guias}
+
+\subsection{G01. Requerimientos}
+\textbf{Objetivo y procedimiento.} Establecer una ERS verificable con IEEE 830 como referencia académica. Se identificaron interesados, problemas de inventario, alcance, restricciones y fuentes. El equipo conservó instrumentos de entrevista, cuestionario y observación, y dejó explícita la técnica de usuario representado.
+
+\textbf{Resultados y análisis.} La versión final identifica 10 RF y 8 RNF. La revisión se centra en claridad, consistencia, completitud y verificabilidad. Se preservan ERS v0.1, v1.0 y delta v1.1. El cronograma y el organigrama se encuentran bajo G01. La tabla~\ref{tab:traza} enlaza cada requisito con la evidencia de verificación. Los registros metodológicos se distinguen de las pruebas ejecutadas sobre software.
+
+\subsection{G02. Proceso de requerimientos}
+\textbf{Objetivo y procedimiento.} Reconstruir el ciclo desde el registro hasta el cierre. Se usó la hoja estructurada y la exportación CSV, con historial de RF-05, RF-06, RF-07, RF-09 y RNF-08. Se registraron motivos, efectos, decisión y versión en cada solicitud pertinente.
+
+\textbf{Resultados y análisis.} CC-01 cambió la validación de físico disponible a reserva protegida y quedó implementada en r4. Con físico 10 y mínimo 3, una orden de 7 se admite y una de 8 se rechaza. PU-09 reproduce la diferencia y PI-03/04 comprueban la reserva bajo concurrencia y reversión. CC-02 se rechazó por el impacto de los encargos sobre el alcance. CC-03 documentó la separación web/API sin alterar los criterios de los RF. El gestor CSV se mantiene como herramienta registrada por el equipo y su equivalencia académica queda sujeta a revisión.
+
+\figfinal[.9\linewidth]{flujo-requisitos.png}{Ciclo de seguimiento de requisitos conservado en la línea base documental de G02.}{fig:flujo-requisitos}
+\FloatBarrier
+
+\subsection{G03. Análisis de sistemas}
+\textbf{Objetivo y procedimiento.} Vincular interesados, vistas, decisiones y componentes mediante el SDD, con IEEE 1016 como referencia. Se revisaron los tres casos de negocio con precondiciones, flujo principal, alternativas, excepciones y poscondiciones. Vendedor y Administrador registran pedidos. Administrador ejecuta las operaciones de procesamiento e inventario.
+
+\textbf{Resultados y análisis.} SDD v2.0 describe la arquitectura adoptada. Los diagramas de casos de uso, clases y secuencia se muestran en las figuras~\ref{fig:casos}, \ref{fig:clases} y~\ref{fig:secuencia}; el despliegue y el modelo relacional están en las figuras~\ref{fig:despliegue} y~\ref{fig:er}. Las fuentes \texttt{.puml} se mantienen editables en \path{G03_Analisis_Sistemas/uml_fuentes}. Las capturas del anexo muestran cómo se implementaron las vistas previstas en los mockups.
+
+\figfinal[.98\linewidth]{casos_uso_pliego.png}{Casos de uso y actores de Pliego. Fuente PlantUML del SDD v2.0.}{fig:casos}
+\figfinal[.99\linewidth]{clases_pliego.png}{Clases de dominio y servicios principales. Fuente PlantUML del SDD v2.0.}{fig:clases}
+\figfinal[.99\linewidth]{secuencia_confirmacion_v2.png}{Secuencia de confirmación con autorización, bloqueo y actualización atómica. Fuente PlantUML del SDD v2.0.}{fig:secuencia}
+\FloatBarrier
+
+\subsection{G04. Dimensionamiento y estimación}
+\textbf{Objetivo y procedimiento.} Medir la misma frontera funcional mediante NESMA y COSMIC y estimar esfuerzo y plazo con COCOMO básico orgánico. Se conciliaron las cifras en el libro y memoria v1.1. Los supuestos son 53 LOC por UFP para la conversión histórica Java, 160 h por persona-mes nominal, dedicación parcial de 60 h mensuales por integrante, tarifa de S/ 25 por hora y 15\,\% de coordinación para tres personas.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{.29\linewidth}Y@{}}
+\toprule
+\textbf{Magnitud} & \textbf{Resultado reproducido}\\
+\midrule
+NESMA detallado & 69 UFP, compuestos por 31 ILF, 0 EIF, 23 EI, 9 EO y 6 EQ.\\
+COSMIC & 40 CFP, con 8 entradas, 10 salidas, 13 lecturas y 9 escrituras.\\
+COCOMO nominal & 3{,}657 KLOC estimadas, 9{,}36 persona-mes y 5{,}85 meses nominales.\\
+Una persona & 1\,498{,}35 h, 24{,}97 meses a 60 h/mes y S/ 37\,458{,}68.\\
+Tres personas & 1\,723{,}10 h, 9{,}57 meses a 180 h/mes, 40{,}21 semanas y S/ 43\,077{,}48.\\
+Sensibilidad de tamaño & Variación de $\pm 20\,\%$, con costo entre S/ 34\,079{,}62 y S/ 52\,166{,}37 para tres personas.\\
+\bottomrule
+\end{tabularx}
+}
+
+\textbf{Análisis y conclusión.} Se registraron 18{,}5 h para G01, 12 h para G02, 25 h para G03 y 16{,}5 h para G04. Son 72 h frente a 85 h previstas para el análisis. La conversión Java es una hipótesis de la estimación histórica. La interfaz TypeScript y las actividades posteriores exceden el alcance de esa comparación de horas. La memoria \path{G04_Dimensionamiento/memoria_calculo_v1.1.md} y \path{G04_Dimensionamiento/estimacion_v1.1.xlsx} conservan los parámetros y fórmulas.
+
+\subsection{G05. Gestión de configuración}
+\textbf{Objetivo y procedimiento.} Preservar código, ERS, diseño, scripts, pruebas y evidencias en SVN. Se creó \texttt{trunk}, \texttt{branches} y \texttt{tags}; se importó la línea base y se comprobó \texttt{checkout} y \texttt{update}. La rama de CC-03 se integró con un conflicto real del SDD, resuelto en r10. Se recuperó r4 en un directorio separado.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{.19\linewidth}Y@{}}
+\toprule
+\textbf{Revisión} & \textbf{Cambio o comprobación}\\
+\midrule
+r1--r2 & Estructura SVN e importación de la línea base.\\
+r3--r6 & Esquema y seguridad, servicios y API, interfaz, agrupación de consultas SQL.\\
+r7--r10 & Rama de CC-03, cambios en rama y trunk, integración y resolución del conflicto.\\
+r11--r13 & Manuales y regresión web, corrección de un doble de prueba y evidencias de persistencia y riesgos.\\
+r14--r17 & Perfiles de carga, documentación de entrega, informe consolidado y etiqueta \texttt{v1.0.0}.\\
+r18 & Módulo Inicio y verificación adicional por rol.\\
+r19--r20 & Incorporación del símbolo PNG y restauración del nombre «Pliego.» en el acceso y la navegación.\\
+r21 & Ampliación idempotente de la base de demostración y medición repetible del registro de tres productos con Chrome.\\
+\bottomrule
+\end{tabularx}
+}
+
+\textbf{Resultados y análisis.} El respaldo histórico contiene el historial hasta r17. El 1 de diciembre se ejecutó \texttt{svnadmin load} sobre un repositorio independiente y se verificaron 1\,410 archivos idénticos por SHA-256. Una recompilación y regresión desde la copia restaurada verificaron la versión histórica. El corte actual se identifica en SVN mediante la etiqueta \texttt{entrega-final}. Los pasos y huellas de ambos respaldos están en el \repofile{G05_Gestion_Configuracion/repo_respaldo/Restaurar.md}{procedimiento de restauración}.
+
+\subsection{G06. Gestión de riesgos}
+\textbf{Objetivo y procedimiento.} Identificar dependencias y priorizar tratamientos con referencia a MAGERIT \cite{magerit}. El inventario abarca siete activos, desde catálogo y pedidos hasta fuentes y evidencias SVN. Se registraron once pares activo--amenaza en \path{G06_Gestion_Riesgos/analisis_y_tratamiento.md}. El valor, frecuencia y degradación de la matriz complementaria usan escalas de 1 a 5. El impacto se calculó como valor por degradación dividido entre 5, y el riesgo como impacto por frecuencia.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{.25\linewidth}L{.14\linewidth}Y L{.18\linewidth}@{}}
+\toprule
+\textbf{Escenario} & \textbf{Riesgo inicial} & \textbf{Tratamiento y evidencia} & \textbf{Residual previsto}\\
+\midrule
+Acceso indebido & 15 & Roles y auditoría. Pruebas HTTP 401 y 403. & 5\\
+Ingreso inválido & 12{,}8 & Validación de costo y cantidad. Integración y Selenium. & 3{,}2\\
+Confirmación concurrente & 20 & Bloqueo y transacción. JUnit y JMeter. & 5\\
+Solicitud cruzada & 15 & Token CSRF y cookie \texttt{SameSite}. Prueba HTTP sin token. & 5\\
+Pérdida de línea base & 12 & Restauración de SVN y contraste por SHA-256. & 4\\
+\bottomrule
+\end{tabularx}
+}
+
+\textbf{Resultados y análisis.} Se verificaron autorización, validaciones, consistencia transaccional, protección CSRF y persistencia tras reinicio. Los responsables, fechas objetivo y demás escenarios constan en G06. Los valores residuales de la tabla son previsiones de la matriz. En paralelo, PILAR Basic 2026.1.1 con \texttt{BASIC\_es.car} modeló ocho activos, seis de ellos con valoración propia. Se documentaron once pares nativos en catálogo y cuentas. La biblioteca TSV proporcionó sus parámetros de amenaza. En disponibilidad, A.6 mostró 5{,}4 en riesgo potencial y 2{,}4 en la fase de recomendación PILAR. Las fases actual y objetivo quedan por valorar. Se guardó \texttt{Pliego.mgr} y se exportó la valoración XML. El modo evaluación bloqueó las exportaciones de riesgo. RMAT 5.5 prepara perfiles reutilizables de evaluación (EVL), amenazas (TSV) y protecciones (KB). PILAR aplica una biblioteca al proyecto y calcula el riesgo por fase \cite{pilar}.
+
+\figfinal[.86\linewidth]{g06-pilar-activos.jpg}{PILAR Basic. Inventario nativo del proyecto Pliego con ocho activos.}{fig:pilar-activos}
+\figfinal[.86\linewidth]{g06-pilar-amenazas.jpg}{PILAR Basic. Once pares de amenazas reconocidos por la biblioteca para catálogo y cuentas.}{fig:pilar-amenazas}
+\figfinal[.86\linewidth]{g06-pilar-riesgo-fases.jpg}{PILAR Basic. Disponibilidad en las cuatro fases, con riesgo residual previsto en la columna PILAR.}{fig:pilar-fases}
+
+\subsection{G07. Pruebas unitarias e integración}
+\textbf{Objetivo y procedimiento.} Evaluar reglas reales con JUnit y Mockito, y validar el servicio en Spring y H2 con pruebas de integración. Se prueban \texttt{ProductoService}, \texttt{PedidoService} e \texttt{InventarioService}, con casos positivos, negativos, límites y excepciones. \texttt{mvn verify} aplica la regla JaCoCo del 80\,\% de líneas en \texttt{com.libreria.service}.
+
+\textbf{Resultados y análisis.} La línea base tuvo 21 unitarias y 7 de integración aprobadas, con 155 de 172 líneas cubiertas (90{,}12\,\%). En una copia de trabajo se usó temporalmente el stock físico como vendible. PU-09 detectó el error. Se restauró la fórmula de CC-01 y se repitió la suite con éxito. Con Inicio en r18 se aprobaron 30 pruebas. El corte r21 aprobó 31 pruebas, incluida la prueba de carga idempotente de datos, y cubrió 184 de 201 líneas de servicio (91{,}54\,\%).
+
+Los reportes de la línea base, la salida del fallo y las instrucciones para reproducir el defecto están en \path{G07_Pruebas_Unitarias}. Las pruebas de Inicio verifican la protección de la ruta, los rangos, el aislamiento por usuario y la concordancia administrativa con reportes. Los XML de r21 se entregan en \path{G07_Pruebas_Unitarias/reportes_ejecucion/r21}.
+
+\figfinal{g07-jacoco.png}{JaCoCo en Chrome. Cobertura de líneas del paquete de servicios en Maven verify, código SVN r21.}{fig:jacoco-r21}
+
+\subsection{G08. Pruebas de rendimiento}
+\label{sec:rendimiento}
+\textbf{Objetivo y procedimiento.} Medir consulta de catálogo y registro de pedidos mediante JMeter 5.6.3 en modo no gráfico. Cada usuario virtual autentica y conserva la cookie de sesión y el token CSRF. La prueba comprueba respuestas HTTP y contenido, incluido el estado y el total del pedido. Se ejecutó en Windows 11 Pro con 16 procesadores lógicos y 15{,}67 GiB de RAM, H2 en archivo y tráfico local. La CPU del proceso Java se normalizó por procesadores lógicos y la memoria residente se muestreó cada cinco segundos.
+
+{\small
+\begin{longtable}{@{}L{.35\linewidth}L{.13\linewidth}L{.16\linewidth}L{.26\linewidth}@{}}
+\caption{Carga optimizada r6. Los pares corresponden a catálogo y registro de pedido.}\label{tab:carga}\\
+\toprule
+\textbf{Perfil} & \textbf{p95 (ms)} & \textbf{Muestras} & \textbf{CPU media / memoria pico}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Perfil} & \textbf{p95 (ms)} & \textbf{Muestras} & \textbf{CPU media / memoria pico}\\
+\midrule
+\endhead
+Esperada, 10 usuarios, 300 s & 5 / 10 & 1\,413 / 1\,408 & 0{,}98\,\% / 404{,}6 MiB\\
+Estrés, 10, 25 y 50 usuarios, 180 s por nivel & 2 / 4 & 7\,552 / 7\,505 & 0{,}52\,\% / 417{,}1 MiB\\
+Pico, 10 a 50 y retorno a 10 & 2 / 3 & 3\,820 / 3\,800 & 0{,}33\,\% / 418{,}0 MiB\\
+Estabilidad, 10 usuarios, 900 s & 2 / 2 & 4\,386 / 4\,379 & 0{,}09\,\% / 422{,}9 MiB\\
+ERS, 10 usuarios, 600 s & 2 / 2 & 2\,903 / 2\,896 & 0{,}08\,\% / 414{,}5 MiB\\
+\bottomrule
+\end{longtable}
+}
+
+La carga de 300 s y el ensayo ERS de 600 s usaron una rampa de 30 s. El pico mantuvo diez hilos durante cinco minutos y añadió cuarenta entre los segundos 60 y 180. Las cinco ejecuciones r6 sumaron 40\,062 transacciones de negocio sin errores. Al seleccionar 100 muestras consecutivas por operación con diez hilos activos en la carga esperada, el p95 fue de 5 ms para catálogo y 11 ms para registro. El ensayo específico de diez minutos obtuvo 0\,\% de errores en 5\,799 operaciones. Cada perfil conserva JMX, JTL, entorno, monitoreo y reporte HTML. La carga esperada alcanzó 4{,}767 consultas y 4{,}768 registros por segundo, respectivamente.
+
+\figfinal{g08-jmeter.png}{Panel HTML de Apache JMeter para la carga esperada del código SVN r6.}{fig:jmeter-r6}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.54cm,y=.48cm,font=\small]
+\foreach \x in {0,2,4,6,8,10} {
+  \draw[gray!25] (\x,0) -- (\x,5.45);
+  \node[below,font=\scriptsize] at (\x,0) {\x};
+}
+\draw[gray!50] (0,0) -- (10.55,0);
+\fill[azul!46] (0,4.45) rectangle (4,5.05);
+\fill[verde!78] (0,3.68) rectangle (5,4.28);
+\fill[azul!46] (0,2.12) rectangle (8,2.72);
+\fill[verde!78] (0,1.35) rectangle (10,1.95);
+\node[left] at (-.2,4.36) {Consulta de catálogo};
+\node[left] at (-.2,2.04) {Registro de pedido};
+\node[right,font=\scriptsize] at (4,4.75) {4};
+\node[right,font=\scriptsize] at (5,3.98) {5};
+\node[right,font=\scriptsize] at (8,2.42) {8};
+\node[right,font=\scriptsize] at (10,1.65) {10};
+\node[below,font=\scriptsize] at (5.25,-.65) {$p_{95}$ en milisegundos};
+\node[right,text=azul!90] at (0,6.15) {\rule{.8em}{.65em}~Línea base r4};
+\node[right,text=verde] at (5,6.15) {\rule{.8em}{.65em}~Optimización r6};
+\end{tikzpicture}
+\caption{Comparación del p95 del perfil de carga antes y después de agrupar las consultas de producto. Datos de \texttt{resultados\_consolidados.json}.}
+\label{fig:p95}
+\end{figure}
+
+\textbf{Análisis y conclusión.} Para un pedido de tres productos, la traza pasó de tres consultas de producto a una consulta por lote. El cambio redujo viajes a la base. En el contraste de carga, el p95 pasó de 4 a 5 ms en catálogo y de 8 a 10 ms en pedidos, y la memoria pico pasó de 417{,}0 a 404{,}6 MiB. Por tanto, el beneficio demostrado es la reducción de consultas. Las cifras de latencia y estabilidad describen solo el entorno y duración medidos. En la prueba concurrente separada, diez pedidos competían por las siete unidades vendibles. Hubo una confirmación HTTP 200 y nueve conflictos de stock HTTP 409 previstos, con saldo físico final 3 y vendible 0. Los artefactos se conservan en \path{G08_Pruebas_Rendimiento}.
+
+\subsection{G09. Gestión de calidad web}
+\textbf{Objetivo y procedimiento.} Repetir la aceptación sobre Next.js y Spring reales mediante Chrome y Selenium. La suite usa selectores estables, esperas explícitas y una base aislada. Incluye acceso correcto, credenciales erróneas, restricción por rol, registro válido, entradas inválidas, consulta de catálogo, transición de estado, cierre de sesión, reposición, reporte y ancho móvil.
+
+\textbf{Resultados y análisis.} La etiqueta histórica restaurada aprobó 11 de 11 casos. La regresión de Inicio aprobó 12 de 12 en r18 y volvió a aprobar 12 de 12 en r21, incluida la selección de período y el recorrido del gráfico con teclado en vista de 390 px. También se comprobó en la aplicación compilada r18 que la preferencia de movimiento reducido desactiva la animación en anchos de 768, 390 y 320 px. El registro de defectos conserva, entre otros, el defecto de reserva y el recorte del estado de pedidos en la vista móvil preliminar.
+
+El 1 de diciembre se registraron diez pedidos de tres productos con Selenium y Chrome 158 en una base aislada. Tras una ejecución de calentamiento, se cronometró desde antes de abrir Nuevo pedido hasta mostrar el identificador confirmado. El flujo tuvo cinco acciones de alto nivel. El promedio fue 2{,}603 s, la mediana 2{,}572 s y el intervalo observado fue de 2{,}070 a 3{,}204 s. El \repofile{G09_Gestion_Calidad/reportes_y_capturas/r21/medicion_selenium_rnf04.json}{registro de Selenium} permite reproducir y auditar la medición del navegador. RNF-04 queda parcialmente verificado hasta que exista un ensayo independiente con un vendedor nuevo.
+
+\FloatBarrier
+\section{Trazabilidad y resultados consolidados}
+\label{sec:trazabilidad}
+La matriz sigue requisito, diseño, componente, caso de prueba y resultado \cite{evidencias}. Los identificadores representan evidencia técnica disponible. La tabla~\ref{tab:traza} resume el estado local y la matriz editable conserva las referencias completas.
+
+{\small
+\begin{longtable}{@{}L{.12\linewidth}L{.25\linewidth}L{.40\linewidth}L{.15\linewidth}@{}}
+\caption{Resumen de los requisitos y su verificación.}\label{tab:traza}\\
+\toprule
+\textbf{ID} & \textbf{Criterio} & \textbf{Evidencia} & \textbf{Estado}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Criterio} & \textbf{Evidencia} & \textbf{Estado}\\
+\midrule
+\endhead
+RF-01 & Inicio y cierre de sesión & PI-01 y PW-01/02/08. & Verificado\\
+RF-02 & Restricciones por rol & PI-01/02, PW-03 y auditoría de 401 y 403. & Verificado\\
+RF-03 & Alta, edición y baja lógica & PU-04 a 07, PI-07 y PW-10. & Verificado\\
+RF-04 & Catálogo y búsqueda & PW-06 y transacción de catálogo en JMeter. & Verificado\\
+RF-05 & Registro y cálculo de pedido & PU-16/17, PI-02, PW-04/05 y JMeter. & Verificado\\
+RF-06 & Disponibilidad con reserva & PU-08 a 10, PI-03/04 y defecto controlado. & Verificado\\
+RF-07 & Confirmación y rechazo & PU-18/19, PI-03/05 y PW-07. & Verificado\\
+RF-08 & Entrega y anulación & PU-20/21, PI-05 y PW-07. & Verificado\\
+RF-09 & Ingreso auditable & PU-11 a 13, PW-09 y reinicio H2. & Verificado\\
+RF-10 & Reportes y alertas & PU-14, PI-06 y PW-10. & Verificado\\
+RNF-01 & p95 máximo de 2 s con diez usuarios & JMeter r6, 5 ms y 11 ms sobre 100 muestras por operación. & Verificado\\
+RNF-02 & A lo sumo 1\,\% de error en diez minutos & JMeter ERS r6, 0 de 5\,799 errores. & Verificado\\
+RNF-03 & BCrypt y denegación administrativa & PI-01/02, PW-03/08 y registros de auditoría local. & Verificado\\
+RNF-04 & Vendedor nuevo, tres productos en hasta 3 min y 6 acciones & Selenium r21, 10 muestras de cinco acciones, 2{,}603 s de media. Ensayo humano pendiente. & Parcial\\
+RNF-05 & Persistencia tras reinicio & Comparación HTTP antes y después de reiniciar, con H2 en archivo. & Verificado\\
+RNF-06 & Al menos 80\,\% de líneas de servicios & JaCoCo, 90{,}12\,\% en la línea base y 91{,}54\,\% en r21. & Verificado\\
+RNF-07 & Uso correcto en Chrome & Selenium en Chrome 158 y revisión de escritorio y móvil. & Verificado\\
+RNF-08 & Sin saldos negativos ni invasión de reserva & PI-03/04/05 y diez confirmaciones simultáneas en JMeter. & Verificado\\
+\bottomrule
+\end{longtable}
+}
+
+El reinicio de la línea base comparó productos, pedidos, líneas, ingresos y acceso de ambos roles. El código r21 comprobó la ampliación de la base de demostración y la conservación de sus conteos después de reiniciar. La auditoría registró una denegación para sesión anónima (401) y otra para Vendedor (403) en la misma ruta administrativa. La evidencia de G05 conserva la comprobación independiente de los respaldos.
+
+\section{Evaluación de cumplimiento y decisión de liberación}
+\label{sec:liberacion}
+\textbf{Dictamen del corte final. Apto con observaciones para evaluación local.} El entorno permite demostrar P1, P2 y P3, permisos, reportes, reinicio y reserva concurrente. La evaluación de G08 corresponde a r6 y a las condiciones locales descritas. La regresión del código r21 acredita el corte aplicativo.
+
+\begin{itemize}
+  \item \textbf{G06.} Completar la valoración de madurez de las fases actual y objetivo y obtener la exportación de riesgo por fase con funciones habilitadas. Se entregan el modelo nativo, la valoración XML, las capturas de riesgo y los tratamientos verificados.
+  \item \textbf{RNF-04.} La medición de Selenium documenta el comportamiento de la interfaz. El ensayo con un vendedor nuevo sigue siendo el criterio de aceptación de la ERS.
+  \item \textbf{Revisión docente.} Confirmar la situación de los tres integrantes documentados frente a los cuatro indicados, recuperar la rúbrica completa y resolver la equivalencia del gestor CSV si se exige una herramienta concreta. Los adjuntos faltantes y cuestionarios aplicables constan en \path{00_Informe/Cuestionarios_Hito3.md}.
+\end{itemize}
+
+La evaluación se limita a las condiciones, casos, versiones y datos declarados. Para la sustentación se usa el corte actual con la base de demostración generada al iniciar.
+
+\section{Conclusiones y mejoras}
+\label{sec:conclusiones}
+La interfaz y la API permiten seguir un pedido desde el mostrador hasta la entrega, registrar entradas de mercadería y consultar resultados consolidados. El inventario conserva la reserva y los importes históricos se mantienen al editar el catálogo. La concurrencia se evaluó con transacciones reales, y el respaldo permitió reconstruir la entrega de forma independiente.
+
+La evaluación de rendimiento demostró que se cumplen los umbrales acordados para las operaciones observadas. El cambio SQL redujo las consultas. Inicio presenta operaciones reales de la base local según el rol y su serie temporal se puede explorar con los pedidos de demostración distribuidos en 24 fechas anteriores al arranque inicial.
+
+\section{Referencias y anexos}
+\label{sec:referencias}
+\begin{thebibliography}{9}
+\bibitem{enunciado} Asignatura de Calidad de Software, UNSA. \emph{Trabajo Final Integrador, desarrollo de un producto con aplicación de las nueve guías de laboratorio}. Enunciado, pp.~1--10. Copia en \path{00_Informe/Enunciado_Trabajo_Final_Calidad_de_Software.pdf}.
+\bibitem{ers} Equipo Pliego. \emph{Especificación de requisitos del software}, v1.0 y delta v1.1, y solicitudes CC-01, CC-02 y CC-03. Carpetas G01 y G02.
+\bibitem{sdd} Equipo Pliego. \emph{Descripción de diseño de Pliego}, SDD v2.0, 1 de diciembre de 2026. Carpeta G03 y fuentes PlantUML.
+\bibitem{magerit} MAGERIT v3, Libro I, \emph{Método}. Referencia metodológica documentada en G06.
+\bibitem{pilar} A.L.H. J. Mañas. \emph{Ayuda PILAR Basic 2026 y manual de RMAT 5.5}. Referencias y procedencia del instalador en el análisis de G06.
+\bibitem{evidencias} Equipo Pliego. \emph{Manifiesto de evidencias del Hito 3, matriz de trazabilidad y registro de defectos}. Verificaciones locales del 1 de diciembre de 2026.
+\end{thebibliography}
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+
+\clearpage
+\section{Capturas de la aplicación}
+\label{anexo:capturas}
+Las figuras V-01 a V-08 se capturaron el 1 de diciembre de 2026 con Chrome sobre la compilación local de r20 y datos de demostración. Muestran el símbolo PNG y el nombre «Pliego.» en el acceso y en la navegación. La figura~\ref{fig:inicio} muestra Inicio en escritorio. Cada resultado de prueba conserva la revisión en que se obtuvo.
+
+\figfinal{v01-acceso.png}{V-01. Acceso al sistema con el logo y el nombre de Pliego. Chrome, r20.}{fig:v01}
+\figfinal{v02-catalogo.png}{V-02. Catálogo con búsqueda y disponibilidad. Chrome, r20.}{fig:v02}
+\figfinal{v03-registro.png}{V-03. Formulario de registro con tres productos y cálculo de importes. Chrome, r20.}{fig:v03}
+\figfinal{v04-pedidos.png}{V-04. Bandeja administrativa para procesar pedidos. Chrome, r20.}{fig:v04}
+\figfinal{v05-productos.png}{V-05. Administración de productos e inventario. Chrome, r20.}{fig:v05}
+\figfinal{v06-reposicion.png}{V-06. Registro e historial de ingresos de mercadería. Chrome, r20.}{fig:v06}
+\figfinal{v07-reportes.png}{V-07. Resumen de ventas, filtros, estados y alertas de stock. Chrome, r20.}{fig:v07}
+\figfinal[.48\linewidth]{v08-movil.png}{V-08. Inicio a 390 px con el menú lateral abierto y la marca actualizada. Chrome, r20.}{fig:inicio-movil}
+\figfinal{v08-inicio-r21.png}{V-08. Inicio de Administrador en la regresión de Chrome sobre r21 con el lote ampliado.}{fig:inicio-r21}
+\FloatBarrier
+
+\section{Evidencias originales y reproducción}
+\label{anexo:evidencias}
+Las rutas siguientes se leen desde la raíz del \href{\repourl}{repositorio de Pliego en GitHub}. Los archivos originales incluyen las revisiones y fechas de cada ejecución. Consulta el \repofile{MANIFIESTO_HITO3.md}{manifiesto actualizado} para acceder a los archivos.
+
+En Windows 11 se puede instalar, iniciar y comprobar el servicio desde PowerShell con los comandos siguientes. El navegador abre en \url{http://127.0.0.1:3000/}. La guía de ejecución del equipo identifica las dependencias y cuentas de demostración.
+
+\begin{verbatim}
+./01_Producto/scripts/Instalar.ps1
+./01_Producto/scripts/Iniciar.ps1
+Invoke-RestMethod 'http://127.0.0.1:3000/api/estado'
+\end{verbatim}
+
+{\small
+\begin{longtable}{@{}L{.19\linewidth}L{.75\linewidth}@{}}
+\toprule
+\textbf{Área} & \textbf{Ruta y forma de comprobación}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Área} & \textbf{Ruta y forma de comprobación}\\
+\midrule
+\endhead
+G01--G02 & \path{G01_Requerimientos} y \path{G02_Proceso_Requerimientos}. Consultar ERS, solicitudes, exportaciones e historiales.\\
+G03--G04 & \path{G03_Analisis_Sistemas/SDD_v2.0.md} y \path{G04_Dimensionamiento/estimacion_v1.1.xlsx}. Abrir fuentes PlantUML y revisar fórmulas del libro.\\
+G05 & \repofile{G05_Gestion_Configuracion/repo_respaldo/Restaurar.md}{Respaldos SVN y procedimiento de restauración}.\\
+G06 & \repofile{G06_Gestion_Riesgos/proyecto_PILAR/Estado_proyecto.md}{Proyecto PILAR, valoración y capturas}. Consultar también \path{G06_Gestion_Riesgos/evidencia_controles}.\\
+G07 & \path{G07_Pruebas_Unitarias/reportes_ejecucion/r21} y \path{G07_Pruebas_Unitarias/defecto_controlado}. Ejecutar \texttt{mvn verify}. El corte r21 conserva además el resultado de los conteos HTTP después de reiniciar H2.\\
+G08 & \path{G08_Pruebas_Rendimiento/resultados_consolidados.json} y directorios de resultados antes/después. Ejecutar los planes JMX con la base aislada descrita en la guía.\\
+G09 & \path{G09_Gestion_Calidad/selenium_suite/LEEME_regresion.md}. Repetir la regresión Chrome con base aislada. Los archivos de la línea base constan en el manifiesto.\\
+Inicio r18 y r21 & \path{G09_Gestion_Calidad/reportes_y_capturas/r18} y \path{G09_Gestion_Calidad/reportes_y_capturas/r21}. Ejecutar la suite en la revisión indicada para reproducir sus resultados.\\
+Capturas r20 & \path{figuras_final} en el proyecto de Overleaf. Registro en \path{G09_Gestion_Calidad/reportes_y_capturas/r20/capturas.json}.\\
+Transversales & \path{MANIFIESTO_HITO3.md}, \path{transversales/matriz_trazabilidad_hito3.xlsx} y \path{transversales/registro_defectos_hito3.xlsx}.\\
+Ejecución & \path{GUIA_EJECUCION_WINDOWS.md}, \path{01_Producto/docs/Manual_usuario.md}, \path{01_Producto/docs/Manual_tecnico.md} y \path{01_Producto/docs/API.md}.\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Historial visual de G05}
+\figfinal[.74\linewidth]{g05-svn-log.jpg}{TortoiseSVN. Historial local y archivos modificados en r21, 1 de diciembre de 2026.}{fig:svn-visual}
+
+\subsection{Evidencias nativas de G06}
+\figfinal[.86\linewidth]{g06-pilar-valoracion.jpg}{PILAR Basic. Valoración de los activos esenciales del dominio Base.}{fig:pilar-valoracion}
+\figfinal[.82\linewidth]{g06-pilar-riesgo-potencial.jpg}{PILAR Basic. Riesgo potencial en A.6, versión local r21.}{fig:pilar-potencial}
+\figfinal[.82\linewidth]{g06-pilar-riesgo-residual.jpg}{PILAR Basic. Riesgo residual previsto con las salvaguardas recomendadas en la fase PILAR.}{fig:pilar-residual}
+\figfinal[.82\linewidth]{g06-pilar-exportacion.jpg}{PILAR Basic. El modo evaluación deja deshabilitadas las exportaciones de riesgo HTML, CSV y XML.}{fig:pilar-exportacion}
+Si se obtiene una licencia que habilite la exportación de riesgo, abrir el proyecto, seleccionar los activos en A.6 y exportar las fases potencial, actual, objetivo y recomendación. Adjuntar el archivo nativo en G06 y la captura \texttt{g06-pilar-riesgo-exportado.png} en \texttt{figuras\_final}, con fecha y revisión.
+\figfinal[.86\linewidth]{g06-pilar-riesgo-exportado.png}{PILAR Basic. Espacio reservado para la captura de la exportación de riesgo por fase.}{fig:pilar-pendiente}
+\FloatBarrier
+
+\section{Terceros, asistencia y sustentación}
+El archivo de dependencias del frontend y el POM del backend identifican componentes de terceros. El producto usa Next.js, React, Tailwind, Lucide, Geist, Spring Boot, Spring Security, Hibernate, HikariCP y H2. PlantUML, JUnit, Mockito, JaCoCo, JMeter y Selenium se emplearon para modelado y verificación. Los datos de demostración son sintéticos y las capturas se obtuvieron sobre la aplicación funcional.
+
+Se empleó Codex para análisis, desarrollo, preparación de pruebas, configuración SVN, revisión visual y documentación, incluido este informe LaTeX. Las revisiones con autor técnico \texttt{codex-local} dejan constancia de esa asistencia. La declaración es reproducible mediante \path{transversales/Declaracion_terceros_y_asistencia_hito3.md} y los registros de ejecución. Las aprobaciones académicas y las contribuciones humanas adicionales requieren registros del equipo.
+
+El guion de sustentación reserva 3 minutos para problema y alcance, 6 para demostrar P1, P2 y P3, 6 para presentar CC-01, SVN y una prueba, y 5 para resultados y preguntas. El guion detallado está en \path{00_Informe/Guion_sustentacion_Hito3.md}.
+\end{document}

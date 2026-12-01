@@ -1,0 +1,328 @@
+------------------------------------------------------------------------
+r12 | codex-local | 2026-12-01 10:50:13 -0500 (mar, 01 Dic. 2026) | 1 line
+Changed paths:
+   M /trunk/01_Producto/backend/src/test/java/com/libreria/service/PedidoServiceTest.java
+
+Alinear doble de prueba con el conjunto real de identificadores del pedido
+------------------------------------------------------------------------
+r11 | codex-local | 2026-12-01 10:47:01 -0500 (mar, 01 Dic. 2026) | 1 line
+Changed paths:
+   A /trunk/01_Producto/docs/API.md
+   A /trunk/01_Producto/docs/Manual_tecnico.md
+   A /trunk/01_Producto/docs/Manual_usuario.md
+   M /trunk/01_Producto/frontend/src/app/globals.css
+   M /trunk/01_Producto/frontend/src/components/administracion.tsx
+   M /trunk/01_Producto/frontend/src/components/aplicacion.tsx
+   M /trunk/01_Producto/frontend/src/components/mostrador.tsx
+   M /trunk/01_Producto/frontend/src/components/pedidos.tsx
+   A /trunk/01_Producto/scripts
+   A /trunk/01_Producto/scripts/Detener.ps1
+   A /trunk/01_Producto/scripts/Iniciar.ps1
+   A /trunk/01_Producto/scripts/Instalar.ps1
+   A /trunk/01_Producto/scripts/Pruebas.ps1
+   A /trunk/01_Producto/scripts/Rendimiento.ps1
+   A /trunk/01_Producto/scripts/verificar_api.py
+   A /trunk/G03_Analisis_Sistemas/uml_exportados/casos_uso_pliego.svg
+   A /trunk/G03_Analisis_Sistemas/uml_exportados/clases_pliego.svg
+   A /trunk/G03_Analisis_Sistemas/uml_exportados/despliegue_pliego.svg
+   A /trunk/G03_Analisis_Sistemas/uml_exportados/secuencia_confirmacion_v2.svg
+   A /trunk/G03_Analisis_Sistemas/uml_fuentes/casos_uso_pliego.puml
+   A /trunk/G03_Analisis_Sistemas/uml_fuentes/clases_pliego.puml
+   A /trunk/G03_Analisis_Sistemas/uml_fuentes/despliegue_pliego.puml
+   A /trunk/G03_Analisis_Sistemas/uml_fuentes/secuencia_confirmacion_v2.puml
+   A /trunk/G04_Dimensionamiento/estimacion_v1.1.xlsx
+   A /trunk/G04_Dimensionamiento/memoria_calculo_v1.1.md
+   A /trunk/G04_Dimensionamiento/reconciliar.py
+   A /trunk/G06_Gestion_Riesgos/analisis_y_tratamiento.md
+   A /trunk/G08_Pruebas_Rendimiento/datos/fixture.md
+   A /trunk/G08_Pruebas_Rendimiento/jmx/carga.jmx
+   A /trunk/G08_Pruebas_Rendimiento/jmx/concurrencia.jmx
+   A /trunk/G08_Pruebas_Rendimiento/jmx/ers.jmx
+   A /trunk/G08_Pruebas_Rendimiento/jmx/estabilidad.jmx
+   A /trunk/G08_Pruebas_Rendimiento/jmx/estres.jmx
+   A /trunk/G08_Pruebas_Rendimiento/jmx/generar_planes.py
+   A /trunk/G08_Pruebas_Rendimiento/jmx/pico.jmx
+   A /trunk/G08_Pruebas_Rendimiento/jmx/smoke.jmx
+   A /trunk/G09_Gestion_Calidad/selenium_suite/requirements.txt
+   A /trunk/G09_Gestion_Calidad/selenium_suite/test_pliego.py
+
+Completar manuales, diagramas, conciliacion G04, pruebas web y planes JMeter
+------------------------------------------------------------------------
+r10 | codex-local | 2026-12-01 10:41:54 -0500 (mar, 01 Dic. 2026) | 1 line
+Changed paths:
+   M /trunk
+   M /trunk/G03_Analisis_Sistemas/SDD_v2.0.md
+
+Integrar CC-03 y resolver conflicto de responsabilidades de sesion
+------------------------------------------------------------------------
+r9 | codex-local | 2026-12-01 10:41:53 -0500 (mar, 01 Dic. 2026) | 1 line
+Changed paths:
+   M /trunk/G03_Analisis_Sistemas/SDD_v2.0.md
+
+SDD: documentar invalidacion de sesion en POST de cierre
+------------------------------------------------------------------------
+r6 | codex-local | 2026-12-01 10:39:53 -0500 (mar, 01 Dic. 2026) | 1 line
+Changed paths:
+   M /trunk/01_Producto/backend/src/main/java/com/libreria/service/PedidoService.java
+   A /trunk/01_Producto/backend/src/test
+   A /trunk/01_Producto/backend/src/test/java
+   A /trunk/01_Producto/backend/src/test/java/com
+   A /trunk/01_Producto/backend/src/test/java/com/libreria
+   A /trunk/01_Producto/backend/src/test/java/com/libreria/ProductoIntegracionTest.java
+   A /trunk/01_Producto/backend/src/test/java/com/libreria/service
+   A /trunk/01_Producto/backend/src/test/java/com/libreria/service/InventarioServiceTest.java
+   A /trunk/01_Producto/backend/src/test/java/com/libreria/service/PedidoServiceTest.java
+   A /trunk/01_Producto/backend/src/test/java/com/libreria/service/ProductoServiceTest.java
+
+Regresion JUnit y eliminar consultas por rengl�n en el registro de pedido
+------------------------------------------------------------------------
+r5 | codex-local | 2026-12-01 10:38:09 -0500 (mar, 01 Dic. 2026) | 1 line
+Changed paths:
+   A /trunk/01_Producto/frontend
+   A /trunk/01_Producto/frontend/next-env.d.ts
+   A /trunk/01_Producto/frontend/next.config.ts
+   A /trunk/01_Producto/frontend/package-lock.json
+   A /trunk/01_Producto/frontend/package.json
+   A /trunk/01_Producto/frontend/postcss.config.mjs
+   A /trunk/01_Producto/frontend/src
+   A /trunk/01_Producto/frontend/src/app
+   A /trunk/01_Producto/frontend/src/app/[[...ruta]]
+   A /trunk/01_Producto/frontend/src/app/[[...ruta]]/page.tsx
+   A /trunk/01_Producto/frontend/src/app/globals.css
+   A /trunk/01_Producto/frontend/src/app/layout.tsx
+   A /trunk/01_Producto/frontend/src/components
+   A /trunk/01_Producto/frontend/src/components/administracion.tsx
+   A /trunk/01_Producto/frontend/src/components/aplicacion.tsx
+   A /trunk/01_Producto/frontend/src/components/mostrador.tsx
+   A /trunk/01_Producto/frontend/src/components/pedidos.tsx
+   A /trunk/01_Producto/frontend/src/components/ui.tsx
+   A /trunk/01_Producto/frontend/src/lib
+   A /trunk/01_Producto/frontend/src/lib/api.ts
+   A /trunk/01_Producto/frontend/src/lib/use-remote.ts
+   A /trunk/01_Producto/frontend/tsconfig.json
+   A /trunk/G02_Proceso_Requerimientos/solicitudes_cambio/CC-03_frontend_separado.md
+   A /trunk/G03_Analisis_Sistemas/SDD_v2.0.md
+
+Next.js App Router: integrar siete vistas y documentar CC-03
+------------------------------------------------------------------------
+r4 | codex-local | 2026-12-01 10:20:31 -0500 (mar, 01 Dic. 2026) | 1 line
+Changed paths:
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/config/DatosDemo.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/controller
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/controller/ApiController.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/controller/ErroresApi.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/service
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/service/InventarioService.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/service/PedidoService.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/service/ProductoService.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/service/ReglaNegocio.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/service/ReporteService.java
+
+API REST de los tres procesos, reportes y ejecucion de CC-01
+------------------------------------------------------------------------
+r3 | codex-local | 2026-12-01 10:20:24 -0500 (mar, 01 Dic. 2026) | 1 line
+Changed paths:
+   M /trunk
+   A /trunk/01_Producto/backend
+   A /trunk/01_Producto/backend/pom.xml
+   A /trunk/01_Producto/backend/src
+   A /trunk/01_Producto/backend/src/main
+   A /trunk/01_Producto/backend/src/main/java
+   A /trunk/01_Producto/backend/src/main/java/com
+   A /trunk/01_Producto/backend/src/main/java/com/libreria
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/PliegoApplication.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/config
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/config/Seguridad.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/dto
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/dto/ApiModel.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/model
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/model/DetallePedido.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/model/EstadoPedido.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/model/IngresoMercaderia.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/model/Pedido.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/model/Producto.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/model/Rol.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/model/Usuario.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/repository
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/repository/DetalleRepository.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/repository/IngresoRepository.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/repository/PedidoRepository.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/repository/ProductoRepository.java
+   A /trunk/01_Producto/backend/src/main/java/com/libreria/repository/UsuarioRepository.java
+   A /trunk/01_Producto/backend/src/main/resources
+   A /trunk/01_Producto/backend/src/main/resources/application.properties
+   A /trunk/01_Producto/db/schema.sql
+   A /trunk/G05_Gestion_Configuracion/politica_v1.0.md
+   M /trunk/IMPLEMENTATION_PLAN.md
+
+Base Java 17 Spring Boot: esquema, entidades, persistencia y seguridad
+------------------------------------------------------------------------
+r2 | codex-local | 2026-12-01 10:00:31 -0500 (mar, 01 Dic. 2026) | 1 line
+Changed paths:
+   A /trunk/.gitignore
+   A /trunk/00_Informe
+   A /trunk/00_Informe/Declaracion_IA_terceros_limitaciones.md
+   A /trunk/00_Informe/Enunciado_Trabajo_Final_Calidad_de_Software.pdf
+   A /trunk/00_Informe/Informe_Alcance_y_Requisitos_v0.1.pdf
+   A /trunk/00_Informe/Informe_Alcance_y_Requisitos_v0.1.tex
+   A /trunk/00_Informe/Informe_Entrega2_G01-G04.docx
+   A /trunk/00_Informe/Informe_Entrega2_G01-G04.pdf
+   A /trunk/00_Informe/Informe_Entrega2_G01-G04.tex
+   A /trunk/00_Informe/anexos_generados.tex
+   A /trunk/00_Informe/avance_entrega2.md
+   A /trunk/00_Informe/figuras
+   A /trunk/00_Informe/figuras/casos_uso.png
+   A /trunk/00_Informe/figuras/clases.png
+   A /trunk/00_Informe/figuras/entidad_relacion.png
+   A /trunk/00_Informe/figuras/flujo_estados.png
+   A /trunk/00_Informe/figuras/mockup_bandeja_pedidos.png
+   A /trunk/00_Informe/figuras/mockup_registro_pedido.png
+   A /trunk/00_Informe/figuras/mockup_v01_login.png
+   A /trunk/00_Informe/figuras/mockup_v02_catalogo.png
+   A /trunk/00_Informe/figuras/mockup_v05_productos.png
+   A /trunk/00_Informe/figuras/mockup_v06_reposicion.png
+   A /trunk/00_Informe/figuras/mockup_v07_reporte.png
+   A /trunk/00_Informe/figuras/secuencia_pedido.png
+   A /trunk/00_Informe/observaciones_docente_entrega2.md
+   A /trunk/00_Informe/preguntas_al_docente.md
+   A /trunk/00_Informe/sustentacion_entrega1.md
+   A /trunk/01_Producto
+   A /trunk/01_Producto/db
+   A /trunk/01_Producto/db/LEEME.txt
+   A /trunk/01_Producto/docs
+   A /trunk/01_Producto/docs/LEEME.txt
+   A /trunk/01_Producto/src
+   A /trunk/01_Producto/src/LEEME.txt
+   A /trunk/AGENTS.md
+   A /trunk/DECISIONS.md
+   A /trunk/DESIGN.md
+   A /trunk/ESTADO_ENTREGA_2.md
+   A /trunk/G01_Requerimientos
+   A /trunk/G01_Requerimientos/00_problema_y_alcance.md
+   A /trunk/G01_Requerimientos/ERS_v0.1.md
+   A /trunk/G01_Requerimientos/ERS_v1.0.md
+   A /trunk/G01_Requerimientos/ERS_v1.1.md
+   A /trunk/G01_Requerimientos/comparacion_herramientas.md
+   A /trunk/G01_Requerimientos/conflictos_requisitos.md
+   A /trunk/G01_Requerimientos/cronograma_y_roles
+   A /trunk/G01_Requerimientos/cronograma_y_roles/cronograma.md
+   A /trunk/G01_Requerimientos/cronograma_y_roles/organigrama_roles.md
+   A /trunk/G01_Requerimientos/elicitacion
+   A /trunk/G01_Requerimientos/elicitacion/01_guion_entrevista_administrador.md
+   A /trunk/G01_Requerimientos/elicitacion/02_cuestionario_vendedores.md
+   A /trunk/G01_Requerimientos/elicitacion/03_ficha_observacion.md
+   A /trunk/G01_Requerimientos/elicitacion/04_resultados.md
+   A /trunk/G01_Requerimientos/elicitacion/04_resultados_plantilla.md
+   A /trunk/G01_Requerimientos/elicitacion/05_declaracion_usuario.md
+   A /trunk/G01_Requerimientos/informe_revision_final.md
+   A /trunk/G01_Requerimientos/lista_revision_ERS.md
+   A /trunk/G01_Requerimientos/observaciones_docente.md
+   A /trunk/G01_Requerimientos/stack_propuesto.md
+   A /trunk/G02_Proceso_Requerimientos
+   A /trunk/G02_Proceso_Requerimientos/LEEME_flujo.txt
+   A /trunk/G02_Proceso_Requerimientos/exportacion_gestor
+   A /trunk/G02_Proceso_Requerimientos/exportacion_gestor/LEEME.txt
+   A /trunk/G02_Proceso_Requerimientos/exportacion_gestor/LEEME_gestor.md
+   A /trunk/G02_Proceso_Requerimientos/exportacion_gestor/seguimiento_requisitos.csv
+   A /trunk/G02_Proceso_Requerimientos/flujo_estados.puml
+   A /trunk/G02_Proceso_Requerimientos/flujo_estados.svg
+   A /trunk/G02_Proceso_Requerimientos/historial_requisitos.md
+   A /trunk/G02_Proceso_Requerimientos/historial_requisitos_inicial.md
+   A /trunk/G02_Proceso_Requerimientos/informe_seguimiento.md
+   A /trunk/G02_Proceso_Requerimientos/solicitudes_cambio
+   A /trunk/G02_Proceso_Requerimientos/solicitudes_cambio/CC-01_stock_seguridad.md
+   A /trunk/G02_Proceso_Requerimientos/solicitudes_cambio/CC-02_pedidos_encargo.md
+   A /trunk/G02_Proceso_Requerimientos/solicitudes_cambio/LEEME.txt
+   A /trunk/G03_Analisis_Sistemas
+   A /trunk/G03_Analisis_Sistemas/SDD_v1.0.md
+   A /trunk/G03_Analisis_Sistemas/casos_de_uso_detallados.md
+   A /trunk/G03_Analisis_Sistemas/mockups
+   A /trunk/G03_Analisis_Sistemas/mockups/LEEME.txt
+   A /trunk/G03_Analisis_Sistemas/mockups/mockup_bandeja_pedidos.svg
+   A /trunk/G03_Analisis_Sistemas/mockups/mockup_registro_pedido.svg
+   A /trunk/G03_Analisis_Sistemas/mockups/mockup_v01_login.svg
+   A /trunk/G03_Analisis_Sistemas/mockups/mockup_v02_catalogo.svg
+   A /trunk/G03_Analisis_Sistemas/mockups/mockup_v05_productos.svg
+   A /trunk/G03_Analisis_Sistemas/mockups/mockup_v06_reposicion.svg
+   A /trunk/G03_Analisis_Sistemas/mockups/mockup_v07_reporte.svg
+   A /trunk/G03_Analisis_Sistemas/mockups/mockups_pantallas.md
+   A /trunk/G03_Analisis_Sistemas/revision_SDD.md
+   A /trunk/G03_Analisis_Sistemas/tabla_utilidad_diagramas.md
+   A /trunk/G03_Analisis_Sistemas/uml_exportados
+   A /trunk/G03_Analisis_Sistemas/uml_exportados/LEEME.txt
+   A /trunk/G03_Analisis_Sistemas/uml_exportados/casos_uso.svg
+   A /trunk/G03_Analisis_Sistemas/uml_exportados/clases.svg
+   A /trunk/G03_Analisis_Sistemas/uml_exportados/entidad_relacion.svg
+   A /trunk/G03_Analisis_Sistemas/uml_exportados/secuencia_pedido.svg
+   A /trunk/G03_Analisis_Sistemas/uml_fuentes
+   A /trunk/G03_Analisis_Sistemas/uml_fuentes/LEEME.txt
+   A /trunk/G03_Analisis_Sistemas/uml_fuentes/casos_uso.puml
+   A /trunk/G03_Analisis_Sistemas/uml_fuentes/clases.puml
+   A /trunk/G03_Analisis_Sistemas/uml_fuentes/entidad_relacion.puml
+   A /trunk/G03_Analisis_Sistemas/uml_fuentes/secuencia_pedido.puml
+   A /trunk/G04_Dimensionamiento
+   A /trunk/G04_Dimensionamiento/estimacion.xlsx
+   A /trunk/G04_Dimensionamiento/memoria_calculo.md
+   A /trunk/G04_Dimensionamiento/registro_horas_reales.xlsx
+   A /trunk/G05_Gestion_Configuracion
+   A /trunk/G05_Gestion_Configuracion/evidencias
+   A /trunk/G05_Gestion_Configuracion/evidencias/LEEME.txt
+   A /trunk/G05_Gestion_Configuracion/repo_respaldo
+   A /trunk/G05_Gestion_Configuracion/repo_respaldo/LEEME.txt
+   A /trunk/G06_Gestion_Riesgos
+   A /trunk/G06_Gestion_Riesgos/evidencia_controles
+   A /trunk/G06_Gestion_Riesgos/evidencia_controles/LEEME.txt
+   A /trunk/G06_Gestion_Riesgos/proyecto_PILAR
+   A /trunk/G06_Gestion_Riesgos/proyecto_PILAR/LEEME.txt
+   A /trunk/G07_Pruebas_Unitarias
+   A /trunk/G07_Pruebas_Unitarias/defecto_controlado
+   A /trunk/G07_Pruebas_Unitarias/defecto_controlado/LEEME.txt
+   A /trunk/G07_Pruebas_Unitarias/reporte_cobertura
+   A /trunk/G07_Pruebas_Unitarias/reporte_cobertura/LEEME.txt
+   A /trunk/G07_Pruebas_Unitarias/reportes_ejecucion
+   A /trunk/G07_Pruebas_Unitarias/reportes_ejecucion/LEEME.txt
+   A /trunk/G08_Pruebas_Rendimiento
+   A /trunk/G08_Pruebas_Rendimiento/datos
+   A /trunk/G08_Pruebas_Rendimiento/datos/LEEME.txt
+   A /trunk/G08_Pruebas_Rendimiento/jmx
+   A /trunk/G08_Pruebas_Rendimiento/jmx/LEEME.txt
+   A /trunk/G08_Pruebas_Rendimiento/monitoreo
+   A /trunk/G08_Pruebas_Rendimiento/monitoreo/LEEME.txt
+   A /trunk/G08_Pruebas_Rendimiento/resultados_antes
+   A /trunk/G08_Pruebas_Rendimiento/resultados_antes/LEEME.txt
+   A /trunk/G08_Pruebas_Rendimiento/resultados_despues
+   A /trunk/G08_Pruebas_Rendimiento/resultados_despues/LEEME.txt
+   A /trunk/G09_Gestion_Calidad
+   A /trunk/G09_Gestion_Calidad/datos
+   A /trunk/G09_Gestion_Calidad/datos/LEEME.txt
+   A /trunk/G09_Gestion_Calidad/reportes_y_capturas
+   A /trunk/G09_Gestion_Calidad/reportes_y_capturas/LEEME.txt
+   A /trunk/G09_Gestion_Calidad/selenium_suite
+   A /trunk/G09_Gestion_Calidad/selenium_suite/LEEME.txt
+   A /trunk/IMPLEMENTATION_PLAN.md
+   A /trunk/MANIFIESTO_EVIDENCIAS.md
+   A /trunk/PLAN_ENTREGA_2.md
+   A /trunk/PRODUCT.md
+   A /trunk/README.md
+   A /trunk/transversales
+   A /trunk/transversales/fichas_herramientas
+   A /trunk/transversales/fichas_herramientas/FICHA_Excel_Estimacion.md
+   A /trunk/transversales/fichas_herramientas/FICHA_Gestor_requisitos.md
+   A /trunk/transversales/fichas_herramientas/FICHA_Git_GitHub.md
+   A /trunk/transversales/fichas_herramientas/FICHA_Modelado_PlantUML.md
+   A /trunk/transversales/fichas_herramientas/FICHA_SVN_TortoiseSVN.md
+   A /trunk/transversales/fichas_herramientas/FICHA_TEMPLATE.md
+   A /trunk/transversales/fichas_herramientas/FICHA_diagrams_net_Mockups.md
+   A /trunk/transversales/matriz_trazabilidad.xlsx
+   A /trunk/transversales/registro_defectos.xlsx
+
+Importar linea base ERS v1.1 y plan Hito 3 con enunciado oficial
+------------------------------------------------------------------------
+r1 | codex-local | 2026-12-01 10:00:17 -0500 (mar, 01 Dic. 2026) | 1 line
+Changed paths:
+   A /branches
+   A /tags
+   A /trunk
+
+G05: crear estructura de configuracion
+------------------------------------------------------------------------
